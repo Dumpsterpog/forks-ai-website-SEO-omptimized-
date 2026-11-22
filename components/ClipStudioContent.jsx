@@ -775,7 +775,7 @@ export default function ClipsComingSoon() {
             </div>
 
             <div className="text-xs text-zinc-600">
-              © {new Date().getFullYear()} FORKS. All rights reserved.
+              © {new Date().getFullYear()} FORKSAI LLP. All rights reserved.
             </div>
           </div>
         </footer>

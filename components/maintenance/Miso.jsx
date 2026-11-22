@@ -131,7 +131,7 @@ const MOODS = {
     dogT: { rotate: loop(1.6), y: loop(0.8) },
     ...wagFast(0.22),
     deco: "float",
-    face: "wink",
+    face: "happy",
     paw: "wave",
   },
   think: {
@@ -444,7 +444,11 @@ export default function Miso({ mood = "idle", size = 120, title = "Miso", style,
   const showMouth = face === "happy" || face === "wink";
   const opensEyes = face !== "happy" && face !== "sleepy";
   const shut = useBlink(opensEyes, reduce);
-  const paw = PAW[m.paw || "rest"];
+  // The paw stays on his leg on this site. bodyBlank.webp has only a rough
+  // patch where the paw was cut out, and at landing-page sizes a lifted paw
+  // shows that patch as a second, misshapen paw behind him. The moods keep
+  // their paw names so this file still matches the dashboard's copy.
+  const paw = PAW.rest;
 
   return (
     <div

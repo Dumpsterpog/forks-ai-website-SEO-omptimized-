@@ -54,7 +54,16 @@ const nextConfig = {
   { "source": "/paid-for-you", "destination": "https://dashboard.forksai.app/paid-for-you", "permanent": false },
   // Sign-up is the Google sign-in on /login; /signup answered a server error.
   { "source": "/signup", "destination": "/login", "permanent": true },
-  { "source": "/register", "destination": "/login", "permanent": true }
+  { "source": "/register", "destination": "/login", "permanent": true },
+  // Short links for bios. Someone who has just watched a video knows what
+  // FORKSAI is, so these go straight to the app's sign-up (Miso's onboarding)
+  // rather than this landing page, tagged so their sign-ups show by name on
+  // the admin Users page. Inside TikTok's or Instagram's browser the app
+  // first asks them to open it in Chrome or Safari.
+  { "source": "/tiktok", "destination": "https://dashboard.forksai.app/?source=tiktok", "permanent": false },
+  { "source": "/tt", "destination": "https://dashboard.forksai.app/?source=tiktok", "permanent": false },
+  { "source": "/ig", "destination": "https://dashboard.forksai.app/?source=instagram", "permanent": false },
+  { "source": "/yt", "destination": "https://dashboard.forksai.app/?source=youtube", "permanent": false }
 ];
   },
   async rewrites() {

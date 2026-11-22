@@ -421,7 +421,7 @@ export default function FaqContent() {
       {/* ── FOOTER ── */}
       <footer className="relative z-10 border-t border-white/5 px-6 py-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-700">
-          <span>© {new Date().getFullYear()} FORKSAI. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
           <div className="flex items-center gap-5">
             <a href="/" className="hover:text-white transition-colors">Home</a>
             <a href="/blogs" className="hover:text-white transition-colors">Blog</a>

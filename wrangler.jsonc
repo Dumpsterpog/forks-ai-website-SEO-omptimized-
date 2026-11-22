@@ -24,7 +24,8 @@
     // This site's own API routes. More specific than the app Worker's
     // forksai.app/api/*, so they win.
     { "pattern": "forksai.app/api/consent*", "zone_name": "forksai.app" },
-    { "pattern": "forksai.app/api/tool-used*", "zone_name": "forksai.app" }
+    { "pattern": "forksai.app/api/tool-used*", "zone_name": "forksai.app" },
+    { "pattern": "forksai.app/api/content-report*", "zone_name": "forksai.app" }
   ],
   "observability": { "enabled": true }
 }

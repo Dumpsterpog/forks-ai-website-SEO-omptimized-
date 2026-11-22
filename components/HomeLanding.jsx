@@ -134,8 +134,8 @@ const TESTIMONIALS_INTL = [
 // students told us where they study rather than implying any endorsement.
 // Shown as floors with a plus: the panel read 1,577 institutions and 92
 // countries in Oct 2026.
-const INSTITUTION_FLOOR = 1700;
-const COUNTRY_COUNT = 98;
+const INSTITUTION_FLOOR = 1800;
+const COUNTRY_COUNT = 100;
 const INSTITUTIONS_LABEL = `${INSTITUTION_FLOOR.toLocaleString("en-US")}+`;
 const COUNTRIES_LABEL = `${COUNTRY_COUNT}+`;
 
@@ -695,7 +695,7 @@ export default function GizmoLanding() {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-white/30 text-xs">2026 FORKSAI. All rights reserved.</span>
+            <span className="text-white/30 text-xs">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
           </div>
         </div>
       </footer>

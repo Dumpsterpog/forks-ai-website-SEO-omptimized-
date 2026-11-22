@@ -2,6 +2,7 @@ import Script from "next/script";
 import ConsentedAnalytics from "../components/ConsentedAnalytics";
 import ConsentBanner from "../components/ConsentBanner";
 import SourceCapture from "../components/SourceCapture";
+import InAppBanner from "../components/InAppBanner";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -80,6 +81,8 @@ export default function RootLayout({ children }) {
       className={`${displayFont.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Inside TikTok's or Instagram's browser, where Google sign-in is refused. */}
+        <InAppBanner />
         {children}
         <SourceCapture />
         <ConsentedAnalytics />

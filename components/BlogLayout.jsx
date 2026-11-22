@@ -207,7 +207,7 @@ export default function BlogLayout({
           <FooterFreeTools />
 
           <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-white/25">© {new Date().getFullYear()} FORKSAI. All rights reserved.</p>
+            <p className="text-xs text-white/25">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</p>
             <p className="text-xs text-white/25">Made for students who want to actually remember what they study.</p>
           </div>
         </div>

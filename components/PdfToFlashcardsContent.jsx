@@ -403,7 +403,7 @@ export default function PDFToFlashcardsPage() {
         </div>
         <FooterFreeTools skin="slate" />
         <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-[11px] text-zinc-700">
-          © {new Date().getFullYear()} FORKSAI. All rights reserved.
+          © {new Date().getFullYear()} FORKSAI LLP. All rights reserved.
         </div>
       </footer>
     </div>

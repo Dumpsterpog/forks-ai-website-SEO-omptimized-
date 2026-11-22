@@ -764,7 +764,7 @@ export default function FlashcardsPage() {
             </div>
           </div>
           <div className="ft-bot">
-            <span>© 2026 FORKSAI. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
           </div>
         </div>
       </footer>

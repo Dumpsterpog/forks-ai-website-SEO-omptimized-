@@ -55,12 +55,14 @@ export async function POST(request) {
   const denied = CATEGORY_IDS.filter((id) => raw[id] !== true);
   const categories = Object.fromEntries(CATEGORY_IDS.map((id) => [id, raw[id] === true]));
 
-  const fwd = request.headers.get("x-forwarded-for") || "";
+  // Cloudflare's headers first (the site runs as a Worker), then the
+  // generic and Vercel ones for a build served anywhere else.
+  const fwd = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";
   const ip = fwd.split(",")[0].trim().slice(0, 64) || null;
   const userAgent = (request.headers.get("user-agent") || "").slice(0, 400) || null;
-  // Vercel resolves this at the edge. Jurisdiction decides which rules apply to
+  // Cloudflare resolves this at the edge. Jurisdiction decides which rules apply to
   // a given record, so it belongs in the record.
-  const country = request.headers.get("x-vercel-ip-country") || null;
+  const country = request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || null;
   const referer = (request.headers.get("referer") || "").slice(0, 300) || null;
 
   const now = Date.now();

@@ -1,4 +1,6 @@
-import HomeLanding from "@/components/HomeLanding";
+import LandingV2 from "@/components/landing/LandingV2";
+// The previous landing page, kept for a one-line switch back:
+// import HomeLanding from "@/components/HomeLanding";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import MaintenancePage from "@/components/maintenance/MaintenancePage";
 
@@ -149,7 +151,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HomeLanding />
+      <LandingV2 />
     </>
   );
 }

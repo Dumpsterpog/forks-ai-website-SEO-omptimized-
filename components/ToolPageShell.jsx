@@ -227,7 +227,7 @@ export function ToolFooter() {
         />
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-white/30 text-xs">{new Date().getFullYear()} FORKSAI. All rights reserved.</span>
+          <span className="text-white/30 text-xs">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
         </div>
       </div>
     </footer>
