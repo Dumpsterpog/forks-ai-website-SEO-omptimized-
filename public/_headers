@@ -1,0 +1,5 @@
+# Static files served straight from Cloudflare's assets skip next.config.mjs's
+# headers(), so HTTPS-only (HSTS) is set here too.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff

@@ -23,6 +23,7 @@ import Miso from "@/components/maintenance/Miso";
 import TutorBoardDemo from "@/components/landing/TutorBoardDemo";
 import ReviewWall from "@/components/landing/ReviewWall";
 import CreatePopup from "@/components/landing/CreatePopup";
+import FooterWordmark from "@/components/landing/FooterWordmark";
 
 const MotionDiv = motion.div;
 
@@ -229,10 +230,14 @@ export default function LandingV2() {
           <span style={{ fontWeight: 500, fontSize: 15, color: SOFT, marginTop: -8 }}>Free to start. No card needed.</span>
         </div>
 
-        {/* The product. This recording stays until the new study screen recording replaces it. */}
+        {/* The product: a screenshot of today's dashboard (25 Nov 2026) until the
+            new recording is ready. The old one, /forksgothroughlanding.mp4, is
+            still in public/ to swap back:
+            <video src="/forksgothroughlanding.mp4" autoPlay muted loop playsInline preload="auto" /> */}
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1100, margin: "64px auto 0", padding: "0 32px 90px" }} className="lv-video-wrap">
-          <div style={{ position: "relative", aspectRatio: "16 / 9", borderRadius: 28, background: INK, overflow: "hidden", lineHeight: 0 }}>
-            <video src="/forksgothroughlanding.mp4" autoPlay muted loop playsInline preload="auto" aria-label="FORKSAI making flashcards from notes and studying them" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          <div style={{ position: "relative", aspectRatio: "16 / 10", borderRadius: 28, background: INK, overflow: "hidden", lineHeight: 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hero-dashboard.webp" width={2000} height={1250} alt="The FORKSAI dashboard: today's review with cards due, the daily goal and the study streak, Miso's tip about the exam, and the plan for today" fetchPriority="high" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
           <div className="lv-video-miso" aria-hidden="true">
             <Miso mood="happy" size={200} title="" />
@@ -375,6 +380,8 @@ export default function LandingV2() {
             <span className="text-white/30 text-xs">FORKSAI is not affiliated with any exam board or testing body.</span>
           </div>
         </div>
+        {/* The big FORKSAI, cut out of study pictures that change every 2 seconds. */}
+        <div style={{ padding: "8px 16px 28px" }}><FooterWordmark font={FONT} /></div>
       </footer>
 
       <style>{`

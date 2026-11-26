@@ -6,16 +6,20 @@ import { TOOL_OG_IMAGE } from "@/lib/studentTools";
 export const metadata = {
   // Absolute rather than the root layout's title template, which spells the
   // brand in mixed case. House style is FORKSAI in caps.
-  title: { absolute: "Negative Marking Calculator: 1/3, 1/4 and Custom Penalties | FORKSAI" },
+  // Search Console (Nov 2026): the page was shown about 4,800 times in four
+  // weeks, mostly for "0.25 negative marking means" and "1/4 negative marking
+  // means", at position 7 to 10, and almost never clicked. The title and
+  // description now answer that question directly.
+  title: { absolute: "0.25 Negative Marking Meaning + Calculator (1/4, 1/3) | FORKSAI" },
   description:
-    "Calculate your exam score with 1/3, 1/4 or custom negative marking. Enter attempted and correct answers, marks per correct and the penalty per wrong answer.",
+    "0.25 negative marking means a quarter of a mark is cut for every wrong answer, so 4 wrong answers cancel 1 right one. See 1/4 and 1/3 worked out, then calculate your score. Free.",
   alternates: {
     canonical: "https://forksai.app/negative-marking-calculator",
   },
   openGraph: {
     type: "website",
     siteName: "FORKSAI",
-    title: "Negative Marking Calculator: Score and Accuracy | FORKSAI",
+    title: "What 0.25 Negative Marking Means, and Your Score | FORKSAI",
     description:
       "Work out your score after the penalty for wrong answers, with your accuracy and the point where guessing stops paying. Free, no signup.",
     url: "https://forksai.app/negative-marking-calculator",

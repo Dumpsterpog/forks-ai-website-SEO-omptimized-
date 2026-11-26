@@ -3,9 +3,12 @@ import { jsonLdHtml } from "@/lib/studentTools";
 import { comparisonJsonLd, TOOL_OG_IMAGE } from "@/lib/comparePages";
 import { REMNOTE_ALTERNATIVE_FAQS } from "@/lib/compareFaqs";
 
-const TITLE = "RemNote Alternative (2026): Cards From Your PDFs | FORKSAI";
+// Search Console (Nov 2026): "remnote alternatives" and "best remnote
+// alternatives" were shown here at position 11 to 17. The page now names the
+// other options honestly, and the title says so.
+const TITLE = "RemNote Alternatives (2026): FORKSAI, Anki, Logseq and More | FORKSAI";
 const DESC =
-  "Want a RemNote alternative that writes the cards for you? Upload a PDF, slides or notes and FORKSAI makes the deck, then schedules reviews with FSRS. Free plan, and where RemNote still wins.";
+  "RemNote alternatives compared: FORKSAI writes the cards from your PDFs, Anki for hand-made decks, Logseq and Obsidian for linked notes with flashcards, Notion for notes alone. Who each one suits.";
 
 export const metadata = {
   // Absolute rather than the root layout's title template, which spells the

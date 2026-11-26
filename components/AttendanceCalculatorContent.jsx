@@ -86,6 +86,12 @@ export default function AttendanceCalculatorContent() {
           classes you can still miss, and how many you would have to attend in a
           row to climb back above the line. Free, no signup, works on your phone.
         </p>
+        <p className="text-[15px] sm:text-base text-[#444] leading-relaxed mb-6 max-w-2xl">
+          <strong className="text-[#111]">The quick formula for 75%:</strong>{" "}
+          classes you must attend in a row = 3 x classes held - 4 x classes
+          attended. With 40 held and 26 attended, that is 120 - 104 = 16 more
+          classes.
+        </p>
 
         <div className={`${cardClass} p-5 sm:p-7`}>
           <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">

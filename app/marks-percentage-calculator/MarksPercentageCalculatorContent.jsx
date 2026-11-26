@@ -64,6 +64,11 @@ export default function MarksPercentageCalculatorContent() {
           50, 100 and 20 can sit in the same list, because the maximum is set
           per row rather than assumed. Free, no signup.
         </p>
+        <p className="text-[15px] sm:text-base text-[#444] leading-relaxed mb-6 max-w-2xl">
+          <strong className="text-[#111]">The formula:</strong> percentage =
+          marks obtained / maximum marks x 100. So 450 out of 500 is 90%, and
+          62 out of 80 is 77.5%.
+        </p>
 
         <div className={`${cardClass} p-5 sm:p-7`}>
           {/* Visual column headings for wide screens. The real labels are on

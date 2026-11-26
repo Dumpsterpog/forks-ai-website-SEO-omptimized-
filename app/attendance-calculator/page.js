@@ -5,9 +5,9 @@ import { ATTENDANCE_FAQS } from "@/lib/toolFaqs";
 export const metadata = {
   // Absolute rather than the root layout's title template, which spells the
   // brand in mixed case. House style is FORKSAI in caps.
-  title: { absolute: "Attendance Calculator (75% Rule) | FORKSAI" },
+  title: { absolute: "Attendance Calculator: How Many Classes to Reach 75%? | FORKSAI" },
   description:
-    "Free attendance calculator for college students. See how many classes you can skip and still hold 75%, or how many you must attend in a row to get back above it.",
+    "How many classes do you need to attend to reach 75%? Enter classes held and attended to see the number to attend in a row, or how many you can still skip. Works for 75%, 80% or any rule. Free.",
   alternates: {
     canonical: "https://forksai.app/attendance-calculator",
   },

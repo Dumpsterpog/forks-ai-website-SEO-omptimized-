@@ -161,6 +161,39 @@ export default function RemNoteAlternativeContent() {
         </p>
       </ToolSection>
 
+      <ToolSection title="Other RemNote alternatives, and who each suits">
+        <p>
+          FORKSAI is one answer. Depending on which half of RemNote you want to
+          replace, one of these may suit you better:
+        </p>
+        <p>
+          <strong>Anki.</strong> The long-standing free flashcard app with
+          spaced repetition and a huge library of shared decks. Best if you are
+          happy writing or importing your own cards and want full control over
+          how they are scheduled.
+        </p>
+        <p>
+          <strong>Logseq.</strong> An open-source, outline-style notes app with
+          flashcards built in, the closest open-source match for RemNote's
+          notes-and-cards-in-one idea.
+        </p>
+        <p>
+          <strong>Obsidian.</strong> A notes app built on plain text files on
+          your own device. Flashcards come from community plugins rather than
+          the app itself, so it suits people who mainly want a knowledge base.
+        </p>
+        <p>
+          <strong>Notion.</strong> Excellent for organising notes, coursework
+          and group projects, but it has no spaced repetition of its own, so
+          revision happens somewhere else.
+        </p>
+        <p>
+          <strong>Quizlet.</strong> Quick to make simple term and definition
+          sets and to study them in different modes, with a large public
+          library. Lighter on scheduling than a spaced repetition app.
+        </p>
+      </ToolSection>
+
       <ToolSection title="When RemNote is the better choice">
         <BetterElsewhere>
           <p>

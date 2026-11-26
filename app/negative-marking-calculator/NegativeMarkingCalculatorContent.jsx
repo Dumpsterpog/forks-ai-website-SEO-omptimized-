@@ -69,6 +69,17 @@ export default function NegativeMarkingCalculatorContent() {
           whatever your own paper uses. Free, no signup.
         </p>
 
+        {/* The short answer most visitors arrive asking for. */}
+        <div className="border-2 border-black rounded-2xl bg-white px-5 py-4 mb-6 max-w-2xl">
+          <p className="text-[15px] sm:text-base text-[#111] leading-relaxed">
+            <strong>Short answer:</strong> 0.25 negative marking (also written 1/4)
+            means a quarter of a mark is taken off for every wrong answer when a
+            right answer earns 1 mark. Four wrong answers cancel one right answer,
+            and questions you leave blank cost nothing. On a 100 question paper
+            with 80 right and 20 wrong, you score 80 minus 5, which is 75.
+          </p>
+        </div>
+
         <div className={`${cardClass} p-5 sm:p-7`}>
           <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
             <NumberField
@@ -222,6 +233,41 @@ export default function NegativeMarkingCalculatorContent() {
         </div>
       </section>
 
+      <ToolSection title="Negative marking at a glance">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[15px] border-collapse">
+            <thead>
+              <tr className="border-b-2 border-black">
+                <th className="py-2 pr-4 font-black">Scheme</th>
+                <th className="py-2 pr-4 font-black">Lost per wrong answer</th>
+                <th className="py-2 font-black">Wrong answers that cancel one right one</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["+1, 0.25 (1/4) negative", "0.25 mark", "4"],
+                ["+4, -1", "1 mark", "4"],
+                ["+2, -0.5", "0.5 mark", "4"],
+                ["+3, -1 (1/3 negative)", "1 mark", "3"],
+                ["+1, 1/3 negative", "0.33 mark", "3"],
+                ["+1, -0.5 (1/2 negative)", "0.5 mark", "2"],
+              ].map(([a, b, c]) => (
+                <tr key={a} className="border-b border-black/15">
+                  <td className="py-2 pr-4 font-bold">{a}</td>
+                  <td className="py-2 pr-4">{b}</td>
+                  <td className="py-2">{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The last column is the quickest way to read any scheme: under 1/4
+          negative marking, every fourth wrong answer wipes out one right answer;
+          under 1/3, every third one does.
+        </p>
+      </ToolSection>
+
       <ToolSection title="How the score is worked out">
         <p>
           Every scheme of this kind is two multiplications and a subtraction.
@@ -304,8 +350,8 @@ export default function NegativeMarkingCalculatorContent() {
 
       <ToolCta
         location="negative_marking_calculator"
-        heading="The best way to beat negative marking is to stop guessing."
-        body="FORKSAI turns your notes, slides and PDFs into flashcards and spaced repetition sessions, so more of the paper is recall instead of a coin toss."
+        heading="Practise under the real marking before the real paper."
+        body="FORKSAI has free past papers for JEE, NEET and other exams, marked with each exam's own negative marking, so you see where guessing helped and where it cost you. Then it turns what you missed into flashcards."
       />
 
       <CalcToolCrossLinks current="/negative-marking-calculator" />
