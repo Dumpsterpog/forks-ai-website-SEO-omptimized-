@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ToolPageShell, { ToolCta, ToolCrossLinks, ToolSection, FaqList, cardClass, inputClass, labelClass } from "@/components/ToolPageShell";
 import { POMODORO_FAQS } from "@/lib/newStudyToolFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 export default function PomodoroTimerContent() {
   const [focus, setFocus] = useState(25), [shortBreak, setShortBreak] = useState(5), [longBreak, setLongBreak] = useState(15);
@@ -40,7 +41,8 @@ export default function PomodoroTimerContent() {
         <div className="grid grid-cols-3 gap-3 mt-8 text-left">{[["focus-min","Focus","focus",focus,setFocus],["short-min","Short break","short",shortBreak,setShortBreak],["long-min","Long break","long",longBreak,setLongBreak]].map(([id,text,kind,value,setter]) => <div key={id}><label htmlFor={id} className={labelClass}>{text}</label><input id={id} type="number" min="1" max="120" className={inputClass} value={value} onChange={e => changeDuration(kind, setter, e.target.value)} /></div>)}</div>
       </div>
     </section>
-    <ToolSection title="How to use a Pomodoro timer for studying"><ol className="list-decimal pl-5 space-y-2"><li>Choose one concrete target, such as answering 20 practice questions.</li><li>Remove notifications and start the focus timer.</li><li>Write distractions down instead of following them.</li><li>Stop when the interval ends and take the break.</li><li>After the break, retrieve what you learned before rereading.</li></ol><p>A timer protects attention, but it does not choose a learning method. Read the <Link href="/blog/pomodoro-technique-for-studying" className="font-bold underline">Pomodoro technique study guide</Link>, pair the interval with <Link href="/blog/active-recall" className="font-bold underline">active recall</Link>, or prepare a deck with the <Link href="/text-to-flashcards" className="font-bold underline">text-to-flashcards tool</Link>.</p></ToolSection>
+    <ToolOffer tool="/pomodoro-timer" />
+    <ToolSection title="How to use a Pomodoro timer for studying"><ol className="list-decimal pl-5 space-y-2"><li>Choose one concrete target, such as answering 20 practice questions.</li><li>Remove notifications and start the focus timer.</li><li>Write distractions down instead of following them.</li><li>Stop when the interval ends and take the break.</li><li>After the break, retrieve what you learned before rereading.</li></ol><p>A timer protects attention, but it does not choose a learning method. Pair the interval with <Link href="/blog/active-recall" className="font-bold underline">active recall</Link>, or prepare a deck with the <Link href="/text-to-flashcards" className="font-bold underline">text-to-flashcards tool</Link>.</p></ToolSection>
     <ToolSection title="Frequently asked questions" id="faq"><FaqList items={POMODORO_FAQS} /></ToolSection>
     <ToolCta location="pomodoro_timer" heading="Fill the focus block with active study" body="FORKSAI turns your course material into editable flashcards and structured review sessions." />
     <ToolCrossLinks current="/pomodoro-timer" />

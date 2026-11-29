@@ -1,4 +1,15 @@
 /** @type {import('next').NextConfig} */
+// The app's own pages (the dashboard repo's src/main.jsx routes) that this
+// site does not have, sent to dashboard.forksai.app by redirects() below.
+const APP_PATHS = [
+  "achievements", "ai-revision", "aiflashcard", "auth-bridge", "case-study", "challenge", "changelog", "cloze", "create",
+  "decks", "desk", "earn", "exam", "exam-planner", "exam-simulator", "exams", "explain-back", "history", "image-occlusion",
+  "insights", "invite", "join-deck", "login", "manual-notes", "mcq-practice", "medical-encyclopedia", "memory-sprint",
+  "mflashcard", "mind-map", "papers", "pdf-to-notes", "podcast", "pomodoro", "premium", "progress", "public-decks",
+  "quick-study", "recall", "revision-flip", "revision-throw", "room", "study", "summarizer", "support", "timer-stats",
+  "tutor", "unsubscribed", "weak-spot-trainer", "onboarding-lab",
+];
+
 const nextConfig = {
   turbopack: {
     root: import.meta.dirname,
@@ -23,7 +34,7 @@ const nextConfig = {
   },
   {
     "source": "/spaced-repetition",
-    "destination": "/blog/spaced-repetition",
+    "destination": "/blog/fsrs-vs-sm2",
     "permanent": true
   },
   {
@@ -41,6 +52,25 @@ const nextConfig = {
     "destination": "/ai-summarizer",
     "permanent": true
   },
+  // Blog posts taken down in the summer, still in Google's crawl ("Crawled,
+  // currently not indexed" in Search Console). Each goes to the page that now
+  // answers the same search, so what they earned is not lost.
+  { "source": "/blog/knowt-alternative", "destination": "/blog/quizlet-alternative", "permanent": true },
+  { "source": "/blog/studyblue-alternative", "destination": "/blog/quizlet-alternative", "permanent": true },
+  { "source": "/blog/chegg-alternative", "destination": "/ai-study-tools", "permanent": true },
+  { "source": "/blog/nursing-flashcards-app", "destination": "/blog/ai-study-tool-nursing-students", "permanent": true },
+  { "source": "/blog/nclex-flashcards-ai", "destination": "/blog/ai-study-tool-nursing-students", "permanent": true },
+  { "source": "/blog/medical-school-flashcards-ai", "destination": "/blog/best-flashcard-app-medical-school", "permanent": true },
+  { "source": "/blog/mcat-flashcards", "destination": "/blog/best-flashcard-app-medical-school", "permanent": true },
+  { "source": "/blog/flashcard-guide", "destination": "/blog/how-to-make-anki-cards", "permanent": true },
+  // Thin or out-of-date posts folded into the stronger page on the same topic (29 Nov 2026).
+  { "source": "/blog/spaced-repetition", "destination": "/blog/fsrs-vs-sm2", "permanent": true },
+  { "source": "/blog/flashcards", "destination": "/blog/how-to-make-anki-cards", "permanent": true },
+  { "source": "/blog/notes-maker", "destination": "/ai-summarizer", "permanent": true },
+  { "source": "/blog/study-modes", "destination": "/learn", "permanent": true },
+  { "source": "/blog/how-to-calculate-gpa", "destination": "/gpa-calculator", "permanent": true },
+  { "source": "/blog/pomodoro-technique-for-studying", "destination": "/pomodoro-timer", "permanent": true },
+  { "source": "/blog/ai-podcasts", "destination": "/ai-study-tools", "permanent": true },
   // Short policy addresses, as older emails and people type them. /privacy
   // fell through to the app fallback and answered a server error.
   { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
@@ -51,10 +81,28 @@ const nextConfig = {
   // domain. The query (payment=success, billing=updated) carries over.
   { "source": "/dashboard", "has": [{ "type": "query", "key": "payment" }], "destination": "https://dashboard.forksai.app/", "permanent": false },
   { "source": "/settings", "destination": "https://dashboard.forksai.app/settings", "permanent": false },
+  // The old /dashboard addresses (the app lived under /dashboard on this
+  // domain before it moved); the payment return above keeps its query.
+  { "source": "/dashboard", "destination": "https://dashboard.forksai.app/", "permanent": false },
+  { "source": "/dashboard/:rest*", "destination": "https://dashboard.forksai.app/:rest*", "permanent": false },
   { "source": "/paid-for-you", "destination": "https://dashboard.forksai.app/paid-for-you", "permanent": false },
   // Sign-up is the Google sign-in on /login; /signup answered a server error.
-  { "source": "/signup", "destination": "/login", "permanent": true },
-  { "source": "/register", "destination": "/login", "permanent": true },
+  { "source": "/signup", "destination": "https://dashboard.forksai.app/login", "permanent": true },
+  { "source": "/register", "destination": "https://dashboard.forksai.app/login", "permanent": true },
+  // Every page of the app, on the app's own domain. They used to be proxied
+  // here by the fallback below, which served the app's HTML at forksai.app
+  // addresses (duplicates of the home page to a search engine) and answered
+  // an unknown address with the app or a server error instead of a 404.
+  // Old links (shared decks, invites, challenges, emails) keep working.
+  ...APP_PATHS.flatMap((path) => [
+    { source: `/${path}`, destination: `https://dashboard.forksai.app/${path}`, permanent: false },
+    { source: `/${path}/:rest*`, destination: `https://dashboard.forksai.app/${path}/:rest*`, permanent: false },
+  ]),
+  // Pages the app and this site both have a root for: only the app's deeper
+  // addresses go there (/flashcards/<deck>, /spaced-repetition/<deck>).
+  ...["flashcards", "spaced-repetition"].map((path) => (
+    { source: `/${path}/:rest+`, destination: `https://dashboard.forksai.app/${path}/:rest+`, permanent: false }
+  )),
   // Short links for bios. Someone who has just watched a video knows what
   // FORKSAI is, so these go straight to the app's sign-up (Miso's onboarding)
   // rather than this landing page, tagged so their sign-ups show by name on
@@ -81,11 +129,12 @@ const nextConfig = {
           destination: "/llms.txt",
         },
       ],
+      // Only what the app still serves at this domain: its API (payment
+      // webhooks and older clients may call forksai.app/api/...) and its
+      // built files. Any other unknown address is this site's 404.
       fallback: [
-        {
-          source: "/:path*",
-          destination: `${oldAppOrigin}/:path*`,
-        },
+        { source: "/api/:path*", destination: `${oldAppOrigin}/api/:path*` },
+        { source: "/assets/:path*", destination: `${oldAppOrigin}/assets/:path*` },
       ],
     };
   },

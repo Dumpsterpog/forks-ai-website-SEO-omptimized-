@@ -1,8 +1,11 @@
+import { OFF_TOPIC_ROBOTS } from "@/lib/offTopicTools";
 import WatermarkImageContent from "./WatermarkImageContent";
 import { toolJsonLd, jsonLdHtml, TOOL_OG_IMAGE } from "@/lib/studentTools";
 import { WATERMARK_IMAGE_FAQS } from "./faqs";
 
 export const metadata = {
+  // A general utility, not a study tool: out of search (lib/offTopicTools.js).
+  robots: OFF_TOPIC_ROBOTS,
   // Absolute rather than the root layout's title template, which spells the
   // brand in mixed case. House style is FORKSAI in caps.
   title: { absolute: "Add a Watermark to an Image, Text or Logo | FORKSAI" },

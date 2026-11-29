@@ -9,12 +9,13 @@ import Link from "next/link";
 import { Check, Copy, Upload } from "lucide-react";
 import { buttonClass } from "@/components/ToolPageShell";
 import { FORMAT_TOOLS } from "@/lib/formatToolsMeta";
+import { onTopic } from "@/lib/offTopicTools";
 import { countToolUse } from "@/lib/toolUsage";
 
 // Internal linking is what makes the nine pages rank as a set instead of nine
 // orphans, so every one of them links to the other eight.
 export function FormatToolCrossLinks({ current }) {
-  const others = FORMAT_TOOLS.filter((tool) => tool.href !== current);
+  const others = FORMAT_TOOLS.filter((tool) => tool.href !== current && onTopic(tool));
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 print:hidden">
       <h2 className="font-serif font-black text-xl text-[#111] mb-4">More free tools</h2>

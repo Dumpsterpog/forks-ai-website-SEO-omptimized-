@@ -1,6 +1,6 @@
 import BlogLayout from "@/components/BlogLayout";
 
-const SEO_TITLE = "FSRS-5 vs SM-2: Why We Upgraded";
+const SEO_TITLE = "FSRS vs SM-2: Why We Upgraded";
 const SEO_DESC =
   "A deep technical breakdown of SM-2 and FSRS-5 — how they work, why SM-2 falls short, and what actually changes when you upgrade from one to the other.";
 const SEO_URL = "https://forksai.app/blog/fsrs-vs-sm2";
@@ -31,12 +31,12 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "FSRS-5 vs SM-2: the algorithm upgrade that actually matters",
+  headline: "FSRS vs SM-2: the algorithm upgrade that actually matters",
   description: SEO_DESC,
   image: "https://forksai.app/body.png",
   datePublished: "2026-05-01",
   dateModified: "2026-05-01",
-  author: { "@type": "Person", name: "Avery Chen" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -53,13 +53,13 @@ export default function BlogFSRSvsSM2Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <BlogLayout
-        title="FSRS-5 vs SM-2: the algorithm upgrade that actually matters"
+        title="FSRS vs SM-2: the algorithm upgrade that actually matters"
         category="Study Science"
-        author="Avery Chen"
+        author="The FORKSAI team"
         date="May 2026"
         readTime="9 min"
-        ctaHeading="Study smarter with FSRS-5."
-        ctaDesc="FORKSAI runs FSRS-5 under every flashcard session. Cards get harder intervals when you rate them Easy, shorter ones when you forget, and the algorithm tightens or loosens around your personal retention target."
+        ctaHeading="Study smarter with FSRS."
+        ctaDesc="FORKSAI runs FSRS under every flashcard session. Cards get harder intervals when you rate them Easy, shorter ones when you forget, and the algorithm tightens or loosens around your personal retention target."
       >
         <p>
           Spaced repetition software has had one algorithm at its core for thirty years: SM-2, written by Piotr Wozniak for SuperMemo 2 in 1987. It became the default choice for flashcard apps everywhere, and most of what the internet describes when it talks about spaced repetition is a direct implementation of it.
@@ -98,7 +98,7 @@ export default function BlogFSRSvsSM2Page() {
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">The two-component memory model behind FSRS</h3>
         <p>
-          FSRS stands for Free Spaced Repetition Scheduler. It was developed by Jarrett Ye (working under the name L-M Sherlock) starting around 2022, and has gone through five major versions. FSRS-5 is the current version and is what FORKSAI runs.
+          FSRS stands for Free Spaced Repetition Scheduler. It was developed by Jarrett Ye (working under the name L-M Sherlock) starting around 2022, and has gone through five major versions. FORKSAI ran FSRS-5 when this post was written, and moved to FSRS-6, the current version, on 7 November 2026. FSRS-6 also learns how steep your forgetting curve is instead of fixing its shape, and the rest of this post still holds for it. Since 23 November 2026 FORKSAI also <a href="/blog/spaced-repetition-fitted-to-you" className="font-bold text-[#111] underline underline-offset-2">fits the schedule to your own memory</a> after 400 reviews.
         </p>
         <p>
           FSRS is built on a two-component model of memory. Every card has two properties: stability (S) and difficulty (D). Stability is measured in days and represents how long until your probability of recall drops to your desired retention target, typically 90 percent. A stability of 30 means you have a 90 percent chance of recalling the card 30 days from now. Difficulty is a number from 1 to 10 reflecting how inherently hard the card is for you.
@@ -169,7 +169,7 @@ export default function BlogFSRSvsSM2Page() {
           The second practical difference is the elimination of ease hell. In FORKSAI's implementation, difficulty is recalculated on each review using a mean-reversion formula that pulls it gently back toward a per-card baseline. A string of hard reviews on a difficult anatomy term does not trap that card in a permanent daily loop the way SM-2 ease degradation did. Cards that were stuck before the upgrade gradually recover their intervals as FSRS-5 accumulates evidence about your actual recall.
         </p>
         <p>
-          The third practical difference is the retention target. In FORKSAI Settings, under Scheduling, you choose 85, 90, or 95 percent. This is not a display preference -- it changes the interval every card receives on every review. If you are preparing for an exam in two weeks, 95 percent compresses intervals and keeps cards cycling more aggressively through your queue. If you are a medical student maintaining knowledge across a five-year residency, 85 percent extends intervals, reduces daily review load, and lets the algorithm work over longer timescales. FORKSAI's Weak Spot Trainer also runs on FSRS-5 data, surfacing cards where your recall probability has dropped the furthest so you spend session time where it counts most.
+          The third practical difference is the retention target. In FORKSAI Settings, under Scheduling, you choose 85, 90, or 95 percent. This is not a display preference -- it changes the interval every card receives on every review. If you are preparing for an exam in two weeks, 95 percent compresses intervals and keeps cards cycling more aggressively through your queue. If you are a medical student maintaining knowledge across a five-year residency, 85 percent extends intervals, reduces daily review load, and lets the algorithm work over longer timescales. FORKSAI's round of only the cards you keep missing draws on the same data, so you spend session time where recall has dropped the furthest.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">Why the algorithm matters more than the interface</h3>

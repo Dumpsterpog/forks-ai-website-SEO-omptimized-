@@ -21,7 +21,7 @@ const JOBS = [
   {
     job: "Decide what to revise today",
     forksai:
-      "FSRS-5 spaced repetition schedules it. You rate each card 1 to 4 and the algorithm sets the next interval per card.",
+      "FSRS spaced repetition schedules it. You rate each card 1 to 4 and the algorithm sets the next interval per card.",
   },
   {
     job: "Find out what you are bad at",
@@ -31,7 +31,7 @@ const JOBS = [
   {
     job: "Test yourself properly",
     forksai:
-      "Exam Simulator writes MCQs from your deck with a timer and a score. Explain Back has you type an answer in your own words and grades it. MCQ practice and Memory Sprint cover the quicker drills.",
+      "Exam Simulator writes MCQs from your deck with a timer and a score. Explain Back has you type an answer in your own words and grades it. Quiz rounds and timed rounds against the clock cover the quicker drills.",
   },
   {
     job: "Get notes from a source document",
@@ -89,10 +89,11 @@ export default function ForksaiVsNotionContent() {
           rows={JOBS}
         />
         <p>
-          There are twelve study modes in total. The ones above plus flip review,
-          a swipe mode for fast sorting, a Weak Spot Trainer that loads only your
-          high forget count cards, an AI tutor with evaluation, explanation, hint
-          and Socratic modes, image occlusion for diagrams, and a Pomodoro mode.
+          Beyond the ones above there is flip review, a swipe round for fast
+          sorting, fill in the blanks, a round of only the cards you keep
+          missing, a timed round against the clock, image occlusion for
+          diagrams, a focus timer, and Miso, the
+          AI tutor, who teaches the cards you got wrong on a whiteboard.
         </p>
       </ToolSection>
 
@@ -160,7 +161,7 @@ export default function ForksaiVsNotionContent() {
             why testing yourself beats rereading
           </Link>
           , and{" "}
-          <Link href="/blog/spaced-repetition" className="font-bold text-[#111] underline underline-offset-2">
+          <Link href="/blog/fsrs-vs-sm2" className="font-bold text-[#111] underline underline-offset-2">
             what spaced repetition is actually doing
           </Link>
           . If you would rather see it work, the{" "}

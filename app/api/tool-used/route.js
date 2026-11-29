@@ -10,7 +10,7 @@
 // Nothing about the caller is read: no uid, no IP, no user agent, no referrer.
 // The request is not even parsed beyond the slug.
 
-import { ALL_TOOLS } from "@/app/tools/toolGroups";
+import { EVERY_TOOL } from "@/app/tools/toolGroups";
 import { FieldValue, getDb } from "@/lib/firebaseAdmin";
 
 // The Admin SDK is not edge-compatible.
@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 // Read out of the lists that already own the tools, so the endpoint can only
 // ever touch a document that corresponds to a real page. Without this the URL
 // would let anyone create arbitrary documents in the collection.
-const KNOWN_SLUGS = new Set(ALL_TOOLS.map((tool) => tool.href.replace(/^\//, "")));
+const KNOWN_SLUGS = new Set(EVERY_TOOL.map((tool) => tool.href.replace(/^\//, "")));
 
 export async function POST(request) {
   let tool;

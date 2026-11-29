@@ -118,7 +118,7 @@ export function CompareCta({ heading, body, location }) {
         <button
           onClick={() => {
             trackSignupClick(location, "signup");
-            goToDashboard();
+            goToDashboard({ entry: location });
           }}
           className="inline-flex items-center gap-2 border-2 border-black rounded-xl px-5 py-3 text-sm font-black text-[#111] bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
         >

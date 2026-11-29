@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-03-01",
   dateModified: "2026-03-01",
-  author: { "@type": "Person", name: "Jordan Lee" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogStudyModesPage() {
       <BlogLayout
         title="The problem with rereading the textbook"
         category="Study Science"
-        author="Jordan Lee"
+        author="The FORKSAI team"
         date="March 2026"
         readTime="6 min"
         ctaHeading="Study with intent."

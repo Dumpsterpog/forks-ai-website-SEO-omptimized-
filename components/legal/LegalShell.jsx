@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Miso from "@/components/maintenance/Miso";
 import { legalDisplay, legalBody } from "@/lib/legalFonts";
+import SiteFooter from "@/components/site/SiteFooter";
 
 // The one layout the three legal pages share (privacy policy, terms, refund
 // policy), in the landing page's look: ink on the pale lilac ground, electric
@@ -164,24 +165,7 @@ export default function LegalShell({ page, title, intro, version, updated, chang
       </main>
 
       {/* ── Footer ── */}
-      <footer style={{ background: INK, color: "#fff" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "36px 24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
-          <div>
-            <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 20, color: LIME }}>FORKSAI</div>
-            <p style={{ margin: "4px 0 0", fontSize: 14, color: "rgba(255,255,255,0.6)" }}>
-              Questions about this page? <a href="mailto:team.forksai@gmail.com" style={{ color: "#fff", textUnderlineOffset: 3 }}>team.forksai@gmail.com</a>
-            </p>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 20, fontSize: 14 }}>
-            {PAGES.map((p) => (
-              <Link key={p.key} href={p.href} style={{ color: p.key === page ? LIME : "rgba(255,255,255,0.7)", textDecoration: "none", fontWeight: p.key === page ? 700 : 500 }}>
-                {p.key === "privacy" ? "Privacy Policy" : p.key === "terms" ? "Terms & Conditions" : "Refund Policy"}
-              </Link>
-            ))}
-            <span style={{ color: "rgba(255,255,255,0.45)" }}>{new Date().getFullYear()} FORKSAI</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <style>{LEGAL_CSS}</style>
     </div>

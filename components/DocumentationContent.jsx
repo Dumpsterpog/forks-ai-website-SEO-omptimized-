@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { X, Check, Copy, BookOpen } from "lucide-react";
 import { dmSerifDisplay, dmSans } from "@/lib/fonts";
+import SiteFooter from "@/components/site/SiteFooter";
 
 /* ── Code block ── */
 function CodeBlock({ code, label }) {
@@ -153,7 +154,7 @@ const sections = [
     id: "revision-modes",
     title: "Revision Modes",
     content: [
-      "FORKSAI has 12 study modes: 7 classic modes on the free plan (Flip Cards, Throw Cards, MCQ Quiz, Spaced Repetition, Weak Spot Trainer, Memory Sprint, Pomodoro) and 5 AI-powered modes on Premium (AI Revision, Exam Simulator, Explain Back, Case Study, Interactive Mind Map).",
+      "Reviews come first: each card is asked as a pick from four, a typed answer or a fill in the blank, and FSRS spaced repetition decides when it comes back. Beyond reviews there are Learn it (flip cards), Test yourself (a quiz round), Fill in the blanks, Swipe it, a round of only the cards you keep missing, a timed round against the clock, a focus timer and image occlusion for diagrams, and all of those are free. The AI ways to study are Miso the AI tutor, Explain Back, mock exams, mind maps and case studies. The free plan includes a small allowance of most of them (a few tutor and Explain Back cards a week, one mock exam a month, one mind map a week); Scholar opens them fully, and case studies are Scholar only.",
       "This section documents the two flip-based modes in full, because they are where most people start. The remaining classic modes are covered on the Learn Mode page, and the AI modes under Premium Features below.",
       "Switching between modes across study sessions is effective - different formats activate different retrieval pathways, which strengthens long-term retention.",
       "### Flip Cards",
@@ -270,7 +271,7 @@ const sections = [
       "### Free plan includes",
       "One AI-generated flashcard deck every week - upload a PDF or paste text and get a deck of up to 20 cards. The next free deck is ready seven days after the last.",
       "Manual flashcard creation - create and edit decks by writing your own cards, with no limit on decks or cards.",
-      "The 7 classic revision modes and FSRS-5 spaced repetition - study any deck as often as you like.",
+      "The 7 classic revision modes and FSRS spaced repetition - study any deck as often as you like.",
       "Full study dashboard - timer, goals, streak tracking, activity heatmap, and study statistics.",
       "Achievement tracking - all achievements are available and unlock on both free and Premium plans.",
       "Complete deck and study history - full access to all your past decks and recorded sessions.",
@@ -623,17 +624,7 @@ export default function DocumentationContent() {
           </div>
 
         {/* ── FOOTER ── */}
-        <footer className="border-t border-white/5 px-6 md:px-12 py-8 mt-8">
-          <div className="max-w-2xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-700">
-            <span>© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
-            <div className="flex items-center gap-5">
-              <a href="/" className="hover:text-white transition-colors">Home</a>
-              <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
-              <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-              <a href="mailto:team.forksai@gmail.com" className="hover:text-white transition-colors">Contact</a>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
       </div>
 

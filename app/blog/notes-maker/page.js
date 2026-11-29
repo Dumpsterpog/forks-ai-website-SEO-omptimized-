@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-04-01",
   dateModified: "2026-04-01",
-  author: { "@type": "Person", name: "Sam Rivera" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogNotesMakerPage() {
       <BlogLayout
         title="I stopped taking notes in lecture. Here is what happened."
         category="AI Tools"
-        author="Sam Rivera"
+        author="The FORKSAI team"
         date="April 2026"
         readTime="5 min"
         ctaHeading="Turn documents into clean notes."

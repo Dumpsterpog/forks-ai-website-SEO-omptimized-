@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import ToolPageShell, { ToolCta, ToolCrossLinks, ToolSection, FormulaBlock, FaqList, cardClass, inputClass, labelClass } from "@/components/ToolPageShell";
 import { GPA_FAQS } from "@/lib/newStudyToolFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 const starter = [
   { id: 1, course: "Anatomy", credits: "4", points: "3.7" },
@@ -45,7 +46,8 @@ export default function GpaCalculatorContent() {
         </div>
       </div>
     </section>
-    <ToolSection title="How to calculate GPA"><p>A credit-weighted GPA gives courses with more credits more influence. Multiply each course grade point by its credits, add the results, and divide by total credits.</p><FormulaBlock>GPA = sum(grade points × course credits) ÷ total credits</FormulaBlock><p>This tool accepts grade points rather than letter grades because letter-to-point rules differ by institution. Check your handbook before entering them. For an official result, follow your registrar&apos;s rules for repeats, transfers and pass/fail courses. See the <Link href="/blog/how-to-calculate-gpa" className="font-bold underline">worked GPA calculation guide</Link> for a complete example.</p></ToolSection>
+    <ToolOffer tool="/gpa-calculator" />
+    <ToolSection title="How to calculate GPA"><p>A credit-weighted GPA gives courses with more credits more influence. Multiply each course grade point by its credits, add the results, and divide by total credits.</p><FormulaBlock>GPA = sum(grade points × course credits) ÷ total credits</FormulaBlock><p>This tool accepts grade points rather than letter grades because letter-to-point rules differ by institution. Check your handbook before entering them. For an official result, follow your registrar&apos;s rules for repeats, transfers and pass/fail courses. A worked example: a 4-credit course at A (4.0) and a 3-credit course at B (3.0) give (4 × 4.0 + 3 × 3.0) ÷ 7 = 25 ÷ 7 = 3.57.</p></ToolSection>
     <ToolSection title="Turn the result into a study decision"><p>A GPA describes completed work; it does not tell you which topic to study next. Use the <Link href="/study-planner" className="font-bold underline">exam study planner</Link> to divide the remaining material across your available days, or calculate the score needed in one course with the <Link href="/final-grade-calculator" className="font-bold underline">final grade calculator</Link>.</p></ToolSection>
     <ToolSection title="Frequently asked questions" id="faq"><FaqList items={GPA_FAQS} /></ToolSection>
     <ToolCta location="gpa_calculator" heading="Know the number. Improve the next study session." body="Turn course notes and slides into editable flashcards, then review the material you still need to retrieve reliably." />

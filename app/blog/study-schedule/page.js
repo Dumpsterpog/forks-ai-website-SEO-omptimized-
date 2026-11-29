@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-04-01",
   dateModified: "2026-04-01",
-  author: { "@type": "Person", name: "Alex Morgan" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogStudySchedulePage() {
       <BlogLayout
         title="Why your study schedule keeps falling apart"
         category="Productivity"
-        author="Alex Morgan"
+        author="The FORKSAI team"
         date="April 2026"
         readTime="5 min"
         ctaHeading="Consistency matters more than perfection."

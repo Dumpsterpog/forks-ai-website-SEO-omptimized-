@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-04-01",
   dateModified: "2026-04-01",
-  author: { "@type": "Person", name: "Alex Morgan" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogFlashcardsPage() {
       <BlogLayout
         title="Why traditional flashcards are slowing you down"
         category="AI Tools"
-        author="Alex Morgan"
+        author="The FORKSAI team"
         date="April 2026"
         readTime="4 min"
         ctaHeading="Ready to stop typing cards manually?"

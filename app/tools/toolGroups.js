@@ -13,6 +13,7 @@ import { IMAGE_TOOLS } from "@/lib/imageTools";
 import { PDF_TOOLS } from "@/lib/pdfTools";
 import { FORMAT_TOOLS } from "@/lib/formatToolsMeta";
 import { TEXT_TOOLS } from "@/lib/textToolsList";
+import { onTopic } from "@/lib/offTopicTools";
 
 // The converter group is the longest, and its source order is the order the
 // pages were built in, which buries the ones people arrive looking for.
@@ -79,4 +80,10 @@ export const TOOL_GROUPS = [
   },
 ];
 
+// Every tool page, off-topic ones included, for the usage counter.
+export const EVERY_TOOL = TOOL_GROUPS.flatMap((group) => group.tools);
+
+// The study tools: what the hub, the footers and the sitemap list. The
+// developer and general utilities (lib/offTopicTools.js) are left out.
+for (const group of TOOL_GROUPS) group.tools = group.tools.filter(onTopic);
 export const ALL_TOOLS = TOOL_GROUPS.flatMap((group) => group.tools);

@@ -14,6 +14,7 @@ import {
   clamp,
   cropRect,
 } from "@/lib/imageTools";
+import { onTopic } from "@/lib/offTopicTools";
 
 export function Field({ id, label, hint, children }) {
   return (
@@ -413,7 +414,7 @@ export function PrivacyCallout() {
 }
 
 export function ImageToolCrossLinks({ current }) {
-  const others = IMAGE_TOOLS.filter((tool) => tool.href !== current);
+  const others = IMAGE_TOOLS.filter((tool) => tool.href !== current && onTopic(tool));
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 print:hidden">
       <h2 className="font-serif font-black text-xl text-[#111] mb-4">More free image tools</h2>

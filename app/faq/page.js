@@ -8,6 +8,7 @@ export const metadata = {
     canonical: "https://forksai.app/faq",
   },
   openGraph: {
+    images: [{ url: "https://forksai.app/body.png", width: 1200, height: 630 }],
     type: "website",
     title: "FAQ | FORKSAI",
     description:
@@ -42,7 +43,7 @@ const faqSchema = {
       name: "Is FORKSAI free to use?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck every week (up to 20 cards each), one set of AI notes, unlimited manual flashcard creation, 7 of the 12 study modes with FSRS-5 spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. The free AI deck renews every week, and Premium is what you buy when you want to generate more than that.",
+        text: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck every week (up to 20 cards each), one set of AI notes, unlimited manual flashcard creation, every non-AI study mode with FSRS spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. The free AI deck renews every week, and Premium is what you buy when you want to generate more than that.",
       },
     },
     {

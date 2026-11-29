@@ -41,7 +41,7 @@ const JOBS = [
   {
     job: "Drill only the cards you keep failing",
     forksai:
-      "Weak Spot Trainer loads only cards with a high forget count and loops until you clear all of them.",
+      "A round of only the cards you keep missing, and cards forgotten four or more times can be rewritten into smaller cards with a memory hook.",
   },
   {
     job: "Rehearse under exam conditions",
@@ -101,12 +101,14 @@ export default function RemNoteAlternativeContent() {
           rows={JOBS}
         />
         <p>
-          There are twelve study modes in total. Beyond spaced repetition and
-          plain flip review there is a swipe mode for fast sorting, a timed
-          Memory Sprint, MCQ practice, Explain Back where you type an answer in
-          your own words and the AI grades it and hints, an AI tutor with
-          evaluation, explanation, hint and Socratic modes, image occlusion for
-          diagrams, and a Pomodoro mode.
+          Reviews quiz you rather than just flipping: each card is asked as a
+          pick from four, a typed answer or a fill in the blank, and a typed
+          answer with a small typo still counts. Beyond reviews there is plain
+          flip review, a swipe round for fast sorting, a timed round against
+          the clock, Explain Back where you type an answer in your own words and
+          the AI grades it, mock exams, mind maps, image occlusion for
+          diagrams, a focus timer, and Miso, the AI tutor, who teaches on a
+          whiteboard.
         </p>
       </ToolSection>
 
@@ -130,10 +132,11 @@ export default function RemNoteAlternativeContent() {
       <ToolSection title="If you are a medical student">
         <p>
           Medical is the heaviest use case on the platform, so there are a few
-          things aimed at it directly. The Medical Encyclopedia takes any
-          medical term and returns an anatomy and location breakdown, with
-          physiology and clinical significance sections on the paid plan. Image
-          occlusion covers the labelling work that diagrams demand. Case Study
+          things aimed at it directly. Miso, the AI tutor, teaches your own
+          lecture PDF out loud on a whiteboard and shows the figures from your
+          pages. Image occlusion covers the labelling work that diagrams demand.
+          Past papers for NEET UG sit like the real computer-based test,
+          marked the way NTA marks them. Case Study
           Mode generates a clinical scenario out of a deck you already have, so
           the same cards get tested as applied reasoning rather than recall.
         </p>

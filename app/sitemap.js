@@ -1,10 +1,16 @@
 import { SEARCH_OPPORTUNITY_POSTS } from "@/lib/searchOpportunityPosts";
+import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { TOOLS_HUB } from "@/lib/studentTools";
 import { ALL_TOOLS } from "@/app/tools/toolGroups";
 import { COMPARE_PAGES } from "@/lib/comparePages";
+import { FEATURE_PATHS } from "@/lib/featurePages";
+import { getPastPapers, pastPaperUrl } from "@/lib/pastPaperPages";
+
+// Rewritten in the home page's design on this day, with new copy and links.
+const REDESIGNED = "2026-11-28";
 
 import { STUDENT_AUDIENCES } from "@/lib/studentAudiences";
-import { getPublicDecks } from "@/lib/publicDecks";
+import { deckIndexable, getPublicDecks } from "@/lib/publicDecks";
 
 const BASE_URL = "https://forksai.app";
 
@@ -18,24 +24,15 @@ const TOOL_PAGES = ALL_TOOLS.map((tool) => tool.href);
 // and this file at once.
 const COMPARISON_PAGES = COMPARE_PAGES.map((page) => page.href);
 
+// The product pages drawn from lib/featurePages.js carry the day they were
+// last rewritten, so a recrawl is asked for when their content changes.
 const FEATURE_PAGES = [
-  "/ai-flashcards",
-  "/ai-summarizer",
-  "/pdf-to-flashcards",
-  "/ai-study-tools",
-  "/flashcards",
-  "/learn",
-  "/notes",
-  "/clipstudio",
+  ...FEATURE_PATHS,
   "/android",
 ];
 
 const BLOG_POSTS = [
-  "/blog/flashcards",
-  "/blog/notes-maker",
-  "/blog/study-modes",
-  "/blog/ai-podcasts",
-  "/blog/spaced-repetition",
+  ...FIELD_NOTES.map((p) => `/blog/${p.slug}`),
   "/blog/active-recall",
   "/blog/exam-prep",
   "/blog/study-schedule",
@@ -55,6 +52,9 @@ export const dynamic = "force-static";
 export default async function sitemap() {
   // The shared decks, read from the app at build time like their pages.
   const decks = await getPublicDecks();
+  // The published past papers, read the same way (lib/pastPaperPages.js).
+  const papers = await getPastPapers();
+  const paperExams = [...new Set(papers.map((p) => p.examId))];
 
   // Omit unknown modification dates instead of reporting each build as a content update.
 
@@ -67,21 +67,37 @@ export default async function sitemap() {
   return [
     {url: `${BASE_URL}/resources/student-study-kit`,lastModified:"2026-09-16"},
     entry("/", { changeFrequency: "weekly", priority: 1.0 }),
-    ...STUDENT_AUDIENCES.map(a => ({ url: `${BASE_URL}/for/${a.slug}`, lastModified: "2026-09-16" })),
-    ...FEATURE_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.9 })),
+    ...STUDENT_AUDIENCES.map((a) => ({ url: `${BASE_URL}/for/${a.slug}`, lastModified: REDESIGNED })),
+    ...FEATURE_PAGES.map((p) => ({
+      ...entry(p, { changeFrequency: "monthly", priority: 0.9 }),
+      ...(FEATURE_PATHS.includes(p) ? { lastModified: REDESIGNED } : {}),
+    })),
     ...COMPARISON_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.8 })),
     entry(TOOLS_HUB, { changeFrequency: "monthly", priority: 0.8 }),
-    ...TOOL_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.8 })),
+    ...TOOL_PAGES.map((p) => ({
+      ...entry(p, { changeFrequency: "monthly", priority: 0.8 }),
+      // Its short answer now covers 1/3 negative marking too.
+      ...(p === "/negative-marking-calculator" ? { lastModified: REDESIGNED } : {}),
+    })),
     ...SEARCH_OPPORTUNITY_POSTS.map(p => ({
       url: `${BASE_URL}/blog/${p.slug}`,
-      lastModified: p.datePublished || "2026-09-16",
+      lastModified: p.dateModified || p.datePublished || "2026-09-16",
     })),
     entry("/blogs", { changeFrequency: "weekly", priority: 0.7 }),
     ...BLOG_POSTS.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.6 })),
     ...APPLY_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.5 })),
     ...LEGAL_PAGES.map((p) => entry(p, { changeFrequency: "yearly", priority: 0.3 })),
+    entry("/past-papers", { changeFrequency: "weekly", priority: 0.8 }),
+    ...paperExams.map((e) => entry(`/past-papers/${e}`, { changeFrequency: "weekly", priority: 0.8 })),
+    ...[...new Set(papers.filter((p) => p.year).map((p) => `${p.examId}/${p.year}`))].map((k) => entry(`/past-papers/${k}`, { changeFrequency: "monthly", priority: 0.8 })),
+    ...papers.map((p) => ({
+      url: `${BASE_URL}${pastPaperUrl(p)}`,
+      ...(p.updatedAt ? { lastModified: new Date(p.updatedAt).toISOString().slice(0, 10) } : {}),
+      changeFrequency: "yearly",
+      priority: 0.7,
+    })),
     entry("/flashcard-decks", { changeFrequency: "weekly", priority: 0.7 }),
-    ...decks.map((d) => ({
+    ...decks.filter(deckIndexable).map((d) => ({
       url: `${BASE_URL}/flashcard-decks/${d.slug}`,
       ...(d.updatedAt ? { lastModified: d.updatedAt.slice(0, 10) } : {}),
       changeFrequency: "monthly",

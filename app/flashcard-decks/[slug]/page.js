@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import StudyResourceLinks from "@/components/StudyResourceLinks";
-import FooterFreeTools from "@/components/FooterFreeTools";
-import { APP_DECK_URL, getPublicDeck, getPublicDecks, relatedDecks } from "@/lib/publicDecks";
+import { deckIndexable, getPublicDeck, getPublicDecks, relatedDecks } from "@/lib/publicDecks";
+import SitePage from "@/components/site/SitePage";
+import CtaButton from "@/components/site/CtaButton";
+import RelatedPages from "@/components/site/RelatedPages";
+import { Crumbs, PaperCard } from "@/components/site/PaperBits";
 
 // A public deck as a page: its cards in full, readable by search engines, with
 // the way into FORKSAI to study them. Built for every public deck at build
@@ -24,18 +26,30 @@ export async function generateMetadata({ params }) {
   const deck = await getPublicDeck(slug);
   if (!deck) return {};
   const url = `https://forksai.app/flashcard-decks/${deck.slug}`;
-  const title = `${deck.title} Flashcards`;
+  const title = `${clip(deck.title, 60)} Flashcards: ${deck.cardCount} Questions and Answers`;
   const description = clip(
-    `${deck.cardCount} free flashcards on ${deck.title}. ${deck.cards[0]?.q || ""} Study them with spaced repetition on FORKSAI.`,
+    `${deck.cardCount} free ${deck.title} flashcards with answers. ${deck.cards[0]?.q || ""} Quiz yourself on them free on FORKSAI.`,
     158,
   );
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(deckIndexable(deck) ? {} : { robots: { index: false, follow: true } }),
     openGraph: { type: "article", title: `${title} | FORKSAI`, description, url, images: [{ url: "/body.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: `${title} | FORKSAI`, description, images: ["/body.png"] },
   };
+}
+
+// The study offer between the cards and after them.
+function Band({ at, deck, where, studyPath }) {
+  return (
+    <div className="sx-band" style={{ padding: "30px 22px", borderRadius: 26, margin: "34px 0" }}>
+      <p style={{ margin: 0, fontWeight: 800, fontSize: 21, color: "#fff", lineHeight: 1.25 }}>{at === "end" ? `Study ${clip(deck.title, 40)} the way that sticks` : "Reading the answers is not the same as knowing them."}</p>
+      <p style={{ margin: 0, color: "#C9C1DA", fontSize: 16, maxWidth: 520, lineHeight: 1.5 }}>FORKSAI quizzes you on these cards, marks your answers and brings back the ones you miss right before you would forget them.</p>
+      <CtaButton where={`${where}_${at}`} path={studyPath} tone="lime" size="md">Quiz me on these cards, free</CtaButton>
+    </div>
+  );
 }
 
 export default async function DeckPage({ params }) {
@@ -45,7 +59,6 @@ export default async function DeckPage({ params }) {
   const decks = await getPublicDecks();
   const more = relatedDecks(deck, decks);
   const url = `https://forksai.app/flashcard-decks/${deck.slug}`;
-  const studyUrl = APP_DECK_URL(deck.id);
 
   const schema = [
     {
@@ -74,78 +87,56 @@ export default async function DeckPage({ params }) {
     },
   ];
 
+  const where = "deck_page";
+  const studyPath = `/decks/${encodeURIComponent(deck.id)}`;
   return (
-    <>
+    <SitePage where={where}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <header className="border-b-2 border-black px-6 py-5">
-        <Link href="/" className="font-bold text-xl">FORKSAI</Link>
-      </header>
-      <main className="max-w-4xl mx-auto px-6 py-12 w-full">
-        <nav aria-label="Breadcrumb" className="text-sm mb-8">
-          <Link href="/" className="underline">Home</Link> / <Link href="/flashcard-decks" className="underline">Flashcard decks</Link> / {clip(deck.title, 50)}
-        </nav>
-        <p className="font-bold uppercase tracking-widest text-sm mb-4">Free flashcard deck</p>
-        <h1 className="text-4xl sm:text-5xl font-extrabold mb-4 break-words">{deck.title} flashcards</h1>
-        <p className="text-lg mb-2">
-          {deck.cardCount} cards{deck.difficulty ? `, ${LEVEL[deck.difficulty]}` : ""}, made and shared by a student on FORKSAI.
-        </p>
-        {deck.description && <p className="leading-relaxed mb-2">{deck.description}</p>}
+      <section className="sx-sec" style={{ maxWidth: 940, paddingTop: 130, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, textAlign: "center" }}>
+        <Crumbs items={[["FORKSAI", "/"], ["Flashcard decks", "/flashcard-decks"], [clip(deck.title, 40)]]} />
+        <h1 className="sx-h1" style={{ fontSize: "clamp(34px, 5.6vw, 70px)", overflowWrap: "anywhere" }}>{deck.title} flashcards</h1>
+        <p className="sx-lead">{deck.cardCount} cards{deck.difficulty ? `, ${LEVEL[deck.difficulty].toLowerCase()}` : ""}, made and shared by a student on FORKSAI.{deck.description ? ` ${deck.description}` : ""}</p>
+        <CtaButton where={`${where}_hero`} path={studyPath}>Quiz me on these cards, free</CtaButton>
+        <span className="sx-note" style={{ marginTop: -6 }}>Or <Link href="/ai-flashcards" style={{ fontWeight: 800 }}>make a deck from your own notes</Link>. No card needed.</span>
+      </section>
 
-        <div className="flex flex-wrap gap-3 mt-6">
-          <a href={studyUrl} className="inline-block bg-black text-white px-6 py-4 font-bold rounded-lg">Study these cards free</a>
-          <Link href="/ai-flashcards" className="inline-block border-2 border-black px-6 py-4 font-bold rounded-lg">Make a deck from your own notes</Link>
-        </div>
-        <p className="text-sm mt-4 leading-relaxed">
-          FORKSAI brings each card back with spaced repetition, right before you would forget it. Free to start, no card needed.
-        </p>
-
-        <section className="mt-12" aria-labelledby="cards-heading">
-          <h2 id="cards-heading" className="text-2xl font-bold mb-6">All {deck.cardCount} cards</h2>
-          <ol className="space-y-4">
-            {deck.cards.map((c, i) => (
-              <li key={i} className="border-2 border-black rounded-lg p-5 bg-white">
-                <p className="text-sm font-bold uppercase tracking-widest mb-2">Card {i + 1}</p>
-                <p className="font-bold leading-relaxed break-words">{c.q}</p>
+      <section className="sx-sec sx-narrow" style={{ marginTop: 60 }} aria-labelledby="cards-heading">
+        <h2 id="cards-heading" className="sx-h3" style={{ marginBottom: 20 }}>All {deck.cardCount} cards</h2>
+        <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+          {deck.cards.map((c, i) => (
+            <li key={i}>
+              <div style={{ background: "#fff", border: "2px solid #E7E4EE", borderRadius: 20, padding: "18px 20px" }}>
+                <h3 style={{ margin: 0, fontSize: 17.5, lineHeight: 1.5, fontWeight: 700, overflowWrap: "anywhere" }}><span style={{ fontFamily: "var(--font-jetbrains), monospace", marginRight: 8, color: "#3B2E52" }}>{i + 1}.</span>{c.q}</h3>
                 {Array.isArray(c.options) && c.options.length > 0 ? (
-                  <ul className="mt-3 space-y-1">
+                  <ul style={{ margin: "12px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
                     {c.options.map((o, j) => (
-                      <li key={j} className={`leading-relaxed break-words ${c.correct?.includes(j) ? "font-bold" : ""}`}>
+                      <li key={j} style={{ fontSize: 16, lineHeight: 1.5, overflowWrap: "anywhere", fontWeight: c.correct?.includes(j) ? 800 : 400, color: c.correct?.includes(j) ? "#11002e" : "#2A1F40" }}>
                         {String.fromCharCode(65 + j)}. {o}{c.correct?.includes(j) ? " (correct)" : ""}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 leading-relaxed break-words border-t border-black/20 pt-3">{c.a}</p>
+                  <p style={{ margin: "12px 0 0", paddingTop: 12, borderTop: "2px solid #E7E4EE", fontSize: 16, lineHeight: 1.6, color: "#2A1F40", overflowWrap: "anywhere" }}>{c.a}</p>
                 )}
-              </li>
-            ))}
-          </ol>
-        </section>
+              </div>
+              {i === 9 && deck.cards.length > 14 && <Band at="mid" deck={deck} where={where} studyPath={studyPath} />}
+            </li>
+          ))}
+        </ol>
+        <Band at="end" deck={deck} where={where} studyPath={studyPath} />
+      </section>
 
-        <section className="mt-12 border-2 border-black rounded-lg p-6">
-          <h2 className="text-2xl font-bold mb-3">Study {deck.title} the way that sticks</h2>
-          <p className="leading-relaxed mb-5">
-            Reading cards is not the same as remembering them. In FORKSAI you answer each card before you see the back, and the ones you miss come back first.
-          </p>
-          <a href={studyUrl} className="inline-block bg-black text-white px-6 py-4 font-bold rounded-lg">Study these cards free</a>
+      {more.length > 0 && (
+        <section className="sx-sec" style={{ marginTop: 60 }} aria-labelledby="more-decks">
+          <h2 id="more-decks" className="sx-h3" style={{ marginBottom: 20 }}>More flashcard decks</h2>
+          <ul className="sx-related">
+            {more.map((d) => <li key={d.id}><PaperCard href={`/flashcard-decks/${d.slug}`} title={`${d.title} flashcards`} line={`${d.cardCount} cards, free to study.`} /></li>)}
+          </ul>
+          <p style={{ marginTop: 18 }}><Link href="/flashcard-decks" style={{ fontWeight: 800 }}>Browse every shared deck</Link></p>
         </section>
-
-        {more.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold mb-4">More flashcard decks</h2>
-            <ul className="space-y-3">
-              {more.map((d) => (
-                <li key={d.id}>
-                  <Link href={`/flashcard-decks/${d.slug}`} className="underline">{d.title} flashcards</Link> <span className="text-sm">({d.cardCount} cards)</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4"><Link href="/flashcard-decks" className="underline font-bold">Browse every shared deck</Link></p>
-          </section>
-        )}
-      </main>
-      <StudyResourceLinks />
-      <footer className="bg-black text-white px-6 mt-10"><div className="max-w-6xl mx-auto"><FooterFreeTools /></div></footer>
-    </>
+      )}
+      <RelatedPages hrefs={["/ai-flashcards", "/learn", "/flashcards", "/blog/active-recall"]} title="Make your own" />
+      <div style={{ height: 110 }} />
+    </SitePage>
   );
 }

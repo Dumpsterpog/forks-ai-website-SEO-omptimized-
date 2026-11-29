@@ -27,6 +27,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Google Analytics 4, on once NEXT_PUBLIC_GA4_ID (the G-XXXXXXXXXX of the
+// GA4 property) is set at build. It shares the Google tag above, so the
+// sign_up_click and login_click events that lib/track.js sends for every
+// Start free button reach GA4 with the button's location, and so does every
+// page view. Consent Mode below still applies.
+const GA4_ID = /^G-[A-Z0-9]{4,16}$/.test(process.env.NEXT_PUBLIC_GA4_ID || "") ? process.env.NEXT_PUBLIC_GA4_ID : "";
+
 export const metadata = {
   metadataBase: new URL("https://forksai.app"),
   title: {
@@ -113,7 +120,8 @@ export default function RootLayout({ children }) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'AW-18068336980');
+            gtag('config', 'AW-18068336980');${GA4_ID ? `
+            gtag('config', '${GA4_ID}');` : ""}
           `}
         </Script>
       </body>

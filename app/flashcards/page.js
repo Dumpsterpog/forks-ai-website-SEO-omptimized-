@@ -1,40 +1,20 @@
-import FlashcardsContent from "@/components/FlashcardsContent";
+import FeaturePage, { featureJsonLd } from "@/components/site/FeaturePage";
+import { FEATURE_PAGES, featureMetadata } from "@/lib/featurePages";
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 
-export const metadata = {
-  title: "Free AI Flashcards",
-  description:
-    "Create and study AI-generated flashcards with FORKSAI. Use active recall, spaced repetition, and smart revision modes to ace your exams. Free for students.",
-  alternates: {
-    canonical: "https://forksai.app/flashcards",
-  },
-  openGraph: {
-    title: "Free AI Flashcards | FORKSAI",
-    description:
-      "Study with AI-generated flashcards using active recall and spaced repetition. Free for students on FORKSAI.",
-    url: "https://forksai.app/flashcards",
-    type: "website",
-  },
-};
+// Drawn from lib/featurePages.js in the home page's style (28 Nov 2026).
+const PATH = "/flashcards";
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "FORKSAI AI Flashcards",
-  description:
-    "Create and study AI-generated flashcards with FORKSAI. Use active recall, spaced repetition, and smart revision modes to ace your exams.",
-  url: "https://forksai.app/flashcards",
-  applicationCategory: "EducationalApplication",
-  offers: SOFTWARE_OFFERS,
-  operatingSystem: "Web",
-  browserRequirements: "Requires JavaScript",
-};
+export const metadata = featureMetadata(PATH);
 
 export default function Page() {
+  const page = FEATURE_PAGES[PATH];
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <FlashcardsContent />
+      {featureJsonLd(page, SOFTWARE_OFFERS).map((schema, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      ))}
+      <FeaturePage page={page} />
     </>
   );
 }

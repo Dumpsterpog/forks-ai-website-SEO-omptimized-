@@ -8,12 +8,13 @@
 import Link from "next/link";
 import { TEXT_TOOLS } from "@/lib/textToolsList";
 import { FORMAT_TOOLS } from "@/lib/formatToolsMeta";
+import { onTopic } from "@/lib/offTopicTools";
 
 // Internal linking is what makes the six pages rank as a set instead of six
 // orphans, so every one of them links to the other five and to the hub.
 export function TextToolCrossLinks({ current }) {
-  const others = TEXT_TOOLS.filter((tool) => tool.href !== current);
-  const nearby = FORMAT_TOOLS.slice(0, 3);
+  const others = TEXT_TOOLS.filter((tool) => tool.href !== current && onTopic(tool));
+  const nearby = FORMAT_TOOLS.filter(onTopic).slice(0, 3);
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 print:hidden">
       <h2 className="font-serif font-black text-xl text-[#111] mb-4">More free tools</h2>

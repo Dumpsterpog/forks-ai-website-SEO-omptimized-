@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-07-18",
   dateModified: "2026-07-18",
-  author: { "@type": "Person", name: "Taylor Reed" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogQuizletAlternativePage() {
       <BlogLayout
         title="The best Quizlet alternative for students who want less busywork"
         category="AI Tools"
-        author="Taylor Reed"
+        author="The FORKSAI team"
         date="July 2026"
         readTime="6 min"
         ctaHeading="Ready to skip the manual card creation?"
@@ -84,7 +84,7 @@ export default function BlogQuizletAlternativePage() {
           If the only thing you want removed is the typing, that part is solvable for free and without switching apps. The <a href="/text-to-flashcards" className="font-bold text-[#111] underline underline-offset-4">text to flashcards tool</a> turns pasted notes into cards in your browser and exports them to CSV or Anki.
         </p>
         <p>
-          There is also no real spaced repetition engine under the hood. Quizlet's Learn mode adapts a little, but it is not running anything close to the FSRS-5 scheduling algorithm that modern spaced repetition research is built around.
+          There is also no real spaced repetition engine under the hood. Quizlet's Learn mode adapts a little, but it is not running anything close to the FSRS scheduling algorithm that modern spaced repetition research is built around.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">What a Quizlet alternative should actually do</h3>
@@ -95,7 +95,7 @@ export default function BlogQuizletAlternativePage() {
           This is the gap FORKSAI was built to close. You upload your own material, whatever it is, a textbook chapter, a slide deck, a YouTube lecture, and the AI extracts the key concepts and produces a complete deck. No public-set lottery, no blank card waiting for you to fill it in.
         </p>
         <p>
-          It also ships with FSRS-5 spaced repetition and twelve study modes beyond plain flip cards, from a Weak Spot Trainer to a timed Exam Simulator. Seven of the twelve are on the free plan; the five AI-powered ones need Premium.
+          It also schedules every card with FSRS spaced repetition, and its reviews quiz you (pick the answer, type it, or fill in the blank) instead of only flipping. Flip, quiz, swipe and fill-in-the-blank rounds are free; the AI ways to study, from Miso the AI tutor to mock exams, have small free allowances and open fully on Scholar.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">Trying it with your own notes</h3>

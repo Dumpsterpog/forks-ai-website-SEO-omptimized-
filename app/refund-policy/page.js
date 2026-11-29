@@ -8,6 +8,7 @@ export const metadata = {
     canonical: "https://forksai.app/refund-policy",
   },
   openGraph: {
+    images: [{ url: "https://forksai.app/body.png", width: 1200, height: 630 }],
     type: "website",
     title: "Refund Policy | FORKSAI",
     description:

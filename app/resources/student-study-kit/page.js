@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FooterFreeTools from "@/components/FooterFreeTools";
+import SiteFooter from "@/components/site/SiteFooter";
 const title="Free Student Study Kit: Revision Planner and Flashcard Checklist";
 const description="Download free weekly revision, practice-question error log and flashcard-checking templates. No account needed; use them with any study app.";
 const url="https://forksai.app/resources/student-study-kit";
@@ -18,5 +19,5 @@ export default function Page(){return <>
   <section className="mt-12"><h2 className="text-2xl font-bold mb-4">Choose tools for your course</h2><ul className="space-y-3"><li><Link href="/pdf-to-flashcards" className="underline">Create an editable deck from lecture PDFs</Link></li><li><Link href="/attendance-calculator" className="underline">Check attendance against your course requirement</Link></li><li><Link href="/negative-marking-calculator" className="underline">Estimate an exam score under your marking scheme</Link></li><li><Link href="/for/university-students" className="underline">University study workflow</Link></li><li><Link href="/for/high-school-students" className="underline">High school revision workflow</Link></li><li><Link href="/for/medical-students" className="underline">Medical student review workflow</Link></li></ul></section>
   <section className="mt-12"><h2 className="text-2xl font-bold mb-4">For teachers, tutors and student societies</h2><p className="leading-relaxed">These templates were authored by the FORKSAI team and are free to copy, adapt and redistribute, including in class handouts. You can share this page with students; attribution is appreciated but not required. No university affiliation or endorsement is implied.</p></section>
   <section className="mt-12"><h2 className="text-2xl font-bold mb-4">Further reading</h2><p className="leading-relaxed mb-4">The templates are our own planning aids. For guidance on active study and spreading practice across sessions, read <a href="https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/" className="underline">UNC Chapel Hill’s Studying 101 guide</a>. Dartmouth also publishes an <a href="https://students.dartmouth.edu/academic-skills/learning-resources/academic-resource-library" className="underline">academic resource library</a> with study worksheets.</p><p className="text-sm">Published September 16, 2026 · FORKSAI Team</p></section>
- </main><footer className="bg-black text-white px-6"><div className="max-w-6xl mx-auto"><FooterFreeTools/></div></footer>
+ </main><SiteFooter />
  </>;}

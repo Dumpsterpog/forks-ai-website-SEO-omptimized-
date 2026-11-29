@@ -1,41 +1,20 @@
-import LearnModeContent from "@/components/LearnModeContent";
+import FeaturePage, { featureJsonLd } from "@/components/site/FeaturePage";
+import { FEATURE_PAGES, featureMetadata } from "@/lib/featurePages";
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 
-export const metadata = {
-  title: "Learn Mode - Interactive Flashcard Study Sessions",
-  description:
-    "Study your flashcards in FORKSAI's Learn Mode - an interactive session that adapts to your answers, prioritises weak cards, and tracks your progress per deck.",
-  alternates: {
-    canonical: "https://forksai.app/learn",
-  },
-  openGraph: {
-    title: "Learn Mode - Interactive Study Sessions | FORKSAI",
-    description:
-      "Adaptive flashcard study sessions that prioritise your weak cards and track progress. Free on FORKSAI.",
-    url: "https://forksai.app/learn",
-    type: "website",
-  },
-};
+// Drawn from lib/featurePages.js in the home page's style (28 Nov 2026).
+const PATH = "/learn";
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "FORKSAI Learn Mode",
-  description:
-    "Study your flashcards in FORKSAI's Learn Mode - an interactive session that adapts to your answers, prioritises weak cards, and tracks your progress per deck.",
-  url: "https://forksai.app/learn",
-  applicationCategory: "EducationalApplication",
-  offers: SOFTWARE_OFFERS,
-  operatingSystem: "Web",
-  browserRequirements: "Requires JavaScript",
-};
-
+export const metadata = featureMetadata(PATH);
 
 export default function Page() {
+  const page = FEATURE_PAGES[PATH];
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <LearnModeContent />
+      {featureJsonLd(page, SOFTWARE_OFFERS).map((schema, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      ))}
+      <FeaturePage page={page} />
     </>
   );
 }

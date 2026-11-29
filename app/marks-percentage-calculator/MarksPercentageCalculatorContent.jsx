@@ -19,6 +19,7 @@ import {
 } from "@/lib/calcToolsShell";
 import { calcMarks, round, plural } from "@/lib/calcToolsMath";
 import { MARKS_FAQS } from "@/lib/calcToolsFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 const START_ROWS = [
   { id: 1, name: "Theory", obtained: "78", max: "100" },
@@ -228,6 +229,7 @@ export default function MarksPercentageCalculatorContent() {
           </div>
         </div>
       </section>
+      <ToolOffer tool="/marks-percentage-calculator" />
 
       <ToolSection title="How the percentage of marks is worked out">
         <p>

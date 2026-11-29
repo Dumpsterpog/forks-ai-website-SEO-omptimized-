@@ -23,6 +23,7 @@ import {
 } from "@/lib/calcToolsShell";
 import { calcCgpa, calcRequiredSgpa, round, plural } from "@/lib/calcToolsMath";
 import { SGPA_CGPA_FAQS } from "@/lib/calcToolsFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 const START_ROWS = [
   { id: 1, label: "Semester 1", sgpa: "8.2", credits: "22" },
@@ -395,6 +396,7 @@ export default function SgpaToCgpaCalculatorContent() {
           </p>
         </div>
       </section>
+      <ToolOffer tool="/sgpa-to-cgpa-calculator" />
 
       <ToolSection title="The formula used">
         <p>

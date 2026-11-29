@@ -3,6 +3,7 @@
 import Link from "next/link";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
 import { SEARCH_OPPORTUNITY_POSTS } from "@/lib/searchOpportunityPosts";
+import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { goToDashboard } from "@/lib/goToDashboard";
 
 import { useState, useEffect } from "react";
@@ -11,6 +12,7 @@ import { auth } from "@/lib/firebase";
 import AuthModal from "@/components/AuthModal";
 import FooterFreeTools from "@/components/FooterFreeTools";
 import { ArrowLeft, Clock, User } from "lucide-react";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const CAT_STYLES = {
   "Study Science": { bg: "#E8E0FF", border: "#7C3AED", text: "#7C3AED" },
@@ -22,17 +24,13 @@ const CAT_STYLES = {
 
 // Grouped by category so circular neighbors below are topically related too.
 const ALL_POSTS = [
+  ...FIELD_NOTES.map(p => ({title:p.title,link:"/blog/"+p.slug,category:p.category})),
   ...SEARCH_OPPORTUNITY_POSTS.map(p => ({title:p.title,link:"/blog/"+p.slug,category:p.category})),
   { title: "Active recall: the study technique that actually works", link: "/blog/active-recall", category: "Study Science" },
-  { title: "FSRS-5 vs SM-2: the algorithm upgrade that actually matters", link: "/blog/fsrs-vs-sm2", category: "Study Science" },
-  { title: "The problem with rereading the textbook", link: "/blog/study-modes", category: "Study Science" },
+  { title: "FSRS vs SM-2: the algorithm upgrade that actually matters", link: "/blog/fsrs-vs-sm2", category: "Study Science" },
   { title: "How to make Anki cards that actually work", link: "/blog/how-to-make-anki-cards", category: "Study Science" },
   { title: "How to prepare for any exam in 2 weeks", link: "/blog/exam-prep", category: "Exam Tips" },
   { title: "Why your study schedule keeps falling apart", link: "/blog/study-schedule", category: "Productivity" },
-  { title: "Spaced repetition: the secret to passing heavy exams", link: "/blog/spaced-repetition", category: "Memory" },
-  { title: "Why traditional flashcards are slowing you down", link: "/blog/flashcards", category: "AI Tools" },
-  { title: "I stopped taking notes in lecture. Here is what happened.", link: "/blog/notes-maker", category: "AI Tools" },
-  { title: "Turning downtime into learning time with audio", link: "/blog/ai-podcasts", category: "AI Tools" },
   { title: "The best Quizlet alternative for students who want less busywork", link: "/blog/quizlet-alternative", category: "AI Tools" },
   { title: "The best Anki alternative for students who don't want to fight the interface", link: "/blog/anki-alternative", category: "AI Tools" },
 ];
@@ -77,7 +75,7 @@ export default function BlogLayout({
               Blog
             </Link>
             {user ? (
-              <Link href="/dashboard" className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
+              <Link href="https://dashboard.forksai.app/" className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
                 Dashboard
               </Link>
             ) : (
@@ -169,49 +167,7 @@ export default function BlogLayout({
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="border-t-2 border-black text-white" style={{ background: "#111111" }}>
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-2">
-              <div className="font-serif font-black text-xl text-white mb-3">FORKSAI</div>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs">The AI study platform that turns your material into mastery. Built for students who want results, not just revision.</p>
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Product</div>
-              {["Dashboard", "AI Flashcards", "Study Modes"].map(l => (
-                <Link key={l} href="/dashboard" className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Free tools</div>
-              {[["All free tools", "/tools"], ["Attendance Calculator", "/attendance-calculator"], ["Final Grade Calculator", "/final-grade-calculator"], ["CGPA to Percentage", "/cgpa-to-percentage-calculator"], ["Text to Flashcards", "/text-to-flashcards"]].map(([l, href]) => (
-                <a key={l} href={href} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</a>
-              ))}
-            </div>
-            <div>
-              {/* Comparison pages need inbound links from real content, and
-                  every blog post carries this footer. */}
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Compare</div>
-              {[["RemNote alternative", "/remnote-alternative"], ["FORKSAI vs RemNote", "/forksai-vs-remnote"], ["FORKSAI vs Notion", "/forksai-vs-notion"], ["Flashcards and notes", "/flashcards-and-notes-app"]].map(([l, href]) => (
-                <a key={l} href={href} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</a>
-              ))}
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Legal</div>
-              {[["Privacy Policy", "/privacy-policy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund-policy"], ["FAQ", "/faq"]].map(([l, href]) => (
-                <a key={l} href={href} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</a>
-              ))}
-            </div>
-          </div>
-
-          <FooterFreeTools />
-
-          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-white/25">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</p>
-            <p className="text-xs text-white/25">Made for students who want to actually remember what they study.</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

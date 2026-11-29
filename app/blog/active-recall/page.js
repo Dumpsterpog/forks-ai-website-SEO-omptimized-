@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-05-01",
   dateModified: "2026-05-01",
-  author: { "@type": "Person", name: "Jordan Lee" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogActiveRecallPage() {
       <BlogLayout
         title="Active recall: the study technique that actually works"
         category="Study Science"
-        author="Jordan Lee"
+        author="The FORKSAI team"
         date="May 2026"
         readTime="5 min"
         ctaHeading="Your brain learns by being tested."

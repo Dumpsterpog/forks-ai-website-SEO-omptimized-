@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { SEARCH_OPPORTUNITY_POSTS } from "@/lib/searchOpportunityPosts";
+import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { goToDashboard } from "@/lib/goToDashboard";
 
 import { useState, useEffect } from "react";
@@ -10,6 +11,7 @@ import { ArrowRight, Search, Clock, User } from "lucide-react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import AuthModal from "@/components/AuthModal";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const CAT_STYLES = {
   "Study Science": { bg: "#E8E0FF", border: "#7C3AED", text: "#7C3AED" },
@@ -32,13 +34,14 @@ function CategoryBadge({ label }) {
 }
 
 const BLOGS = [
+  ...FIELD_NOTES.map(p => ({title:p.title,desc:p.description,link:"/blog/"+p.slug,category:p.category,author:"The FORKSAI team",date:p.date,readTime:p.readTime})),
   ...SEARCH_OPPORTUNITY_POSTS.map(p => ({title:p.title,desc:p.description,link:"/blog/"+p.slug,category:p.category,author:"FORKSAI Team",date:"September 2026",readTime:p.readTime})),
   {
     title: "Active recall: the study technique that actually works",
     desc: "Testing yourself is the single most effective study method science has found. Here is what active recall is, why it works, and how to do it properly.",
     link: "/blog/active-recall",
     category: "Study Science",
-    author: "Jordan Lee",
+    author: "The FORKSAI team",
     date: "May 2026",
     readTime: "5 min",
     featured: true,
@@ -48,7 +51,7 @@ const BLOGS = [
     desc: "A realistic week-by-week plan built around spaced repetition and active recall — not wishful thinking.",
     link: "/blog/exam-prep",
     category: "Exam Tips",
-    author: "Sam Rivera",
+    author: "The FORKSAI team",
     date: "May 2026",
     readTime: "6 min",
   },
@@ -57,70 +60,25 @@ const BLOGS = [
     desc: "Most schedules fail within a week. Here is a simpler, more honest approach that survives real student life.",
     link: "/blog/study-schedule",
     category: "Productivity",
-    author: "Alex Morgan",
+    author: "The FORKSAI team",
     date: "April 2026",
     readTime: "5 min",
   },
   {
-    title: "FSRS-5 vs SM-2: the algorithm upgrade that actually matters",
-    desc: "SM-2 has powered spaced repetition for 30 years. Here is a technical breakdown of why FSRS-5 is more accurate and what changes when you upgrade.",
+    title: "FSRS vs SM-2: the algorithm upgrade that actually matters",
+    desc: "SM-2 has powered spaced repetition for 30 years. Here is a technical breakdown of why FSRS is more accurate and what changes when you upgrade.",
     link: "/blog/fsrs-vs-sm2",
     category: "Study Science",
-    author: "Avery Chen",
+    author: "The FORKSAI team",
     date: "May 2026",
     readTime: "9 min",
-  },
-  {
-    title: "Spaced repetition: the secret to passing heavy exams",
-    desc: "Cramming does not work for long-term memory. Let us look at the forgetting curve and how to beat it permanently.",
-    link: "/blog/spaced-repetition",
-    category: "Memory",
-    author: "Avery Chen",
-    date: "February 2026",
-    readTime: "7 min",
-  },
-  {
-    title: "Why traditional flashcards are slowing you down",
-    desc: "Making cards by hand steals hours from actually studying them. Here is a fundamentally better approach.",
-    link: "/blog/flashcards",
-    category: "AI Tools",
-    author: "Alex Morgan",
-    date: "April 2026",
-    readTime: "4 min",
-  },
-  {
-    title: "I stopped taking notes in lecture. Here is what happened.",
-    desc: "Transcribing a lecture word-for-word is inefficient. Automating note summaries changes how you actually learn.",
-    link: "/blog/notes-maker",
-    category: "AI Tools",
-    author: "Sam Rivera",
-    date: "April 2026",
-    readTime: "5 min",
-  },
-  {
-    title: "The problem with rereading the textbook",
-    desc: "Rereading feels productive but tricks your brain. You recognise the words so you think you know the material.",
-    link: "/blog/study-modes",
-    category: "Study Science",
-    author: "Jordan Lee",
-    date: "March 2026",
-    readTime: "6 min",
-  },
-  {
-    title: "Turning downtime into learning time with audio",
-    desc: "Commuting, walking, doing the dishes — these are lost hours. Listening to your notes as audio reclaims your day.",
-    link: "/blog/ai-podcasts",
-    category: "AI Tools",
-    author: "Taylor Reed",
-    date: "March 2026",
-    readTime: "4 min",
   },
   {
     title: "The best Quizlet alternative for students who want less busywork",
     desc: "Quizlet still works, but manual card creation and paywalled features send students looking elsewhere. Here is what a real alternative should do.",
     link: "/blog/quizlet-alternative",
     category: "AI Tools",
-    author: "Taylor Reed",
+    author: "The FORKSAI team",
     date: "July 2026",
     readTime: "6 min",
   },
@@ -129,7 +87,7 @@ const BLOGS = [
     desc: "Anki's algorithm is excellent, but building and maintaining decks by hand is not. Here is how to keep the science without the setup.",
     link: "/blog/anki-alternative",
     category: "AI Tools",
-    author: "Avery Chen",
+    author: "The FORKSAI team",
     date: "July 2026",
     readTime: "7 min",
   },
@@ -138,7 +96,7 @@ const BLOGS = [
     desc: "Anki is only as good as the cards you feed it. A step-by-step guide to writing atomic, high-quality cards that actually review well.",
     link: "/blog/how-to-make-anki-cards",
     category: "Study Science",
-    author: "Jordan Lee",
+    author: "The FORKSAI team",
     date: "July 2026",
     readTime: "7 min",
   },
@@ -191,7 +149,7 @@ export default function BlogsIndexContent() {
               Pricing
             </Link>
             {user ? (
-              <Link href="/dashboard" className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
+              <Link href="https://dashboard.forksai.app/" className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
                 Dashboard
               </Link>
             ) : (
@@ -334,32 +292,7 @@ export default function BlogsIndexContent() {
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="border-t-2 border-black text-white" style={{ background: "#111111" }}>
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-2">
-              <div className="font-serif font-black text-xl text-white mb-3">FORKSAI</div>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs">The AI study platform that turns your material into mastery. Built for students who want results, not just revision.</p>
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Product</div>
-              {["Dashboard", "AI Flashcards", "Study Modes", "Public Decks"].map(l => (
-                <Link key={l} href="/dashboard" className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Legal</div>
-              {[["Privacy Policy", "/privacy-policy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund-policy"], ["FAQ", "/faq"]].map(([l, href]) => (
-                <a key={l} href={href} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</a>
-              ))}
-            </div>
-          </div>
-          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-white/25">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</p>
-            <p className="text-xs text-white/25">Made for students who want to actually remember what they study.</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

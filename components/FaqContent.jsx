@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Plus, Minus, HelpCircle, Menu } from "lucide-react";
 import { dmSerifDisplay, dmSans } from "@/lib/fonts";
+import SiteFooter from "@/components/site/SiteFooter";
 
 /* ── FAQ data ── */
 const categories = [
@@ -20,7 +21,7 @@ const categories = [
       },
       {
         q: "Is FORKSAI free to use?",
-        a: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck every week (up to 20 cards each), one set of AI notes, unlimited manual flashcard creation, 7 of the 12 study modes with FSRS-5 spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. The free AI deck renews every week, and Premium is what you buy when you want to generate more than that.",
+        a: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck every week (up to 20 cards each), one set of AI notes, unlimited manual flashcard creation, every non-AI study mode with FSRS spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. The free AI deck renews every week, and Premium is what you buy when you want to generate more than that.",
       },
       {
         q: "What does Premium include?",
@@ -108,7 +109,7 @@ const categories = [
     faqs: [
       {
         q: "What revision modes does FORKSAI offer?",
-        a: "Twelve in total. Seven are on the free plan: Flip Cards, Throw Cards, MCQ Quiz, Spaced Repetition (FSRS-5), Weak Spot Trainer, Memory Sprint, and Pomodoro. Five are AI-powered and need Premium: AI Revision, Exam Simulator, Explain Back, Case Study, and Interactive Mind Map. The two most-used are Flip Cards, the classic experience where you see the question, think through your answer, then flip to reveal it, and Throw Cards, which is swipe-based: mark each card as Known or Needs Work. Both of those are free.",
+        a: "Reviews come first: each card is asked as a pick from four, a typed answer or a fill in the blank, and FSRS spaced repetition decides when it comes back. Beyond reviews there are Learn it (flip cards), Test yourself (a quiz round), Fill in the blanks, Swipe it, a round of only the cards you keep missing, a timed round against the clock, a focus timer and image occlusion for diagrams, and all of those are free. The AI ways to study are Miso the AI tutor, Explain Back, mock exams, mind maps and case studies. The free plan includes a small allowance of most of them (a few tutor and Explain Back cards a week, one mock exam a month, one mind map a week); Scholar opens them fully, and case studies are Scholar only.",
       },
       {
         q: "Which revision mode should I use?",
@@ -419,18 +420,7 @@ export default function FaqContent() {
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="relative z-10 border-t border-white/5 px-6 py-8">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-700">
-          <span>© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
-          <div className="flex items-center gap-5">
-            <a href="/" className="hover:text-white transition-colors">Home</a>
-            <a href="/blogs" className="hover:text-white transition-colors">Blog</a>
-            <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
-            <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-            <a href="mailto:team.forksai@gmail.com" className="hover:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -23,6 +23,7 @@ import {
 } from "@/lib/studyToolMath";
 import { CGPA_FAQS } from "@/lib/toolFaqs";
 import { countToolUseOnResult } from "@/lib/toolUsage";
+import ToolOffer from "@/components/ToolOffer";
 
 const SCALE_LIST = [SCALES.cgpa10, SCALES.gpa4, SCALES.percent];
 
@@ -239,6 +240,7 @@ export default function CgpaPercentageConverterContent() {
           </p>
         </div>
       </section>
+      <ToolOffer tool="/cgpa-to-percentage-calculator" />
 
       <ToolSection title="The formulas, written out">
         <p>

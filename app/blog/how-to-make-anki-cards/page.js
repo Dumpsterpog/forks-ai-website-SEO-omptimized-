@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-07-18",
   dateModified: "2026-07-18",
-  author: { "@type": "Person", name: "Jordan Lee" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,11 +55,11 @@ export default function BlogHowToMakeAnkiCardsPage() {
       <BlogLayout
         title="How to make Anki cards that actually work"
         category="Study Science"
-        author="Jordan Lee"
+        author="The FORKSAI team"
         date="July 2026"
         readTime="7 min"
         ctaHeading="Want the deck built for you instead?"
-        ctaDesc="Upload the same material to FORKSAI and get an FSRS-5-ready deck built around these same principles, automatically."
+        ctaDesc="Upload the same material to FORKSAI and get an FSRS-ready deck built around these same principles, automatically."
       >
         <p>
           Anki does not fail students. Bad cards do. The scheduling algorithm can only optimize review timing for the card you actually wrote, and a vague, overloaded, or poorly phrased card wastes every review it gets, no matter how well-timed it is.
@@ -98,7 +98,7 @@ export default function BlogHowToMakeAnkiCardsPage() {
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">6. Trust the algorithm and answer honestly</h3>
         <p>
-          Rate each card by how well you actually recalled it, not by how you wish you had. FSRS-5 adjusts future review intervals based on your ratings, and inflating them to feel good about your progress just pushes cards you do not actually know further out, right when you need them reviewed sooner.
+          Rate each card by how well you actually recalled it, not by how you wish you had. FSRS adjusts future review intervals based on your ratings, and inflating them to feel good about your progress just pushes cards you do not actually know further out, right when you need them reviewed sooner.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">Making cards faster</h3>
@@ -106,7 +106,7 @@ export default function BlogHowToMakeAnkiCardsPage() {
           Every principle above is about card quality, not creation speed, and creation speed is still the real bottleneck for most students. If you are spending more time formatting cards than reviewing them, that ratio is backwards.
         </p>
         <p>
-          FORKSAI applies most of these same rules automatically: it splits concepts into atomic cards, phrases questions with a single clear answer, and schedules reviews with the same FSRS-5 algorithm, straight from a PDF, your notes, or a slide deck. You still control difficulty, question type, and card count, but the manual writing step disappears.
+          FORKSAI applies most of these same rules automatically: it splits concepts into atomic cards, phrases questions with a single clear answer, and schedules reviews with the same FSRS algorithm, straight from a PDF, your notes, or a slide deck. You still control difficulty, question type, and card count, but the manual writing step disappears.
         </p>
         <p>
           If you would rather stay in Anki and only remove the typing, the free <a href="/text-to-flashcards" className="font-bold text-[#111] underline underline-offset-4">text to flashcards tool</a> converts pasted notes into cards in your browser and exports a file Anki can import, which keeps your existing deck and scheduler exactly as they are.

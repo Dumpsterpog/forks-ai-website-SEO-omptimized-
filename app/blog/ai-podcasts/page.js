@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-03-01",
   dateModified: "2026-03-01",
-  author: { "@type": "Person", name: "Taylor Reed" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,7 +55,7 @@ export default function BlogAIPodcastsPage() {
       <BlogLayout
         title="Turning downtime into learning time with audio"
         category="AI Tools"
-        author="Taylor Reed"
+        author="The FORKSAI team"
         date="March 2026"
         readTime="4 min"
         ctaHeading="Listen and learn."

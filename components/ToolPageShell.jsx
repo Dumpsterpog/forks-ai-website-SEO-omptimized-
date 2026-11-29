@@ -7,10 +7,8 @@ import { ArrowRight } from "lucide-react";
 import { goToDashboard } from "@/lib/goToDashboard";
 import { trackSignupClick } from "@/lib/track";
 import { TOOLS } from "@/lib/studentTools";
-import { TOOL_GROUPS } from "@/app/tools/toolGroups";
-import { COMPARE_PAGES } from "@/lib/comparePages";
+import SiteFooter from "@/components/site/SiteFooter";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
-import FooterFreeTools from "@/components/FooterFreeTools";
 
 // The four free calculators share a nav, a footer, a cross-link strip and one
 // CTA, so they live here rather than being pasted into each page. Visual
@@ -73,7 +71,7 @@ export function ToolNav() {
           <button
             onClick={() => {
               trackSignupClick("tools_nav", "signup");
-              goToDashboard();
+              goToDashboard({ entry: "tools_nav" });
             }}
             className="whitespace-nowrap text-sm font-bold text-[#111] border-2 border-black rounded-xl px-3 sm:px-4 py-2 shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
             style={{ background: ACCENT }}
@@ -99,7 +97,7 @@ export function ToolCta({ heading, body, location }) {
         <button
           onClick={() => {
             trackSignupClick(location, "signup");
-            goToDashboard();
+            goToDashboard({ entry: location });
           }}
           className="inline-flex items-center gap-2 border-2 border-black rounded-xl px-5 py-3 text-sm font-black text-[#111] bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
         >
@@ -143,95 +141,11 @@ export function ToolCrossLinks({ current }) {
   );
 }
 
+// Every tool and comparison page ends in the site's one footer
+// (components/site/SiteFooter.jsx), which links every product page, guide,
+// comparison and free tool from lib/siteLinks.js.
 export function ToolFooter() {
-  return (
-    <footer className="border-t-2 border-black text-white print:hidden" style={{ background: INK }}>
-      <div className="max-w-6xl mx-auto px-6 pt-12 pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-white/10">
-          <div>
-            <div className="font-serif font-black text-xl text-white mb-3">FORKSAI</div>
-            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
-              The AI study platform that turns your material into mastery.
-            </p>
-          </div>
-          <div>
-            <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Free tools</div>
-            <Link href="/tools" className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">
-              All free tools
-            </Link>
-            {TOOLS.map((tool) => (
-              <Link
-                key={tool.href}
-                href={tool.href}
-                className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline"
-              >
-                {tool.name}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Product</div>
-            {[
-              ["AI Flashcards", "/ai-flashcards"],
-              ["PDF to Flashcards", "/pdf-to-flashcards"],
-              ["AI Summarizer", "/ai-summarizer"],
-              ["Study Tools", "/ai-study-tools"],
-            ].map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-          <div>
-            {/* The comparison pages ride the tool footer because that footer is
-                on every free tool page, which is where most non-brand traffic
-                lands. Without it they would be orphans. */}
-            <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Compare</div>
-            {COMPARE_PAGES.map((page) => (
-              <Link
-                key={page.href}
-                href={page.href}
-                prefetch={false}
-                className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline"
-              >
-                {page.name}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Company</div>
-            {[
-              ["Blog", "/blogs"],
-              ["FAQ", "/faq"],
-              ["Privacy Policy", "/privacy-policy"],
-              ["Terms of Service", "/terms"],
-            ].map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <FooterFreeTools
-          label="More free tools"
-          groups={TOOL_GROUPS.filter((group) => group.id !== "study")}
-        />
-
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-white/30 text-xs">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
-        </div>
-      </div>
-    </footer>
-  );
+  return <SiteFooter />;
 }
 
 export default function ToolPageShell({ children }) {

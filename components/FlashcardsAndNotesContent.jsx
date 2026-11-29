@@ -30,7 +30,7 @@ const JOBS = [
   {
     job: "Turn the notes into review",
     forksai:
-      "FSRS-5 spaced repetition schedules each card from your 1 to 4 confidence rating, and eleven other modes cover drilling, testing and explaining.",
+      "FSRS spaced repetition schedules each card from how well you answered, reviews quiz you instead of just flipping, and other rounds cover drilling, testing and explaining.",
   },
   {
     job: "Find the weak parts",
@@ -114,11 +114,11 @@ export default function FlashcardsAndNotesContent() {
         </p>
         <p>
           That is also why the scheduling matters more than the storage. FORKSAI
-          runs FSRS-5, which sets a per-card interval from your confidence rating
+          runs FSRS, which sets a per-card interval from your confidence rating
           rather than showing you the same deck at the same rate forever. There
           is a{" "}
           <Link href="/blog/fsrs-vs-sm2" className="font-bold text-[#111] underline underline-offset-2">
-            writeup on FSRS-5 against the older SM-2
+            writeup on FSRS against the older SM-2
           </Link>{" "}
           if you want the mechanics, and{" "}
           <Link href="/blog/active-recall" className="font-bold text-[#111] underline underline-offset-2">

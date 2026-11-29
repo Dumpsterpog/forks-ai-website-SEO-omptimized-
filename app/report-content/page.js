@@ -8,6 +8,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "https://forksai.app/report-content" },
   openGraph: {
+    images: [{ url: "https://forksai.app/body.png", width: 1200, height: 630 }],
     type: "website",
     title: "Report your content | FORKSAI",
     description: DESCRIPTION,

@@ -15,6 +15,7 @@ import ToolPageShell, {
 import { calcFinalGrade, round } from "@/lib/studyToolMath";
 import { FINAL_GRADE_FAQS } from "@/lib/toolFaqs";
 import { countToolUseOnResult } from "@/lib/toolUsage";
+import ToolOffer from "@/components/ToolOffer";
 
 const ERRORS = {
   incomplete: "Fill in all three boxes to see what you need.",
@@ -214,6 +215,7 @@ export default function FinalGradeCalculatorContent() {
           </div>
         </div>
       </section>
+      <ToolOffer tool="/final-grade-calculator" />
 
       <ToolSection title="How the final grade formula works">
         <p>

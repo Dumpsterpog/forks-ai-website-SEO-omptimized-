@@ -19,6 +19,7 @@ import {
 } from "@/lib/calcToolsShell";
 import { calcNegativeMarking, round, plural } from "@/lib/calcToolsMath";
 import { NEGATIVE_MARKING_FAQS } from "@/lib/calcToolsFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 // Deliberately described as common patterns rather than attributed to any
 // named exam board. Marking schemes change between sessions and between
@@ -77,6 +78,13 @@ export default function NegativeMarkingCalculatorContent() {
             right answer earns 1 mark. Four wrong answers cancel one right answer,
             and questions you leave blank cost nothing. On a 100 question paper
             with 80 right and 20 wrong, you score 80 minus 5, which is 75.
+          </p>
+          <p className="text-[15px] sm:text-base text-[#111] leading-relaxed mt-3">
+            <strong>1/3 negative marking</strong> takes a third of a right
+            answer&apos;s marks off for every wrong one, so three wrong answers
+            cancel one right answer. Where a right answer is worth 3 marks, as in
+            many entrance exams, each wrong answer costs 1 mark: 50 right and 15
+            wrong is 150 minus 15, which is 135.
           </p>
         </div>
 
@@ -232,6 +240,7 @@ export default function NegativeMarkingCalculatorContent() {
           </div>
         </div>
       </section>
+      <ToolOffer tool="/negative-marking-calculator" />
 
       <ToolSection title="Negative marking at a glance">
         <div className="overflow-x-auto">

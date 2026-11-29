@@ -390,7 +390,7 @@ export default function PDFToFlashcardsPage() {
               <div className="flex flex-col gap-2">
                 <a href="/blogs" className="text-zinc-500 hover:text-white transition-colors">All Articles</a>
                 <a href="/blog/active-recall" className="text-zinc-500 hover:text-white transition-colors">Active Recall</a>
-                <a href="/blog/spaced-repetition" className="text-zinc-500 hover:text-white transition-colors">Spaced Repetition</a>
+                <a href="/blog/fsrs-vs-sm2" className="text-zinc-500 hover:text-white transition-colors">Spaced Repetition</a>
               </div>
             </div>
             <p className="text-zinc-600 uppercase tracking-widest text-[10px] mb-3">Legal</p>

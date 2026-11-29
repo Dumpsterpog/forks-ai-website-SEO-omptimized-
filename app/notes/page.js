@@ -1,40 +1,20 @@
-import NotesSummarizerContent from "@/components/NotesSummarizerContent";
+import FeaturePage, { featureJsonLd } from "@/components/site/FeaturePage";
+import { FEATURE_PAGES, featureMetadata } from "@/lib/featurePages";
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 
-export const metadata = {
-  title: "AI Notes Summarizer",
-  description:
-    "Paste your lecture notes or upload a document and FORKSAI's AI summarizer extracts the key points, definitions, and concepts you actually need to study.",
-  alternates: {
-    canonical: "https://forksai.app/notes",
-  },
-  openGraph: {
-    title: "AI Notes Summarizer | FORKSAI",
-    description:
-      "Extract key points and definitions from any lecture notes or document with FORKSAI's AI summarizer.",
-    url: "https://forksai.app/notes",
-    type: "website",
-  },
-};
+// Drawn from lib/featurePages.js in the home page's style (28 Nov 2026).
+const PATH = "/notes";
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "FORKSAI Notes Summarizer",
-  description:
-    "Paste your lecture notes or upload a document and FORKSAI's AI summarizer extracts the key points, definitions, and concepts you actually need to study.",
-  url: "https://forksai.app/notes",
-  applicationCategory: "EducationalApplication",
-  offers: SOFTWARE_OFFERS,
-  operatingSystem: "Web",
-  browserRequirements: "Requires JavaScript",
-};
+export const metadata = featureMetadata(PATH);
 
 export default function Page() {
+  const page = FEATURE_PAGES[PATH];
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <NotesSummarizerContent />
+      {featureJsonLd(page, SOFTWARE_OFFERS).map((schema, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      ))}
+      <FeaturePage page={page} />
     </>
   );
 }

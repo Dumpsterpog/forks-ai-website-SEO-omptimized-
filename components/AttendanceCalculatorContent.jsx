@@ -15,6 +15,7 @@ import ToolPageShell, {
 import { calcAttendance, round, plural } from "@/lib/studyToolMath";
 import { ATTENDANCE_FAQS } from "@/lib/toolFaqs";
 import { countToolUseOnResult } from "@/lib/toolUsage";
+import ToolOffer from "@/components/ToolOffer";
 
 const ERRORS = {
   incomplete: "Fill in all three boxes to see your answer.",
@@ -176,6 +177,7 @@ export default function AttendanceCalculatorContent() {
           </div>
         </div>
       </section>
+      <ToolOffer tool="/attendance-calculator" />
 
       <ToolSection title="How the attendance maths works">
         <p>

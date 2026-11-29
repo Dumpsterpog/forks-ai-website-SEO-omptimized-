@@ -19,6 +19,7 @@ const BLUE = [147, 165, 240];
 const LIME = [214, 255, 92];
 const LINE = "rgba(17, 0, 46, 0.07)";
 const FRAME_MS = 1000 / 30;
+const SPEED = 2.4;
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const band = (d, at, width) => Math.exp(-(((d - at) / width) ** 2));
@@ -64,7 +65,9 @@ export default function HeroCanvas({ className, style }) {
     };
 
     const draw = (now) => {
-      const t = still ? 6 : (now - t0) / 1000;
+      // SPEED: the field moves 2.4 times faster than it first did, so the bands
+      // are seen to roll rather than sit still.
+      const t = still ? 6 : ((now - t0) / 1000) * SPEED;
       // Centre the grid so the columns sit evenly on both sides of the headline.
       const ox = ((w / 2) % cell) - cell;
 

@@ -36,7 +36,7 @@ const articleSchema = {
   image: "https://forksai.app/body.png",
   datePublished: "2026-07-18",
   dateModified: "2026-07-18",
-  author: { "@type": "Person", name: "Avery Chen" },
+  author: { "@type": "Organization", name: "FORKSAI" },
   publisher: {
     "@type": "Organization",
     name: "FORKSAI",
@@ -55,11 +55,11 @@ export default function BlogAnkiAlternativePage() {
       <BlogLayout
         title="The best Anki alternative for students who don't want to fight the interface"
         category="AI Tools"
-        author="Avery Chen"
+        author="The FORKSAI team"
         date="July 2026"
         readTime="7 min"
         ctaHeading="Want the algorithm without the setup?"
-        ctaDesc="FORKSAI runs FSRS-5 spaced repetition on decks it builds for you automatically from your own PDFs and notes."
+        ctaDesc="FORKSAI runs FSRS spaced repetition on decks it builds for you automatically from your own PDFs and notes."
       >
         <p>
           Anki has a devoted following for a good reason: its spaced repetition scheduler is genuinely best-in-class, and it is free, open-source, and endlessly customizable. Med students especially swear by it, and I understand why. The algorithm is not the problem.
@@ -83,13 +83,13 @@ export default function BlogAnkiAlternativePage() {
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">An alternative that keeps the algorithm, drops the busywork</h3>
         <p>
-          FORKSAI was built around a simple idea: keep what Anki got right and remove what it left to the user. It runs the same FSRS-5 scheduling algorithm under the hood, so review timing is based on the same research, but the deck itself is generated automatically from whatever you upload, a PDF, lecture notes, a PowerPoint, or even a YouTube lecture.
+          FORKSAI was built around a simple idea: keep what Anki got right and remove what it left to the user. It runs the same FSRS scheduling algorithm under the hood, so review timing is based on the same research, but the deck itself is generated automatically from whatever you upload, a PDF, lecture notes, a PowerPoint, or even a YouTube lecture.
         </p>
         <p>
           You still get control where it matters: difficulty level, question type, card count, and Smart Focus tags that tell the AI which topics to prioritize. What you do not get is a blank note-type editor staring back at you before you have reviewed a single card.
         </p>
         <p>
-          It also adds things Anki does not have natively, like a Weak Spot Trainer that automatically drills what you keep missing, and an Exam Simulator for full timed mock tests.
+          It also adds things Anki does not have natively, like a round of only the cards you keep missing, reviews that check typed answers for you, and mock exams written from your deck.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">Migrating your habit, not just your cards</h3>

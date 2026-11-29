@@ -1,40 +1,20 @@
-import AIFlashcardsContent from "@/components/AIFlashcardsContent";
+import FeaturePage, { featureJsonLd } from "@/components/site/FeaturePage";
+import { FEATURE_PAGES, featureMetadata } from "@/lib/featurePages";
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 
-export const metadata = {
-  title: "Free AI Flashcard Generator",
-  description:
-    "Generate AI flashcards from your notes, PDFs, or any text in seconds. Turn lecture notes and textbooks into exam-ready cards. Start free, no credit card.",
-  alternates: {
-    canonical: "https://forksai.app/ai-flashcards",
-  },
-  openGraph: {
-    title: "Free AI Flashcard Generator | FORKSAI",
-    description:
-      "Turn notes and PDFs into exam-ready flashcards instantly with FORKSAI's AI flashcard generator. Start free, no credit card.",
-    url: "https://forksai.app/ai-flashcards",
-    type: "website",
-  },
-};
+// Drawn from lib/featurePages.js in the home page's style (28 Nov 2026).
+const PATH = "/ai-flashcards";
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "FORKSAI AI Flashcard Generator",
-  description:
-    "Generate AI flashcards from your notes, PDFs, or any text in seconds. Free AI flashcard maker for students - turn lecture notes, textbooks, and study material into exam-ready question-answer cards.",
-  url: "https://forksai.app/ai-flashcards",
-  applicationCategory: "EducationalApplication",
-  offers: SOFTWARE_OFFERS,
-  operatingSystem: "Web",
-  browserRequirements: "Requires JavaScript",
-};
+export const metadata = featureMetadata(PATH);
 
 export default function Page() {
+  const page = FEATURE_PAGES[PATH];
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <AIFlashcardsContent />
+      {featureJsonLd(page, SOFTWARE_OFFERS).map((schema, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      ))}
+      <FeaturePage page={page} />
     </>
   );
 }

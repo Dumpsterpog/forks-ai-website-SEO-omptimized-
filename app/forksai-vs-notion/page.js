@@ -30,7 +30,7 @@ const schemas = comparisonJsonLd({
   path: "/forksai-vs-notion",
   name: "FORKSAI vs Notion",
   description:
-    "A comparison of FORKSAI and a homemade Notion revision setup, covering why storing question and answer pairs is not the same as scheduling them, what FSRS-5 spaced repetition and twelve study modes add, and the many jobs Notion still does better.",
+    "A comparison of FORKSAI and a homemade Notion revision setup, covering why storing question and answer pairs is not the same as scheduling them, what FSRS spaced repetition and reviews that quiz you add, and the many jobs Notion still does better.",
   faqs: FORKSAI_VS_NOTION_FAQS,
 });
 

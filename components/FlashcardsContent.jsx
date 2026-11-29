@@ -354,7 +354,7 @@ function ToolsDropdown() {
   }, []);
   const tools = [
     { href:"/flashcards", icon:"🃏", bg:"#eef0ff",              title:"AI Flashcards",    desc:"Generate decks from notes or PDFs" },
-    { href:"/learn",      icon:"🔄", bg:"rgba(35,178,109,0.1)", title:"Learn Mode",       desc:"12 study modes including FSRS-5" },
+    { href:"/learn",      icon:"🔄", bg:"rgba(35,178,109,0.1)", title:"Learn Mode",       desc:"Reviews that quiz you, on FSRS" },
     { href:"/notes",      icon:"📄", bg:"rgba(22,163,74,0.08)", title:"Notes Summarizer", desc:"Turn PDFs into structured notes" },
   ];
   return (
@@ -753,7 +753,7 @@ export default function FlashcardsPage() {
               <div className="ft-col-h">Help</div>
               <a href="/docs" className="ft-link">Docs</a>
               <a href="/faq" className="ft-link">FAQ</a>
-              <a href="/blog/flashcards" className="ft-link">Flashcard Guide</a>
+              <a href="/blog/how-to-make-anki-cards" className="ft-link">Flashcard Guide</a>
               <a href="/blog/active-recall" className="ft-link">Active Recall</a>
             </div>
             <div>

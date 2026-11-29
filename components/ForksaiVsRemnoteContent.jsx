@@ -31,7 +31,7 @@ const JOBS = [
   {
     job: "What else you can do with a deck",
     forksai:
-      "Eleven modes besides spaced repetition, including Weak Spot Trainer, Memory Sprint, MCQ practice, Exam Simulator, Explain Back, an AI tutor with Socratic mode, image occlusion and Pomodoro.",
+      "Reviews that quiz you (pick the answer, type it or fill in the blank), plus flip, quiz, swipe and fill-in-the-blank rounds, a round of only the cards you keep missing, image occlusion for diagrams, mock exams, Explain Back, mind maps, case studies and Miso, the AI tutor.",
   },
   {
     job: "How notes fit in",
@@ -122,9 +122,9 @@ export default function ForksaiVsRemnoteContent() {
           Both tools get used heavily for medicine, so it is worth being specific
           rather than hand waving. On the FORKSAI side there are three things
           built for it. Image occlusion, for the labelling work anatomy demands.
-          The Medical Encyclopedia, which takes any term and returns an anatomy
-          and location breakdown, with physiology and clinical significance on
-          the paid plan. And Case Study Mode, which generates a clinical scenario
+          Miso, the AI tutor, who teaches your own lecture PDF out loud on a
+          whiteboard and shows the figures from your pages (the sample lesson
+          for medical students is the heart). And Case Study Mode, which generates a clinical scenario
           out of a deck you already built, so the same content gets tested as
           applied reasoning instead of recall.
         </p>
@@ -180,7 +180,7 @@ export default function ForksaiVsRemnoteContent() {
             FSRS vs SM-2
           </Link>{" "}
           and{" "}
-          <Link href="/blog/spaced-repetition" className="font-bold text-[#111] underline underline-offset-2">
+          <Link href="/blog/fsrs-vs-sm2" className="font-bold text-[#111] underline underline-offset-2">
             the spaced repetition primer
           </Link>
           . If you would rather just see output, the{" "}

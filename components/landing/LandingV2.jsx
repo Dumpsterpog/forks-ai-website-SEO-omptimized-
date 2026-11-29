@@ -11,19 +11,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Globe, MessageCircle, AtSign, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { goToDashboard } from "@/lib/goToDashboard";
 import { trackSignupClick } from "@/lib/track";
 import { PRICES } from "@/lib/pricing";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
-import FooterFreeTools from "@/components/FooterFreeTools";
 import HeroCanvas from "@/components/HeroCanvas";
+import FeaturedBadges from "@/components/FeaturedBadges";
 import AndroidBetaHero from "@/components/AndroidBetaHero";
 import Miso from "@/components/maintenance/Miso";
 import TutorBoardDemo from "@/components/landing/TutorBoardDemo";
 import ReviewWall from "@/components/landing/ReviewWall";
 import CreatePopup from "@/components/landing/CreatePopup";
-import FooterWordmark from "@/components/landing/FooterWordmark";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const MotionDiv = motion.div;
 
@@ -150,8 +150,8 @@ export default function LandingV2() {
 
   // Neither button signs in here: both hand over to dashboard.forksai.app,
   // whose onboarding asks for sign-in as late as it can.
-  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard(); };
-  const goLogin = (location) => { trackSignupClick(location, "login"); goToDashboard(); };
+  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard({ entry: `home_${location}` }); };
+  const goLogin = (location) => { trackSignupClick(location, "login"); goToDashboard({ entry: `home_${location}` }); };
   const dismissEarnPrompt = () => {
     try { localStorage.setItem("forksai_earn_prompt_v1", "1"); } catch { /* private mode */ }
     setShowEarnPrompt(false);
@@ -222,12 +222,11 @@ export default function LandingV2() {
         </div>
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1000, margin: "0 auto", padding: "110px 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 26, textAlign: "center" }} className="lv-hero-text">
-          <h1 className="lv-h1">Your notes,<br />turned into a tutor.</h1>
-          <p style={{ margin: 0, maxWidth: 640, color: SOFT, fontSize: "clamp(17px, 1.9vw, 21px)", lineHeight: 1.5 }}>
-            Drop in a PDF or your notes. FORKSAI makes the flashcards, Miso teaches the hard parts, and you practise in your exam&apos;s own pattern.
-          </p>
+          <h1 className="lv-h1">Never forget<br />what you study.</h1>
+          <p className="lv-sub">Flashcards from your notes, an AI tutor that teaches your PDFs, and past papers for your exam. Students at 1,800+ institutions use FORKSAI to walk into exams ready.</p>
           <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start free</PillButton>
           <span style={{ fontWeight: 500, fontSize: 15, color: SOFT, marginTop: -8 }}>Free to start. No card needed.</span>
+          <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
         </div>
 
         {/* The product: a screenshot of today's dashboard (25 Nov 2026) until the
@@ -327,67 +326,16 @@ export default function LandingV2() {
         <div style={{ marginTop: 28 }}><AndroidBetaHero /></div>
       </section>
 
-      {/* FOOTER, unchanged from the old page: load-bearing SEO links and the full free-tool list */}
+      {/* FOOTER: the site's one footer, every product page, guide and free tool */}
       <StudyResourceLinks />
-      <footer className="site-footer text-white" style={{ background: INK, borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-2">
-              <div style={{ fontFamily: FONT, fontSize: 24, fontWeight: 900, color: LIME, marginBottom: 12, letterSpacing: -0.5 }}>FORKSAI</div>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-6">The AI study platform that turns your material into mastery. Built for students who want results, not just revision.</p>
-              <div style={{ display: "flex", gap: 12 }}>
-                {[Globe, MessageCircle, AtSign].map((Icon, i) => (
-                  <a key={i} href="#" aria-label="FORKSAI social link" style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none" }}>
-                    <Icon size={17} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Product</div>
-              {[
-                ["AI Flashcards", "/ai-flashcards"], ["PDF to Flashcards", "/pdf-to-flashcards"], ["Study Modes", "/learn"], ["AI Notes", "/notes"],
-                ["AI Summarizer", "/ai-summarizer"], ["Study Tools", "/ai-study-tools"], ["Manual Flashcards", "/flashcards"], ["AI Podcasts", "/blog/ai-podcasts"],
-                ["Import from Quizlet", "/blog/quizlet-alternative"], ["Spaced Repetition", "/blog/spaced-repetition"], ["Study modes", "/blog/study-modes"],
-                ["Import from Anki", "/blog/anki-alternative"], ["Free student tools", "/tools"],
-              ].map(([l, href]) => (
-                <Link key={l} href={href} prefetch={false} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Resources</div>
-              {[["Blog", "/blogs"], ["Student study kit", "/resources/student-study-kit"], ["ClipStudio", "/clipstudio"], ["FAQ", "/faq"], ["Docs", "/docs"], ["RemNote alternative", "/remnote-alternative"], ["FORKSAI vs RemNote", "/forksai-vs-remnote"], ["FORKSAI vs Notion", "/forksai-vs-notion"], ["Flashcards and notes in one app", "/flashcards-and-notes-app"], ["Attendance Calculator", "/attendance-calculator"], ["AI Flashcards Guide", "/blog/flashcards"]].map(([l, href]) => (
-                <Link key={l} href={href} prefetch={false} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Company</div>
-              {[["Work with us", "/apply"], ["Creator Program", "/apply/creators"], ["Ambassador Program", "/apply/ambassadors"]].map(([l, href]) => (
-                <Link key={l} href={href} prefetch={false} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-              <button type="button" onClick={() => setShowEarnPrompt(true)} className="block text-left text-sm text-white/40 hover:text-white transition-colors mb-2 bg-transparent border-0 p-0 cursor-pointer">Earn with FORKSAI</button>
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Legal</div>
-              {[["Privacy Policy", "/privacy-policy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund-policy"], ["Report your content", "/report-content"]].map(([l, href]) => (
-                <Link key={l} href={href} prefetch={false} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
-              ))}
-            </div>
-          </div>
-          <div id="free-tools"><FooterFreeTools /></div>
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-white/30 text-xs">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
-            <span className="text-white/30 text-xs">FORKSAI is not affiliated with any exam board or testing body.</span>
-          </div>
-        </div>
-        {/* The big FORKSAI, cut out of study pictures that change every 2 seconds. */}
-        <div style={{ padding: "8px 16px 28px" }}><FooterWordmark font={FONT} /></div>
-      </footer>
+      <SiteFooter />
 
       <style>{`
         html { scroll-behavior: smooth; }
         section[id], #free-tools { scroll-margin-top: 84px; }
         .lv-sec { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+        .lv-sub { margin: -6px 0 0; max-width: 640px; font-family: ${FONT}; font-weight: 500; font-size: clamp(17px, 2vw, 21px); line-height: 1.45; color: ${SOFT}; text-wrap: balance; }
+        @media (max-width: 640px) { .lv-featured { gap: 8px !important; zoom: 0.85; } }
         .lv-h1 { margin: 0; font-family: ${FONT}; font-weight: 900; font-size: clamp(46px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.05em; color: ${INK}; }
         .lv-h2 { margin: 0; font-family: ${FONT}; font-weight: 800; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-align: center; color: ${INK}; }
         .lv-navlink { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${MUTED}; text-decoration: none; padding: 8px 0; transition: color .2s; }

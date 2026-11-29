@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import ToolPageShell, { ToolCta, ToolCrossLinks, ToolSection, FormulaBlock, FaqList, cardClass, inputClass, labelClass, hintClass } from "@/components/ToolPageShell";
 import { STUDY_PLANNER_FAQS } from "@/lib/newStudyToolFaqs";
+import ToolOffer from "@/components/ToolOffer";
 
 function localDate(value) { const [y,m,d] = value.split("-").map(Number); return new Date(y,m-1,d,12); }
 
@@ -28,6 +29,7 @@ export default function StudyPlannerContent() {
         <div aria-live="polite" className="mt-6">{!plan ? <div className="border-2 border-black rounded-xl bg-white p-4 font-bold">Choose your exam date to build the plan.</div> : plan.error ? <div className="border-2 border-black rounded-xl bg-white p-4 font-bold">Use a future exam date, at least one topic, 10 minutes per day, and a review share from 0% to 80%.</div> : <div className="border-2 border-black rounded-xl bg-[#F0D44A] p-5"><p className="text-xs font-black uppercase tracking-widest text-black/60">Daily target for {plan.studyDays} study days</p><p className="font-serif font-black text-3xl mt-1">{Math.ceil(plan.topicsPerDay)} topic{Math.ceil(plan.topicsPerDay) === 1 ? "" : "s"} per day</p><div className="grid sm:grid-cols-3 gap-3 mt-4 text-sm"><p><strong>{Math.round(plan.learnMinutes)} min</strong><br/>new material</p><p><strong>{Math.round(plan.reviewMinutes)} min</strong><br/>retrieval and review</p><p><strong>{plan.totalHours.toFixed(1)} hours</strong><br/>planned before review day</p></div><p className="text-sm mt-4">You have about {Math.round(plan.minutesPerTopic)} learning minutes per topic. If that is too small, reduce the scope or increase the available time.</p></div>}</div>
       </div>
     </section>
+    <ToolOffer tool="/study-planner" />
     <ToolSection title="How the study plan is calculated"><p>The planner keeps the day before the exam for consolidation. It distributes the topics across the remaining days, then separates daily minutes into new learning and review.</p><FormulaBlock>topics per day = topics ÷ (days until exam - 1)</FormulaBlock><p>Use the review block for practice questions, blank-page recall, or flashcards. Do not count passive rereading as retrieval. The <Link href="/resources/student-study-kit" className="font-bold underline">free student study kit</Link> includes a weekly planner and an error log for recording what still needs work.</p></ToolSection>
     <ToolSection title="Build a stronger revision loop"><p>Start each session with yesterday&apos;s difficult material, learn today&apos;s topics, then finish by testing without notes. Turn course material into prompts with <Link href="/pdf-to-flashcards" className="font-bold underline">PDF to flashcards</Link>, and use the <Link href="/pomodoro-timer" className="font-bold underline">Pomodoro study timer</Link> when distractions make the first focused block hard to start.</p></ToolSection>
     <ToolSection title="Frequently asked questions" id="faq"><FaqList items={STUDY_PLANNER_FAQS} /></ToolSection>

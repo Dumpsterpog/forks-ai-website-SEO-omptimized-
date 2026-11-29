@@ -1,9 +1,12 @@
+import { OFF_TOPIC_ROBOTS } from "@/lib/offTopicTools";
 import CsvToJsonContent from "./CsvToJsonContent";
 import { formatToolJsonLd, jsonLdHtml } from "@/lib/formatToolsMeta";
 import { CSV_TO_JSON_FAQS } from "@/lib/formatToolsFaqs";
 import { TOOL_OG_IMAGE } from "@/lib/studentTools";
 
 export const metadata = {
+  // A general utility, not a study tool: out of search (lib/offTopicTools.js).
+  robots: OFF_TOPIC_ROBOTS,
   // Absolute rather than the root layout's title template, which spells the
   // brand in mixed case. House style is FORKSAI in caps.
   title: { absolute: "CSV to JSON Converter (and Back) | FORKSAI" },

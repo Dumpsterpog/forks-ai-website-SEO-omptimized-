@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Miso from "@/components/maintenance/Miso";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const INK = "#11002e";
 const LIME = "#CCFF00";
@@ -219,12 +220,7 @@ export default function ReportContentForm() {
         </section>
       </main>
 
-      <footer style={{ maxWidth: 1180, margin: "0 auto", padding: "28px 24px 40px", borderTop: `2px solid ${LINE}`, display: "flex", flexWrap: "wrap", gap: "10px 24px", fontSize: 14, color: MUTED }}>
-        <span style={{ fontWeight: 700, color: INK }}>© {new Date().getFullYear()} FORKSAI LLP</span>
-        <Link href="/terms" style={{ color: MUTED }}>Terms</Link>
-        <Link href="/privacy-policy" style={{ color: MUTED }}>Privacy</Link>
-        <Link href="/refund-policy" style={{ color: MUTED }}>Refunds</Link>
-      </footer>
+      <SiteFooter />
 
       <style>{`
         .rc-grid { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
