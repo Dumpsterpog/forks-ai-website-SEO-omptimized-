@@ -11,6 +11,7 @@ const REDESIGNED = "2026-11-28";
 
 import { STUDENT_AUDIENCES } from "@/lib/studentAudiences";
 import { deckIndexable, getPublicDecks } from "@/lib/publicDecks";
+import { getChangelogs } from "@/lib/changelogs";
 
 const BASE_URL = "https://forksai.app";
 
@@ -55,6 +56,8 @@ export default async function sitemap() {
   // The published past papers, read the same way (lib/pastPaperPages.js).
   const papers = await getPastPapers();
   const paperExams = [...new Set(papers.map((p) => p.examId))];
+  // The release notes, read the same way (lib/changelogs.js).
+  const releases = await getChangelogs();
 
   // Omit unknown modification dates instead of reporting each build as a content update.
 
@@ -95,6 +98,16 @@ export default async function sitemap() {
       ...(p.updatedAt ? { lastModified: new Date(p.updatedAt).toISOString().slice(0, 10) } : {}),
       changeFrequency: "yearly",
       priority: 0.7,
+    })),
+    {
+      ...entry("/changelog", { changeFrequency: "weekly", priority: 0.6 }),
+      ...(releases[0]?.date ? { lastModified: releases[0].date.slice(0, 10) } : {}),
+    },
+    ...releases.map((r) => ({
+      url: `${BASE_URL}/changelog/${r.slug}`,
+      ...(r.date ? { lastModified: r.date.slice(0, 10) } : {}),
+      changeFrequency: "yearly",
+      priority: 0.4,
     })),
     entry("/flashcard-decks", { changeFrequency: "weekly", priority: 0.7 }),
     ...decks.filter(deckIndexable).map((d) => ({

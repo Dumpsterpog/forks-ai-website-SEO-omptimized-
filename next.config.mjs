@@ -2,7 +2,7 @@
 // The app's own pages (the dashboard repo's src/main.jsx routes) that this
 // site does not have, sent to dashboard.forksai.app by redirects() below.
 const APP_PATHS = [
-  "achievements", "ai-revision", "aiflashcard", "auth-bridge", "case-study", "challenge", "changelog", "cloze", "create",
+  "achievements", "ai-revision", "aiflashcard", "auth-bridge", "case-study", "challenge", "cloze", "create",
   "decks", "desk", "earn", "exam", "exam-planner", "exam-simulator", "exams", "explain-back", "history", "image-occlusion",
   "insights", "invite", "join-deck", "login", "manual-notes", "mcq-practice", "medical-encyclopedia", "memory-sprint",
   "mflashcard", "mind-map", "papers", "pdf-to-notes", "podcast", "pomodoro", "premium", "progress", "public-decks",
