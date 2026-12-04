@@ -8,7 +8,7 @@ import { FONT, INK, LIME, lexend } from "@/components/site/theme";
 // The one footer: the home page's, with every product page, guide and
 // comparison linked from lib/siteLinks.js, then every free tool. It is on
 // every page, so it is also how a crawler reaches a page from anywhere.
-const COMPANY = [["Work with us", "/apply"], ["Creator program", "/apply/creators"], ["Ambassador program", "/apply/ambassadors"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
+const COMPANY = [["About FORKSAI", "/about"], ["Answers", "/answers"], ["Work with us", "/apply"], ["Creator program", "/apply/creators"], ["Ambassador program", "/apply/ambassadors"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
 const LEGAL = [["Privacy policy", "/privacy-policy"], ["Terms of service", "/terms"], ["Refund policy", "/refund-policy"], ["Report your content", "/report-content"]];
 
 const linkClass = "block text-sm text-white/45 hover:text-white transition-colors mb-2 no-underline";

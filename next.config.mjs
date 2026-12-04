@@ -70,7 +70,7 @@ const nextConfig = {
   { "source": "/blog/study-modes", "destination": "/learn", "permanent": true },
   { "source": "/blog/how-to-calculate-gpa", "destination": "/gpa-calculator", "permanent": true },
   { "source": "/blog/pomodoro-technique-for-studying", "destination": "/pomodoro-timer", "permanent": true },
-  { "source": "/blog/ai-podcasts", "destination": "/ai-study-tools", "permanent": true },
+  { "source": "/blog/ai-podcasts", "destination": "/ai-tutor", "permanent": true },
   // Old addresses Search Console still crawls (Not found and Server error, 3 Dec
   // 2026). Each goes to the live page closest to what it answered.
   { "source": "/blog/feynman-technique", "destination": "/blog/active-recall", "permanent": true },

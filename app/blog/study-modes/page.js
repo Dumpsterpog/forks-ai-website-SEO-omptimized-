@@ -2,7 +2,7 @@ import BlogLayout from "@/components/BlogLayout";
 
 const SEO_TITLE = "The Best AI Study Modes for Exam Prep";
 const SEO_DESC =
-  "A guide to FORKSAI's revision modes — from spaced repetition and Pomodoro to Mind Map and Case Study — and which to use for different subjects and exam types.";
+  "A guide to FORKSAI's revision modes, from spaced repetition and Pomodoro to Mind Map and Case Study, and which to use for different subjects and exam types.";
 const SEO_URL = "https://forksai.app/blog/study-modes";
 
 export const metadata = {
@@ -81,13 +81,13 @@ export default function BlogStudyModesPage() {
           Once you have your base materials ready, you should cycle through several learning constraints. First, use an exam simulator to test your reaction time. When the clock is ticking, you learn how to dismiss obviously wrong answers quickly.
         </p>
         <p>
-          Second, target your failures. A focused weak spot sprint forces you to confront the single sub-topics you keep getting wrong rather than pleasantly reviewing the parts you already know.
+          Second, target your failures. A round of only the cards you keep missing forces you to confront the sub-topics you keep getting wrong rather than pleasantly reviewing the parts you already know.
         </p>
         <p>
           And finally, try to teach the material back. Verbalizing or writing down a plain English explanation of a tough concept exposes holes in your logic immediately. The combination of varied formats is what shifts information from temporary storage into permanent clarity. Do not just read. Engage.
         </p>
         <p>
-          See the full range of formats in <a href="/ai-study-tools" className="font-bold text-[#111] underline underline-offset-4">FORKSAI's AI study tools</a> — from exam simulation to weak spot drilling to explain-back mode.
+          See every way to study a deck on <a href="/learn" className="font-bold text-[#111] underline underline-offset-4">FORKSAI&apos;s study modes</a>, from reviews that quiz you to mock exams, and have a chapter taught first by <a href="/ai-tutor" className="font-bold text-[#111] underline underline-offset-4">Miso, the AI tutor</a>.
         </p>
       </BlogLayout>
     </>

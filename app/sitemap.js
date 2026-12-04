@@ -3,6 +3,10 @@ import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { TOOLS_HUB } from "@/lib/studentTools";
 import { ALL_TOOLS } from "@/app/tools/toolGroups";
 import { COMPARE_PAGES } from "@/lib/comparePages";
+import { COMPARE_CHECKED } from "@/lib/comparisons";
+import { GUIDE_PATHS } from "@/lib/guides";
+import { ANSWER_SLUGS } from "@/lib/answers";
+import { DOCS_UPDATED } from "@/lib/docsContent";
 import { FEATURE_PAGES as FEATURE_ENTRIES, FEATURE_PATHS } from "@/lib/featurePages";
 import { getPastPapers, pastPaperUrl } from "@/lib/pastPaperPages";
 
@@ -43,7 +47,7 @@ const BLOG_POSTS = [
   "/blog/how-to-make-anki-cards",
 ];
 
-const LEGAL_PAGES = ["/faq", "/docs", "/privacy-policy", "/terms", "/refund-policy"];
+const LEGAL_PAGES = ["/privacy-policy", "/terms", "/refund-policy"];
 
 const APPLY_PAGES = ["/apply", "/apply/ambassadors", "/apply/creators"];
 
@@ -75,7 +79,13 @@ export default async function sitemap() {
       ...entry(p, { changeFrequency: "monthly", priority: 0.9 }),
       ...(FEATURE_PATHS.includes(p) ? { lastModified: FEATURE_ENTRIES[p].updated || REDESIGNED } : {}),
     })),
-    ...COMPARISON_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.8 })),
+    // The comparisons, guides and answers carry the day their facts and
+    // prices were last checked (lib/comparisons.js COMPARE_CHECKED).
+    ...COMPARISON_PAGES.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: COMPARE_CHECKED })),
+    ...GUIDE_PATHS.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: COMPARE_CHECKED })),
+    { ...entry("/answers", { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED },
+    ...ANSWER_SLUGS.map((s) => ({ ...entry(`/answers/${s}`, { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED })),
+    { ...entry("/about", { changeFrequency: "monthly", priority: 0.8 }), lastModified: DOCS_UPDATED },
     entry(TOOLS_HUB, { changeFrequency: "monthly", priority: 0.8 }),
     ...TOOL_PAGES.map((p) => ({
       ...entry(p, { changeFrequency: "monthly", priority: 0.8 }),
@@ -90,6 +100,8 @@ export default async function sitemap() {
     ...BLOG_POSTS.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.6 })),
     ...APPLY_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.5 })),
     ...LEGAL_PAGES.map((p) => entry(p, { changeFrequency: "yearly", priority: 0.3 })),
+    // Rewritten 4 Dec 2026 from how the app works today.
+    ...["/docs", "/faq"].map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.6 }), lastModified: DOCS_UPDATED })),
     entry("/past-papers", { changeFrequency: "weekly", priority: 0.8 }),
     ...paperExams.map((e) => entry(`/past-papers/${e}`, { changeFrequency: "weekly", priority: 0.8 })),
     ...[...new Set(papers.filter((p) => p.year).map((p) => `${p.examId}/${p.year}`))].map((k) => entry(`/past-papers/${k}`, { changeFrequency: "monthly", priority: 0.8 })),

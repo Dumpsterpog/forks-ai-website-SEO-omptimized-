@@ -202,8 +202,11 @@ export default function LandingV2() {
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1000, margin: "0 auto", padding: "110px 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 26, textAlign: "center" }} className="lv-hero-text">
           <h1 className="lv-h1">Never forget<br />what you study.</h1>
-          <p className="lv-sub">How do you want to study today?</p>
-          <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start Studying</PillButton>
+          {/* What it does, in the line a visitor from a video reads first
+              (4 Dec 2026): it asked "How do you want to study today?", which
+              said nothing about what goes in or what comes out. */}
+          <p className="lv-sub">Upload your notes, slides or PDF. FORKSAI turns them into flashcards, quizzes you before you forget, and Miso the AI tutor explains what doesn&apos;t click.</p>
+          <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start studying free</PillButton>
           <span style={{ fontWeight: 500, fontSize: 15, color: SOFT, marginTop: -8 }}>Free to start. No card needed.</span>
           <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
         </div>
@@ -359,8 +362,13 @@ export default function LandingV2() {
           .lv-navrow { padding: 0 8px !important; gap: 8px; }
           .lv-navrow > a { font-size: 20px !important; }
           .lv-navbtns { gap: 8px !important; }
-          .lv-create { padding: 0 12px 0 10px; font-size: 15px; }
+          /* One button in the bar on a phone: Create opened a menu that
+             led to the same sign-up, and pushed the bar to two dark pills. */
+          .lv-create { display: none !important; }
           .lv-getstarted { padding: 0 14px; font-size: 15px; }
+          /* The product picture straight under the button on a phone; the
+             badges took the rest of the first screen. */
+          .lv-featured { display: none !important; }
         }
       `}</style>
     </div>

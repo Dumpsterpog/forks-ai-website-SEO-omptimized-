@@ -75,10 +75,10 @@ export default function BlogAnkiAlternativePage() {
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">Where the learning curve costs you</h3>
         <p>
-          The trouble is that "willing to invest the setup time" describes fewer students than Anki's reputation suggests. Note types, card templates, and deck options are power-user features, and most people just want a deck that works. Every hour spent configuring a note type is an hour not spent reviewing it.
+          The trouble is that &quot;willing to invest the setup time&quot; describes fewer students than Anki&apos;s reputation suggests. Note types, card templates, and deck options are power-user features, and most people just want a deck that works. Every hour spent configuring a note type is an hour not spent reviewing it.
         </p>
         <p>
-          There is also no built-in way to go from a PDF or a slide deck to actual cards. You are either typing everything by hand or hunting for a shared deck online that may not match your syllabus, your professor's phrasing, or your exam format.
+          There is also no built-in way to go from a PDF or a slide deck to actual cards. You are either typing everything by hand or hunting for a shared deck online that may not match your syllabus, your professor&apos;s phrasing, or your exam format.
         </p>
 
         <h3 className="font-serif font-black text-2xl text-[#111] mt-10 mb-2">An alternative that keeps the algorithm, drops the busywork</h3>
@@ -100,7 +100,7 @@ export default function BlogAnkiAlternativePage() {
           If you are not ready to move at all, the free <a href="/text-to-flashcards" className="font-bold text-[#111] underline underline-offset-4">text to flashcards tool</a> will speed up the writing without touching your setup. It converts pasted notes into cards and exports a file Anki imports directly.
         </p>
         <p>
-          Curious how it compares on your own material? <a href="/ai-flashcards" className="font-bold text-[#111] underline underline-offset-4">Generate a deck from a PDF or your notes</a> and see how much setup time you get back.
+          For the full side by side, including where Anki is the better choice, read <a href="/forksai-vs-anki" className="font-bold text-[#111] underline underline-offset-4">FORKSAI vs Anki</a>. Curious how it compares on your own material? <a href="/ai-flashcards" className="font-bold text-[#111] underline underline-offset-4">Generate a deck from a PDF or your notes</a> and see how much setup time you get back.
         </p>
         <p>
           If the tool you are actually weighing up is a notes-first one rather than Anki, the <a href="/remnote-alternative" className="font-bold text-[#111] underline underline-offset-4">RemNote alternative writeup</a> and the <a href="/forksai-vs-remnote" className="font-bold text-[#111] underline underline-offset-4">FORKSAI vs RemNote comparison</a> cover that side of the question.
