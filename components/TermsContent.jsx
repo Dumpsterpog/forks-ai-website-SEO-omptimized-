@@ -1,84 +1,87 @@
 "use client";
 
 import LegalShell from "@/components/legal/LegalShell";
+import { PRICES } from "@/lib/pricing";
 
-/* ── Section data ── */
+// The section bodies use the old dark Tailwind classes (text-zinc-400,
+// text-white, #b5ff4d); LegalShell maps them to the light palette.
+function P({ children, className = "" }) {
+  return <p className={`text-sm text-zinc-400 leading-relaxed ${className}`}>{children}</p>;
+}
+
+function List({ items }) {
+  return (
+    <ul className="space-y-3 text-sm text-zinc-400">
+      {items.map((t, i) => (
+        <li key={i} className="flex gap-3">
+          <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Defs({ items, width = "w-40" }) {
+  return (
+    <ul className="space-y-3 text-sm text-zinc-400">
+      {items.map(([term, def]) => (
+        <li key={term} className="flex gap-3 border-b border-white/4 pb-3 last:border-0 last:pb-0">
+          <span className={`font-medium text-white shrink-0 ${width}`}>{term}</span>
+          <span>{def}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const Mail = () => (
+  <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4">team.forksai@gmail.com</a>
+);
+
 const sections = [
   {
     id: "intro",
     title: "Introduction",
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        Welcome to <strong className="text-white">FORKSAI</strong>. These Terms and Conditions ("Terms") govern your access to and use of our website, study dashboard, AI tools, APIs, and all related services and features (collectively, the "Service"). By accessing, registering for, or using the Service, you agree to be bound by these Terms. If you do not agree, you must discontinue use immediately.
-      </p>
+      <P>
+        Welcome to <strong className="text-white">FORKSAI</strong>, run by FORKSAI LLP in India (&quot;FORKSAI&quot;, &quot;we&quot;, &quot;us&quot;). These Terms and Conditions (&quot;Terms&quot;) cover your use of forksai.app, the study app at dashboard.forksai.app, the Android app, and every feature and service in them (together, the &quot;Service&quot;). By creating an account or using the Service you agree to these Terms. If you do not agree, please do not use the Service.
+      </P>
     ),
   },
   {
     id: "accounts",
     title: "Accounts & Eligibility",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "You must be at least 13 years old to use the Service. We ask for your age during onboarding, and it cannot be completed with an age under 13. A younger student may use the Service only if a parent or legal guardian approves it by emailing team.forksai@gmail.com. If you are under the age of majority in your jurisdiction, you may use the Service only with the involvement and consent of a parent or legal guardian.",
-          "You agree to provide accurate, current, and complete information when creating an account.",
-          "Accounts are created using Google Sign-In (Google OAuth). By signing in, you authorize us to access basic profile information (such as your name, email address, and profile photo) as described in our Privacy Policy.",
-          "You are responsible for maintaining the security of your Google account and for all activity that occurs under your FORKSAI account.",
-          "You must notify us immediately of any unauthorized access or suspected security breach at team.forksai@gmail.com.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        items={[
+          "You must be at least 13 years old. We ask your age before you sign up, and sign-up cannot go on with an age under 13. A younger student may use FORKSAI only if a parent or legal guardian approves it by emailing team.forksai@gmail.com. If you are under the age of majority where you live, use the Service with a parent's or guardian's involvement.",
+          "You sign in with Google, or on forksai.app with an email and password. Keep that sign-in secure: you are responsible for what happens in your account.",
+          "An account is for one person. Do not share it, sell it, or create extra accounts to get around free limits, referral rules or any other restriction.",
+          "Give accurate information, and tell us at team.forksai@gmail.com straight away if you think someone else has used your account. You can sign out of every device at once from Settings.",
+        ]}
+      />
     ),
   },
   {
-    id: "acceptable-use",
-    title: "Acceptable Use",
-    content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "Use the Service only for lawful, personal, and educational purposes.",
-          "You may not violate applicable laws, regulations, or the rights of others.",
-          "You may not attempt to disrupt, exploit, reverse-engineer, or misuse the Service or its infrastructure.",
-          "You may not create multiple accounts to circumvent feature restrictions or Premium access controls.",
-          "You may not use automated scripts, bots, or tools to scrape, mine, or abuse the platform.",
-          "We reserve the right to suspend or terminate access if misuse, abuse, or violations are detected.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    id: "premium",
-    title: "Premium Subscriptions",
+    id: "plans",
+    title: "The Free Plan & Scholar",
+    isNew: true,
     content: (
       <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI offers optional Premium plans that unlock AI-powered features including a flashcard generation quota, PDF summarization, quiz generation, and the AI-powered study modes. The quota is per billing cycle: the weekly plan includes 25 AI flashcard generations per week, and the monthly and yearly plans include 100 per month. Generation limits for each plan are shown at checkout and in the dashboard.
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            "Premium plans are available on a 1-day, weekly, monthly, yearly, or Lifetime basis. Pricing is displayed at the time of purchase.",
-            "The weekly plan is a recurring subscription of $4.99 USD that renews automatically every week until canceled. It is not a one-time purchase or a single-week pass.",
-            "The Lifetime plan is a one-time payment of $99.99 USD that provides permanent Premium access with no recurring charges. It is strictly non-refundable - see the Billing section below and our Refund Policy for full details.",
-            "Payments are processed by Dodo Payments. By purchasing a plan, you agree to their terms of service.",
-            "You are responsible for ensuring your payment details are accurate and up to date.",
-            "Premium access is tied to your account. It is non-transferable and may not be shared with other users.",
-            "FORKSAI reserves the right to modify, suspend, or discontinue Premium features with reasonable notice.",
-            "Free-tier users retain access to core features - manual flashcard creation, file organization, and the study dashboard - without AI tools.",
-          ].map((t, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
+        <P className="mb-4">
+          FORKSAI has a free plan and one paid plan, <strong className="text-white">Scholar</strong>. The free plan stays free with no card needed: it includes unlimited decks you write or import, unlimited reviews, past papers to sit, and small allowances of the AI features (for example one AI flashcard deck a week and one minute of the AI tutor). Scholar opens the AI features with much higher limits.
+        </P>
+        <List
+          items={[
+            `Scholar is sold as a weekly ($${PRICES.weekly} USD), monthly ($${PRICES.monthly} USD) or yearly ($${PRICES.yearly} USD) plan. Checkout may show the price in your local currency, and new students may be offered a lower first price for a limited time. The price you pay is the one shown at checkout.`,
+            "Every Scholar plan is a subscription that renews automatically at the end of each period until you cancel it. The weekly plan renews every week; it is not a one-time week of access.",
+            "Scholar's AI allowance is 100 AI decks and notes a month on the monthly and yearly plans and 25 a week on the weekly plan, plus fair-use limits per hour on the other AI features. The current allowances are shown in the app, and we may change them to keep the Service working for everyone.",
+            "We no longer sell 1-day or Lifetime plans. If you bought a Lifetime plan, it keeps giving you Scholar for as long as we run the Service, under these Terms. Any feature may change or be retired over time.",
+            "Scholar belongs to the account it was bought for. It cannot be moved to another account, shared, or exchanged for cash.",
+            "The Android app sells nothing. An account that already has Scholar has it in the app too.",
+          ]}
+        />
       </>
     ),
   },
@@ -86,127 +89,155 @@ const sections = [
     id: "billing-refunds",
     title: "Billing, Cancellations & Refunds",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "Subscriptions are billed according to the plan selected at checkout - 1-day, weekly, monthly, yearly, or Lifetime.",
-          "Recurring plans (1-day, weekly, monthly, yearly) renew automatically until canceled and may be canceled at any time. Cancellation takes effect at the end of the current billing period.",
-          "The Lifetime plan is a one-time purchase with no subscription to cancel and no recurring charges. It is strictly and permanently non-refundable under all circumstances - including accidental purchases, change of mind, or failure to review plan details before completing payment.",
-          "No free trial is offered. Access to Premium features begins immediately upon successful payment.",
-          "Refunds for recurring plans are assessed on a case-by-case basis. Lifetime plan payments are final and will not be refunded for any reason. See our Refund Policy for full details.",
-          "FORKSAI reserves the right to issue or decline refunds in accordance with our Refund Policy.",
-          "Chargebacks initiated without contacting us first may result in account suspension.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        items={[
+          "Payments are taken by Dodo Payments, our merchant of record, under its own terms. We never see or store your full card number.",
+          "You can stop the renewal at any time from Settings. Scholar then stays on until the end of the period you have paid for, and no further charges are made.",
+          "If a renewal payment fails, your plan is paused until the card is updated; the app shows how to update it.",
+          "Someone else may pay for your Scholar through a payment link you send them. They pay, and Scholar is switched on for your account.",
+          "No free trial is offered with a paid plan; Scholar starts as soon as the payment goes through.",
+          <>Refunds are handled under our <a href="/refund-policy" className="text-[#b5ff4d] hover:underline underline-offset-4">Refund Policy</a>. If you paid and Scholar is not showing, contact us before anything else: we will switch it on or refund you.</>,
+          "Please contact us before opening a chargeback. A chargeback opened without contacting us first may lead to the account being suspended while it is resolved.",
+        ]}
+      />
     ),
   },
   {
-    id: "ai-tools",
-    title: "AI Tools & Features",
+    id: "referrals-gifts",
+    title: "Invites, Referral Weeks & Gifts",
+    isNew: true,
+    content: (
+      <List
+        items={[
+          "You can invite friends with your own link. When a friend who joins through it makes a deck of 5 or more cards within 30 days, they get a week of Scholar and so do you, up to 4 weeks for you. If a friend later buys Scholar, you get another week.",
+          "A week earned while you already pay for Scholar is saved and starts when your paid plan ends.",
+          "Referral weeks are only for real friends. Weeks earned through extra accounts of your own, fake accounts or other abuse may be removed, and the accounts suspended.",
+          "We may sometimes gift Scholar to a student. Gifted or referral Scholar has no cash value, cannot be transferred, and may be removed if it is misused.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "ai",
+    title: "AI Features",
+    isNew: true,
     content: (
       <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI provides AI-powered tools including a Flashcard Generator, PDF Summarizer, Quiz Generator, and Revision Modes. Use of these tools is subject to the following.
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            "AI tools are available to Premium subscribers only.",
-            "AI-generated outputs are provided for educational and informational purposes only. They may contain inaccuracies, omissions, or errors.",
-            "You are responsible for reviewing, verifying, and validating all AI-generated content before relying on or sharing it.",
-            "AI outputs do not constitute professional, legal, medical, or academic advice.",
-            "Input you provide - such as PDF content or study text - is processed transiently and is not used to train public models.",
-            "For PDFs, the text is extracted in your browser and only that text is sent for processing - the original PDF file is not uploaded to or retained on our servers.",
-            "FORKSAI does not guarantee accuracy, completeness, or fitness for purpose of any AI-generated content.",
-          ].map((t, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
+        <P className="mb-4">
+          FORKSAI uses AI to write flashcards, notes, summaries, mock exams and papers, to teach your files as Miso the AI tutor, to answer questions about your files, to check typed answers and to explain answers. AI can be wrong.
+        </P>
+        <List
+          items={[
+            "AI-made content may contain mistakes or leave things out. Check anything important against your course material before you rely on it or share it.",
+            "Nothing the AI says is professional, medical, legal or financial advice, or an official answer from an exam body.",
+            "Ask Miso answers questions about your own files and the subject they cover. It is not a general assistant, and it may decline questions outside that.",
+            "We may refuse to generate harmful, illegal or abusive content, and refused requests may be kept for review.",
+            "AI features have limits per hour, day, week or month to keep the Service fair and affordable. Going over a limit pauses that feature until it resets.",
+            "Reviews may set a card's next date with a schedule fitted to your own past reviews. You can turn this off in Settings.",
+          ]}
+        />
       </>
     ),
   },
   {
-    id: "study-timer",
-    title: "Study Timer & Session Data",
+    id: "your-content",
+    title: "Your Files & Content",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "FORKSAI's study timer records your session start and end times to calculate daily and weekly study statistics displayed on your dashboard.",
-          "Study session data is stored per account and used solely to power your personal statistics.",
-          "If you close the browser or log out without stopping the timer, the session may not be recorded. You are responsible for stopping the timer before exiting.",
-          "Study time calculations are for personal tracking purposes only and carry no official academic weight or certification.",
-          "You may request deletion of your study session history as part of an account deletion request.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        items={[
+          "You own what you bring to FORKSAI (files, notes, decks, drawings and answers) and the decks and notes made for you from it.",
+          "You give FORKSAI a limited licence to store, process and show that content only to run the Service for you: for example to read a file, make cards or a lesson from it, and keep it in your library. The licence ends when you delete the content or your account, except for public decks other students have already copied.",
+          "Only upload material you have the right to use. Do not upload anything that breaks the law or someone else's rights, or that you have been told not to share.",
+          "Using FORKSAI within your school's or university's academic integrity rules is your responsibility.",
+          "Lessons and explanations made from the same pages or questions may be reused for other students who bring identical material. They never include anything about you.",
+        ]}
+      />
     ),
   },
   {
-    id: "achievements",
-    title: "Achievements & Streaks",
+    id: "sharing",
+    title: "Public Decks, Challenges & Shared Links",
+    isNew: true,
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        FORKSAI tracks your study activity - including flashcard creation timestamps and session records - to calculate streaks, unlock achievements, and display consistency data. Achievements and streak counts are stored per account and are for motivational purposes only. FORKSAI does not guarantee accuracy of streak calculations in all edge cases (e.g. timezone changes or connectivity issues). Streak data may be reset or adjusted without notice if data integrity issues are detected.
-      </p>
+      <List
+        items={[
+          "Decks are private unless you make one public. A public deck's cards and title, with your account name as its maker, can be seen in Explore Decks and on forksai.app, and other students can copy it for their own study. Copies already made stay with those students if you later make the deck private.",
+          "When you challenge a friend to a mock exam, anyone with the link sees your first name, the paper's title and your score, and you see the first names and scores of the friends who take it.",
+          "Report a public deck that is wrong, offensive, copied or spam from its preview. We may remove any public deck at our discretion.",
+          "Do not use public decks to share answer keys to copyrighted tests or material you have no right to share.",
+        ]}
+      />
     ),
   },
   {
-    id: "goals",
-    title: "Study Goals",
+    id: "past-papers",
+    title: "Past Papers",
+    isNew: true,
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        Study goals created during a session are stored in your browser's session storage only - they are not sent to our servers or associated with your account. Goals are cleared when you close the tab or log out. FORKSAI accepts no liability for loss of goal data due to browser closure, session expiry, or other client-side events.
-      </p>
+      <List
+        items={[
+          "Official past papers are taken from papers the exam bodies themselves release. Papers marked as written by FORKSAI or as \"Same style\" are written by AI in the exam's pattern; they are practice, not real or recalled questions.",
+          "FORKSAI is not affiliated with, endorsed by or connected to any exam body. Exam names belong to their owners.",
+          "Marking follows each exam's published scheme as closely as we can, but scores on FORKSAI do not predict or guarantee any real result.",
+        ]}
+      />
     ),
   },
   {
-    id: "user-content",
-    title: "User Content",
+    id: "acceptable-use",
+    title: "Acceptable Use",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "You retain ownership of the content you provide, submit, or generate using the Service - including flashcard decks, notes, and the PDFs or text you supply.",
-          "By using the Service, you grant FORKSAI a limited, non-exclusive license to store, process, and display your content solely for providing core platform functionality.",
-          "This license ends when you delete the content or your account.",
-          "You are solely responsible for ensuring your content does not violate applicable laws, third-party intellectual property rights, or your institution's academic integrity policies.",
-          "FORKSAI is not responsible for how AI-generated flashcards or summaries are used in academic settings. Misuse in violation of your institution's policies is your responsibility.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        items={[
+          "Use the Service lawfully, for your own study.",
+          "Do not scrape, mine or copy the Service or its content with bots or scripts, or use it to build a competing product or train AI models.",
+          "Do not try to get around plan limits, rate limits, sign-in, payment or other access controls, or probe, overload or disrupt the Service.",
+          "Do not upload malware, or use FORKSAI to make or share illegal, harmful, hateful, sexual, abusive or deceptive content.",
+          "Do not harass other students through challenges, shared decks, invites or support messages, or pretend to be FORKSAI, its team or someone else.",
+        ]}
+      />
     ),
   },
   {
-    id: "intellectual-property",
-    title: "Intellectual Property",
+    id: "progress",
+    title: "Streaks, XP & Statistics",
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        All software, user interfaces, brand elements, designs, content, and system architecture are the exclusive property of <strong className="text-white">FORKSAI</strong> or its licensors. You may not copy, distribute, resell, modify, reverse-engineer, or create derivative works from any part of the Service without prior written permission. The FORKSAI name, logo, and visual identity may not be used without explicit consent.
-      </p>
+      <P>
+        Streaks, the streak freeze and comeback, XP, levels, achievements and study statistics are there to motivate you. They have no cash value and no academic standing. They may be miscounted in some cases (for example a time zone change, or progress made offline that never reached us), and we may correct them, change how they are counted, or change those features.
+      </P>
     ),
   },
   {
-    id: "privacy",
-    title: "Privacy & Data Use",
+    id: "emails-reminders",
+    title: "Emails, Reminders & Notifications",
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        Your use of the Service is governed by our{" "}
-        <a href="/privacy-policy" className="text-[#b5ff4d] hover:underline underline-offset-4">Privacy Policy</a>.
-        {" "}By using the Service, you acknowledge and agree to the collection, processing, and use of your data - including study session records, flashcard content, streak data, and subscription status - as described therein.
-      </p>
+      <P>
+        We may email you about your studying (such as a welcome, cards due for review, or a nudge after a break) and about your account and plan. Every study email has a one-click unsubscribe, and the cards-due emails can be switched off in Settings; notices about a plan you pay for are still sent. Daily study reminders by push notification or email are sent only if you turn them on, and can be turned off at any time.
+      </P>
+    ),
+  },
+  {
+    id: "android",
+    title: "The Android App",
+    isNew: true,
+    content: (
+      <P>
+        The Android app is in beta on Google Play&apos;s testing track. Some features may not work yet or may change, and reviews made offline are sent when you are back online. Google Play&apos;s terms also apply to installing it. Please report problems from Settings in the app.
+      </P>
+    ),
+  },
+  {
+    id: "account-deletion",
+    title: "Deleting Your Account",
+    content: (
+      <>
+        <P>
+          You can delete your account from Settings. The deletion happens seven days after you ask: until then, signing in shows a Reactivate button that keeps everything. After that your account and content are deleted for good and cannot be restored.
+        </P>
+        <P className="mt-3">
+          A paid plan is set not to renew while the deletion waits, and is cancelled when the account is deleted. Paid time is not refunded and cannot be moved to another account. If you only want to stop paying, cancel the plan instead and keep your account.
+        </P>
+      </>
     ),
   },
   {
@@ -214,259 +245,57 @@ const sections = [
     title: "Third-Party Services",
     content: (
       <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI integrates with third-party providers to deliver core functionality. FORKSAI is not responsible for the practices, policies, or actions of these services.
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            ["Firebase (Google)", "Authentication, real-time database, and storage for accounts, flashcard decks, and study session data."],
-            ["Dodo Payments", "Secure payment processing for Premium subscriptions."],
-            ["AI APIs", "Language model providers used for flashcard generation, summarization, and quiz creation."],
-            ["Vercel Speed Insights", "Performance monitoring and platform analytics."],
-          ].map(([term, def]) => (
-            <li key={term} className="flex gap-3 border-b border-white/4 pb-3 last:border-0 last:pb-0">
-              <span className="font-medium text-white shrink-0 w-36">{term}</span>
-              <span>{def}</span>
-            </li>
-          ))}
-        </ul>
+        <P className="mb-4">
+          FORKSAI relies on other companies to run. Their own terms apply to their services, and we are not responsible for them.
+        </P>
+        <Defs
+          items={[
+            ["Google (Firebase, Gemini, Vertex AI)", "Sign-in, storage of your account and content, and the AI models."],
+            ["ElevenLabs", "Miso's voice in the AI tutor."],
+            ["Dodo Payments", "Checkout and subscriptions."],
+            ["Cloudflare", "Hosting and delivering the Service."],
+            ["Resend", "Sending our emails."],
+            ["Google Play", "Installing the Android app."],
+          ]}
+        />
+        <P className="mt-4">
+          What each one receives is in our <a href="/privacy-policy" className="text-[#b5ff4d] hover:underline underline-offset-4">Privacy Policy</a>.
+        </P>
       </>
     ),
   },
   {
-    id: "prohibited",
-    title: "Prohibited Conduct",
+    id: "intellectual-property",
+    title: "Intellectual Property",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "Unauthorized access, scraping, or data mining of any part of the Service.",
-          "Introducing malware, harmful code, or attempting denial-of-service attacks.",
-          "Publishing, generating, or distributing illegal, harmful, abusive, or deceptive content using FORKSAI tools.",
-          "Attempting to bypass security measures, rate limits, Premium access gates, or access controls.",
-          "Sharing, selling, or sublicensing your FORKSAI account or Premium access to others.",
-          "Impersonating FORKSAI, its team, or other users.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <P>
+        The FORKSAI software, design, name, logo, Miso and the content we write are owned by FORKSAI or its licensors. You may not copy, resell, modify, reverse-engineer or build on any part of the Service without our written permission, except as the law allows. Your content stays yours, as set out above.
+      </P>
     ),
   },
   {
     id: "termination",
     title: "Suspension & Termination",
     content: (
-      <p className="text-sm text-zinc-400 leading-relaxed">
-        We reserve the right to suspend or terminate your access at any time - with or without notice - if you violate these Terms, misuse the Service, attempt to circumvent Premium access controls, or pose a security or legal risk. Upon termination, your right to use the Service ceases immediately. You may discontinue use at any time by stopping access or requesting account deletion via our support email.
-      </p>
+      <P>
+        We may suspend or close an account, or remove content, if it breaks these Terms, puts other students or the Service at risk, or if the law requires it. Where we reasonably can, we will tell you why. You can stop using FORKSAI at any time and delete your account from Settings.
+      </P>
     ),
   },
   {
     id: "liability",
-    title: "Limitation of Liability",
+    title: "Disclaimers & Limitation of Liability",
     content: (
       <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-3">
-          To the maximum extent permitted by applicable law, FORKSAI shall not be liable for any indirect, incidental, special, consequential, or punitive damages - including loss of data, study records, streak counts, or access to AI-generated content - arising from your use of or inability to use the Service.
-        </p>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          All use is at your own risk. FORKSAI does not guarantee uninterrupted service, accuracy of AI outputs, or that study statistics will be recorded without error in all circumstances.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "ai-tutor",
-    title: "AI Tutor",
-    isNew: true,
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          The AI Tutor teaches from the PDFs you give it, out loud and on a whiteboard. Like every AI feature, it can get things wrong: check anything important against your course material.
-        </p>
-        <p className="text-sm text-zinc-400 leading-relaxed mt-3">
-          Only upload material you have the right to use. Free accounts get a short free taste of the AI Tutor and the sample lessons; full use is part of Scholar, with fair-use limits per hour.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "study-music",
-    title: "Study Music",
-    isNew: true,
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          Study music plays Spotify&apos;s own player inside FORKSAI. Spotify&apos;s terms apply to it, and FORKSAI is not responsible for its content or availability. Full songs need you to be logged in to Spotify in your browser; otherwise Spotify plays short previews.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "emails-reminders",
-    title: "Emails & Reminders",
-    isNew: true,
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          We may email you about your studying (for example cards due for review) and about your account and plan. Every study email has a one-click unsubscribe; notices about a plan you pay for are still sent. Daily push reminders are only sent if you turn them on, and can be turned off in Settings.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "account-deletion",
-    title: "Deleting Your Account",
-    isNew: true,
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          You can delete your account from Settings. The deletion happens seven days after you ask: until then, signing in shows a Reactivate button that keeps everything. After that your account and content are deleted for good and cannot be restored.
-        </p>
-        <p className="text-sm text-zinc-400 leading-relaxed mt-3">
-          A paid plan is set not to renew while the deletion waits, and is cancelled when the account is deleted. Paid time is not refunded and cannot be moved to another account. If you only want to stop paying, cancel the plan instead and keep your account.
-        </p>
-        <p className="text-sm text-zinc-400 leading-relaxed mt-3">
-          You can also sign out of every device at once from Settings.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "changes",
-    title: "Changes to These Terms",
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          We may update these Terms from time to time to reflect changes in the Service, new features, or legal requirements. Major updates will be communicated through in-app notifications, email, or website banners. Continued use of the Service after updates take effect constitutes your acceptance of the revised Terms.
-        </p>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: November 6, 2026 (v13.0)</p>
-      </>
-    ),
-  },
-  {
-    id: "all-revision-modes",
-    title: "All Revision & Study Modes",
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI offers seven distinct study and revision modes to support different learning styles and needs:
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            ["Memory Sprint", "Free | AI-powered fast-paced flashcard review mode with timed challenges to strengthen memory recall."],
-            ["Spaced Repetition", "Free | Evidence-based study method that schedules reviews based on forgetting curve principles to maximize long-term retention."],
-            ["Weak Spot Trainer", "Free | AI-driven analytics identify your weakest areas and focus study sessions on topics you struggle with most."],
-            ["Pomodoro Mode", "Free | Integrated focus timer based on the Pomodoro Technique - study in 25-minute intervals with built-in break reminders."],
-            ["AI Revision", "Premium | Generate AI-powered explanations, quizzes, and study guides from uploaded content or existing flashcards to enhance learning depth."],
-            ["Exam Simulator", "Premium | AI-generated practice exams that simulate real test conditions with question types and difficulty levels matching common standardized assessments."],
-            ["Explain Back", "Premium | AI analyzes your hand-written or text explanations and provides detailed feedback on clarity, accuracy, and completeness."],
-          ].map(([mode, info]) => (
-            <li key={mode} className="flex gap-3 border-b border-white/4 pb-3 last:border-0 last:pb-0">
-              <span className="font-medium text-white shrink-0 w-40">{mode}</span>
-              <span>{info}</span>
-            </li>
-          ))}
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: "activity-heatmap",
-    title: "Activity Heatmap",
-    content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "FORKSAI displays an activity heatmap calendar on your Dashboard showing the number of study hours completed each day.",
-          "The heatmap is calculated from session timers you explicitly stop before exiting the study platform.",
-          "Heatmap data is available to all users - Free and Premium alike - at no additional cost. It is not gated behind any paywall.",
-          "Your activity heatmap is personal to your account and is not shared publicly unless you explicitly choose to share it.",
-          "Heatmap calculations are based on your recorded study sessions (start and end times). Timezone changes or connectivity issues may affect accuracy.",
-          "You may request deletion of all heatmap historical data as part of an account deletion request.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    id: "public-decks",
-    title: "Public Decks & Explore Decks",
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI allows users to share AI-generated flashcard decks publicly through the Explore & Import system. This enables collaborative learning and quick access to high-quality study materials. <strong className="text-white">When you share a deck publicly, only the flashcard content is visible - your personal information (email, account details) remains completely private.</strong>
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            "Only AI-generated decks created by FORKSAI can be published to the public library. Manually created or imported decks remain private to your account.",
-            "Public decks are discoverable by any FORKSAI user through the Explore page. You may search, preview, and import public decks into your private study collection.",
-            "Importing a public deck creates a private copy in your account. The original deck remains unchanged, and credit goes to the original creator.",
-            "You may toggle your own AI-generated decks between public and private status at any time via deck settings.",
-            "Decks published publicly remain in the library until you set them to private. Deletion of your account also removes your public decks from the library.",
-            "FORKSAI reserves the right to remove decks from the public library if they contain illegal, harmful, abusive, or inaccurate content.",
-            "Public deck creators retain ownership of their content. Importers receive a private, non-commercial copy for personal study purposes only.",
-            "You may not use FORKSAI's public deck system to distribute solutions, answer keys to copyrighted assessments, or material violating academic integrity policies.",
-            "<strong>Privacy protection:</strong> When your deck appears in Explore, only the flashcard content and your account name are shown - never your email address, account creation date, subscription status, or any other sensitive account information.",
-          ].map((t, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
-      </>
-    ),
-  },
-  {    id: "gifted-premium",
-    title: "Gifted Premium",
-    content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "FORKSAI may occasionally grant gifted Premium access to selected users at our sole discretion.",
-          "Gifted Premium access is provided as a privilege and is strictly tied to the recipient's account.",
-          "Any suspicious activity, misuse of AI tools, or violation of our Acceptable Use policy will result in immediate suspension of the gifted Premium status.",
-          "Gifted Premium cannot be transferred, sold, or exchanged for cash or other benefits.",
-          "FORKSAI reserves the right to revoke, modify, or terminate gifted Premium access at any time, with or without notice."
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    id: "study-rooms",
-    title: "Study Rooms",
-    content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          FORKSAI Study Rooms allow a host to invite other users into a live, shared flashcard study session using a 6-character room code. By creating or joining a Study Room, you agree to the following terms.
-        </p>
-        <ul className="space-y-3 text-sm text-zinc-400">
-          {[
-            "Study Rooms are available to all registered FORKSAI users. Creating a room requires an account and uses one of your available deck collections.",
-            "The host controls session settings including the study mode (host-paced or race), answer mode, and break configuration. These settings are fixed once the session starts.",
-            "In race mode, participant answer speed and completion progress are tracked and displayed on a live leaderboard visible to all participants. By joining a race-mode session, you consent to this visibility.",
-            "Chat messages sent in a Study Room are visible to all current participants. You are solely responsible for the content of messages you send. Harassment, abuse, spam, or any harmful content in the chat is a violation of our Acceptable Use policy and may result in account suspension.",
-            "Study Room data - including chat messages, participant lists, and session progress - is stored temporarily and expires automatically 2 hours after room creation. No Study Room data is retained permanently.",
-            "Room codes are randomly generated and should be shared only with intended participants. FORKSAI is not responsible for unauthorized access resulting from a code being shared publicly.",
-            "FORKSAI reserves the right to terminate any Study Room session at any time if misuse, abuse, or policy violations are detected.",
-            "Study Room activity does not count toward your streak, study timer statistics, or heatmap. It is a supplementary collaborative feature.",
-          ].map((t, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
+        <P className="mb-3">
+          The Service is provided &quot;as is&quot;. We work to keep it running and correct, but we do not promise that it will be uninterrupted, free of errors, or that AI content will be accurate, or that using FORKSAI will lead to any exam result.
+        </P>
+        <P className="mb-3">
+          To the fullest extent the law allows, FORKSAI is not liable for indirect, incidental, special or consequential losses, including lost data, lost study records or streaks, or lost marks, arising from your use of, or inability to use, the Service.
+        </P>
+        <P>
+          Nothing in these Terms limits rights you have as a consumer that cannot be limited by law.
+        </P>
       </>
     ),
   },
@@ -474,49 +303,47 @@ const sections = [
     id: "governing-law",
     title: "Governing Law & Jurisdiction",
     content: (
-      <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          These Terms, and any dispute or claim arising out of or in connection with them or your use of the Service, are governed by and construed in accordance with the laws of <strong className="text-white">India</strong>, without regard to its conflict-of-law principles.
-        </p>
-        <p className="text-sm text-zinc-400 leading-relaxed mt-3">
-          Subject to the Dispute Resolution section below, you agree that the courts located in India shall have exclusive jurisdiction over any disputes arising from or relating to these Terms or the Service. Nothing in this section limits any mandatory statutory rights you may have as a consumer under the laws of your country of residence.
-        </p>
-      </>
+      <P>
+        These Terms are governed by the laws of <strong className="text-white">India</strong>, without regard to conflict-of-law rules. Subject to the Dispute Resolution section, the courts of India have exclusive jurisdiction over disputes about these Terms or the Service. This does not take away any mandatory consumer rights you have in your country of residence.
+      </P>
     ),
   },
   {
     id: "dispute-resolution",
     title: "Dispute Resolution",
     content: (
-      <ul className="space-y-3 text-sm text-zinc-400">
-        {[
-          "Informal resolution first: before initiating any formal proceeding, you agree to contact us at team.forksai@gmail.com and attempt in good faith to resolve the dispute. Most issues can be resolved this way.",
-          "If a dispute cannot be resolved informally within 30 days, it shall be handled in accordance with the Governing Law & Jurisdiction section above.",
-          "Billing and refund disputes are governed by our Refund Policy. Please review it and contact us before initiating a chargeback - see our Refund Policy for details.",
-          "To the extent permitted by law, any claim must be brought on an individual basis and not as part of a class or representative action.",
-          "Nothing in these Terms prevents either party from seeking urgent injunctive or equitable relief from a competent court.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        items={[
+          "Contact us first at team.forksai@gmail.com and give us the chance to put things right. Most problems are solved this way.",
+          "If a dispute is not resolved within 30 days, either side may take it forward under the Governing Law & Jurisdiction section.",
+          "Billing and refund disputes follow our Refund Policy.",
+          "Where the law allows, claims must be brought individually and not as part of a class or representative action.",
+          "Either side may ask a court for urgent relief at any time.",
+        ]}
+      />
     ),
   },
-  {    id: "contact",
+  {
+    id: "changes",
+    title: "Changes to These Terms",
+    content: (
+      <>
+        <P>
+          We update these Terms when the Service or the law changes. We tell you about important changes in the app or by email before they take effect. If you keep using the Service after that, the new Terms apply.
+        </P>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 5, 2026 (v14.0)</p>
+      </>
+    ),
+  },
+  {
+    id: "contact",
     title: "Contact Us",
     content: (
       <>
-        <p className="text-sm text-zinc-400 leading-relaxed">
-          For questions regarding these Terms, contact us at:
-        </p>
-        <p className="mt-3">
-          <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4 text-sm font-medium">
-            team.forksai@gmail.com
-          </a>
-        </p>
-        <p className="mt-3 text-xs text-zinc-600">We aim to respond within 7 business days.</p>
+        <P>
+          For questions about these Terms, write to <Mail />, or open a help ticket from the app.
+        </P>
+        <p className="mt-3 text-xs text-zinc-600">We aim to reply within 7 business days.</p>
       </>
     ),
   },
@@ -528,14 +355,15 @@ export default function TermsContent() {
     <LegalShell
       page="terms"
       title="Terms & Conditions"
-      intro="These terms apply to all products and services under FORKSAI - including the study dashboard, AI tools, Premium subscriptions, and all related features."
-      version="13.0"
-      updated="November 6, 2026"
+      intro="These terms apply to everything FORKSAI offers: forksai.app, the study app, the Android app, the AI features and the Scholar plan."
+      version="14.0"
+      updated="December 5, 2026"
       changes={[
-        "New: the AI Tutor, including that its answers can be wrong.",
-        "New: Study music, which plays through Spotify under Spotify's terms.",
-        "New: the emails and reminders we may send, and how to stop them.",
-        "New: deleting your account waits seven days, and what happens to a paid plan.",
+        "The plans as they are sold today: the free plan and Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; Lifetime plans already bought keep working.",
+        "New: invites and referral weeks, a friend paying for your plan, and gifted Scholar.",
+        "New: the AI features as they work now, including Ask Miso staying on your files, and the limits on AI use.",
+        "New: public decks, mock exam challenges, past papers, and the Android app beta.",
+        "Removed: Study Rooms, Study music and the study modes we no longer offer.",
       ]}
       sections={sections}
     />

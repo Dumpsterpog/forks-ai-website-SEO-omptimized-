@@ -3,7 +3,7 @@ import RefundPolicyContent from "@/components/RefundPolicyContent";
 export const metadata = {
   title: "Refund Policy",
   description:
-    "How refunds, cancellations, and billing disputes are handled for FORKSAI Premium subscriptions.",
+    "How refunds, cancellations, and billing disputes are handled for the FORKSAI Scholar plan.",
   alternates: {
     canonical: "https://forksai.app/refund-policy",
   },
@@ -12,7 +12,7 @@ export const metadata = {
     type: "website",
     title: "Refund Policy | FORKSAI",
     description:
-      "How refunds, cancellations, and billing disputes are handled for FORKSAI Premium subscriptions.",
+      "How refunds, cancellations, and billing disputes are handled for the FORKSAI Scholar plan.",
     url: "https://forksai.app/refund-policy",
     siteName: "FORKSAI",
   },

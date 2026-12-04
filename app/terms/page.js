@@ -3,7 +3,7 @@ import TermsContent from "@/components/TermsContent";
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "The terms that apply to all products and services under FORKSAI - including the study dashboard, AI tools, Premium subscriptions, and all related features.",
+    "The terms that apply to all products and services under FORKSAI - including the study app, the Android app, the AI features and the Scholar plan.",
   alternates: {
     canonical: "https://forksai.app/terms",
   },
@@ -12,7 +12,7 @@ export const metadata = {
     type: "website",
     title: "Terms & Conditions | FORKSAI",
     description:
-      "The terms that apply to all products and services under FORKSAI - including the study dashboard, AI tools, Premium subscriptions, and all related features.",
+      "The terms that apply to all products and services under FORKSAI - including the study app, the Android app, the AI features and the Scholar plan.",
     url: "https://forksai.app/terms",
     siteName: "FORKSAI",
   },
