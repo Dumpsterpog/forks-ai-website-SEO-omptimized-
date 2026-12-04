@@ -54,6 +54,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "FORKSAI",
+  alternateName: ["Forks AI", "ForksAI", "Fork AI"],
   url: "https://forksai.app",
   logo: "https://forksai.app/forks-logo.png",
   description:
@@ -69,6 +70,16 @@ const organizationSchema = {
     contactType: "Customer Service",
     email: "team.forksai@gmail.com",
   },
+};
+
+// The site's name in Google's results, with the spellings people search for
+// ("forks ai", "forksai", "fork ai" bring nearly every search click).
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "FORKSAI",
+  alternateName: ["Forks AI", "ForksAI", "Fork AI"],
+  url: "https://forksai.app/",
 };
 
 const softwareSchema = {
@@ -156,6 +167,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       <script
         type="application/ld+json"

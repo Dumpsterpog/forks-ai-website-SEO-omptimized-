@@ -9,18 +9,29 @@ import { PAPER_EXAM_INFO, PAPER_EXAM_ORDER, papersByExam } from "@/lib/pastPaper
 export const dynamic = "force-static";
 
 const URL = "https://forksai.app/past-papers";
-const TITLE = "Previous Year Question Papers (PYQ): JEE Main, NEET, CUET | FORKSAI";
-const DESC = "Free previous year question papers (PYQ) for JEE Main, NEET UG, CUET UG, JEE Advanced, GATE, UPSC and CLAT. Read every question, then attempt it as a mock test.";
+// The title and description name only the exams with papers on the site, so a
+// search for an exam not up yet is not promised a page it will not find.
+const TITLE = "Previous Year Question Papers (PYQ) as Free Mock Tests";
+async function description() {
+  const byExam = await papersByExam();
+  const names = PAPER_EXAM_ORDER.filter((id) => byExam[id]?.length).map((id) => PAPER_EXAM_INFO[id]?.name).filter(Boolean);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] || "Indian entrance exams";
+  return `Free previous year question papers (PYQ) for ${list}, every question free to read. Attempt any paper as a timed mock test and get your score and answers.`;
+}
 
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  alternates: { canonical: URL },
-  openGraph: { type: "website", siteName: "FORKSAI", title: TITLE, description: DESC, url: URL, images: [{ url: "/product/past-papers.webp", width: 1400, height: 1110 }] },
-};
+export async function generateMetadata() {
+  const DESC = await description();
+  return {
+    title: { absolute: TITLE },
+    description: DESC,
+    alternates: { canonical: URL },
+    openGraph: { type: "website", siteName: "FORKSAI", title: TITLE, description: DESC, url: URL, images: [{ url: "/product/past-papers.webp", width: 1400, height: 1110 }] },
+  };
+}
 
 export default async function PastPapersHub() {
   const byExam = await papersByExam();
+  const DESC = await description();
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

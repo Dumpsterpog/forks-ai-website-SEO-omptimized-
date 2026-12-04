@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
   if (!got) return {};
   const { exam, info, list } = got;
   const years = yearsOf(list);
-  const title = `${info.name} Previous Year Question Papers (PYQ)${years.length ? ` ${span(years)}` : ""} | FORKSAI`;
+  const title = `${info.name} Previous Year Question Papers (PYQ)${years.length ? ` ${span(years)}` : ""}`;
   const description = `${list.length} ${info.name} previous year question papers${years.length ? ` from ${span(years)}` : ""}, every shift, free to read. Attempt any PYQ as a timed mock test and get your score and answers.`;
   const url = `https://forksai.app/past-papers/${exam}`;
   return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { type: "website", siteName: "FORKSAI", title, description, url, images: [{ url: "/product/paper-sitting.webp", width: 1600, height: 1000 }] }, twitter: { card: "summary_large_image", title, description, images: ["/product/paper-sitting.webp"] } };

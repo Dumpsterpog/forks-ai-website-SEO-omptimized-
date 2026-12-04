@@ -2,11 +2,12 @@ import Link from "next/link";
 import SitePage from "@/components/site/SitePage";
 import CtaButton from "@/components/site/CtaButton";
 import { Crumbs } from "@/components/site/PaperBits";
-import { ChangelogStyles, KindTag } from "@/components/site/ChangelogBits";
-import { CHANGELOG_URL, getChangelogs, groupChanges, releaseDate, changeSummary } from "@/lib/changelogs";
+import { ChangelogStyles, ReleaseEntry } from "@/components/site/ChangelogBits";
+import { CHANGELOG_URL, getChangelogs, releaseDate } from "@/lib/changelogs";
 
-// Every FORKSAI release, newest first. A release opens on its own page
-// (app/changelog/[version]), so each one has an address to share and index.
+// Every FORKSAI release, newest first, each one open: version and date on the
+// left, what changed on the right, and a list of releases by month at the side
+// to jump between them. A release also has its own page (app/changelog/[version]).
 export const dynamic = "force-static";
 
 const TITLE = "FORKSAI Changelog: Every Update and New Feature";
@@ -20,7 +21,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/body.png"] },
 };
 
-// Releases under the month they came out in.
+// Releases under the month they came out in, for the side list.
 function byMonth(releases) {
   const months = [];
   for (const r of releases) {
@@ -64,55 +65,44 @@ export default async function ChangelogIndex() {
     <SitePage where="changelog">
       <ChangelogStyles />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <section className="sx-sec" style={{ maxWidth: 920, paddingTop: 130, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, textAlign: "center" }}>
-        <Crumbs items={[["FORKSAI", "/"], ["Changelog"]]} />
-        <h1 className="sx-h1" style={{ fontSize: "clamp(42px, 6.6vw, 84px)" }}>What&apos;s new<br />in FORKSAI.</h1>
-        <p className="sx-lead">
-          {releases.length
-            ? `${releases.length} releases and ${total} changes so far. Tap a version to see everything that changed in it.`
-            : "Every release of FORKSAI, with everything that changed in it."}
-        </p>
-        <span className="sx-note"><a href="/changelog/feed.xml" style={{ fontWeight: 800 }}>Follow by RSS</a></span>
-      </section>
 
-      {releases.length > 0 && (
-        <section className="sx-sec" style={{ maxWidth: 920, marginTop: 56 }} aria-label="Every release">
-          {byMonth(releases).map((m) => (
-            <div key={m.label} style={{ marginTop: 26 }}>
-              <h2 className="cl-month">{m.label}</h2>
-              <ul className="cl-list">
-                {m.items.map((r) => (
-                  <li key={r.slug} id={r.slug}>
-                    <details className="cl-item" open={r === latest}>
-                      <summary className="cl-row">
-                        <span className={`cl-ver${r === latest ? " cl-ver-lime" : ""}`}>v{r.version}</span>
-                        <span className="cl-row-main">
-                          <span className="cl-row-title">{r.title}</span>
-                          <span className="cl-row-line">{changeSummary(r)}</span>
-                        </span>
-                        <time className="cl-row-date" dateTime={r.date || undefined}>{releaseDate(r, { day: "numeric", month: "short", year: "numeric" })}</time>
-                      </summary>
-                      <div className="cl-body">
-                        {groupChanges(r).map((g) => (
-                          <div key={g.id} className="cl-body-group">
-                            <h3><KindTag kind={g.id}>{g.label}</KindTag></h3>
-                            <ul className="cl-changes">
-                              {g.items.map((c, i) => <li key={i}>{c.text}</li>)}
-                            </ul>
-                          </div>
-                        ))}
-                        <Link href={`/changelog/${r.slug}`} prefetch={false} className="cl-permalink">Open v{r.version} on its own page</Link>
-                      </div>
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <header className="sx-sec cl-head">
+        <Crumbs items={[["FORKSAI", "/"], ["Changelog"]]} />
+        <h1>Changelog</h1>
+        <p>New features, improvements and fixes in every FORKSAI release, newest first. Everything here is already live in the app.</p>
+        <div className="cl-head-row">
+          {latest && <a className="cl-chip" href={`#${latest.slug}`}>Latest <b>v{latest.version}</b></a>}
+          {releases.length > 0 && <span className="cl-chip"><b>{releases.length}</b> releases · <b>{total}</b> changes</span>}
+          <a className="cl-chip" href="/changelog/feed.xml">RSS feed</a>
+        </div>
+      </header>
+
+      {releases.length > 0 ? (
+        <div className="sx-sec cl-layout">
+          <div aria-label="Every release">
+            {releases.map((r) => <ReleaseEntry key={r.slug} release={r} latest={r === latest} linkTitle />)}
+          </div>
+          <nav className="cl-toc" aria-label="Releases by month">
+            <p className="cl-toc-label">On this page</p>
+            {byMonth(releases).map((m) => (
+              <div key={m.label}>
+                <p className="cl-toc-month">{m.label}</p>
+                <ul>
+                  {m.items.map((r) => (
+                    <li key={r.slug}><a href={`#${r.slug}`}><span>v{r.version}</span>{r.title}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+      ) : (
+        <section className="sx-sec" style={{ marginTop: 40 }}>
+          <p className="sx-note">The release notes are being updated. <Link href="/" style={{ fontWeight: 800 }}>Back to FORKSAI</Link></p>
         </section>
       )}
 
-      <section className="sx-sec" style={{ maxWidth: 920, marginTop: 80 }}>
+      <section className="sx-sec" style={{ maxWidth: 920, marginTop: 70 }}>
         <div className="sx-band" style={{ padding: "30px 22px", borderRadius: 26 }}>
           <p style={{ margin: 0, fontWeight: 800, fontSize: 21, color: "#fff", lineHeight: 1.25 }}>Try the newest FORKSAI</p>
           <p style={{ margin: 0, color: "#C9C1DA", fontSize: 16, maxWidth: 520, lineHeight: 1.5 }}>Every change on this page is already live. Turn your notes into flashcards, or have Miso teach your PDF.</p>

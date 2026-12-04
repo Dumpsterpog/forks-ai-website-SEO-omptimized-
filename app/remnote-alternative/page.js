@@ -6,7 +6,7 @@ import { REMNOTE_ALTERNATIVE_FAQS } from "@/lib/compareFaqs";
 // Search Console (Nov 2026): "remnote alternatives" and "best remnote
 // alternatives" were shown here at position 11 to 17. The page now names the
 // other options honestly, and the title says so.
-const TITLE = "RemNote Alternatives (2026): FORKSAI, Anki, Logseq and More | FORKSAI";
+const TITLE = "Best RemNote Alternatives (2026): Anki, Logseq, FORKSAI";
 const DESC =
   "RemNote alternatives compared: FORKSAI writes the cards from your PDFs, Anki for hand-made decks, Logseq and Obsidian for linked notes with flashcards, Notion for notes alone. Who each one suits.";
 

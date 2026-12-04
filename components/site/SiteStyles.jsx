@@ -7,8 +7,9 @@ export default function SiteStyles() {
   return (
     <style>{`
       html { scroll-behavior: smooth; }
-      .sx-root { background: ${PAGE}; color: ${INK}; font-family: ${FONT}; min-height: 100vh; overflow-x: hidden; }
-      .sx-root a { color: inherit; }
+      .sx-root { background: ${PAGE}; color: ${INK}; font-family: ${FONT}; min-height: 100vh; overflow-x: clip; }
+      /* In the base layer, so Tailwind's colour utilities (the footer's text-white/45 and hover:text-white) win over it: unlayered CSS beats every layer in Tailwind v4. */
+      @layer base { .sx-root a { color: inherit; } }
       .sx-sec { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
       .sx-narrow { max-width: 820px; }
 

@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
   if (isYear(paper)) {
     const list = await yearPapers(exam, paper);
     if (!list.length || !info) return {};
-    const title = `${info.name} ${paper} Question Papers: All ${list.length > 1 ? `${list.length} Shifts` : "Papers"}, Free Mock Tests | FORKSAI`;
+    const title = `${info.name} ${paper} Question Papers: All ${list.length > 1 ? `${list.length} Shifts` : "Papers"} | FORKSAI`;
     const description = clip(`${info.name} ${paper} question papers for every shift: ${list.map((p) => shortTitle(p.title)).filter(Boolean).join(", ")}. Every question free to read; attempt any paper as a timed mock test and get your score and answers.`, 158);
     const url = `https://forksai.app${yearUrl(exam, paper)}`;
     return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { type: "website", siteName: "FORKSAI", title, description, url, images: [{ url: "/product/paper-sitting.webp", width: 1600, height: 1000 }] } };
@@ -47,7 +47,8 @@ export async function generateMetadata({ params }) {
   const p = await getPastPaper(exam, paper);
   if (!p) return {};
   const short = shortTitle(p.title);
-  const title = `${info.name} ${p.year || ""} ${short ? `${short} ` : ""}Question Paper, Free Mock Test | FORKSAI`.replace(/\s+/g, " ");
+  // Under 60 characters, so Google shows it whole: "JEE Main 2026 21 Jan Shift 1 Question Paper, Mock Test".
+  const title = `${info.name} ${p.year || ""} ${short ? `${short} ` : ""}Question Paper, Mock Test`.replace(/\s+/g, " ");
   const description = clip(`${paperName(p)} question paper: all ${p.questions.length} questions${p.sections?.length > 1 ? ` (${p.sections.map((x) => x.name).join(", ")})` : ""} free to read. Attempt it as a timed mock test with ${info.name} marking and get your score and the answer key.`, 158);
   const url = `https://forksai.app${pastPaperUrl(p)}`;
   return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { type: "article", siteName: "FORKSAI", title, description, url, images: [{ url: "/product/paper-sitting.webp", width: 1600, height: 1000 }] } };

@@ -110,7 +110,7 @@ export default async function sitemap() {
       priority: 0.4,
     })),
     entry("/flashcard-decks", { changeFrequency: "weekly", priority: 0.7 }),
-    ...decks.filter(deckIndexable).map((d) => ({
+    ...decks.filter((d) => deckIndexable(d, decks)).map((d) => ({
       url: `${BASE_URL}/flashcard-decks/${d.slug}`,
       ...(d.updatedAt ? { lastModified: d.updatedAt.slice(0, 10) } : {}),
       changeFrequency: "monthly",

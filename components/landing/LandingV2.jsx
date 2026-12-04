@@ -5,7 +5,7 @@
 // kept as it was, so app/page.js can switch back in one line.
 //
 // The 3D objects are Microsoft's Fluent Emoji (MIT licence), saved as small
-// WebP files in public/emoji. The pencil and the A+ paper are drawn here.
+// WebP files in public/emoji. The hero has none since 3 Dec 2026, to keep it plain.
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -73,35 +73,6 @@ function Prop({ name, size, rotate = 0, style, className = "", delay = 0 }) {
   );
 }
 
-function Pencil({ style, className }) {
-  return (
-    <svg aria-hidden="true" width="200" height="200" viewBox="0 0 230 230" className={`lv-prop ${className || ""}`} style={{ "--r": "0deg", ...style }}>
-      <g transform="rotate(32 115 115)">
-        <rect x="95" y="10" width="40" height="160" rx="6" fill="#FFD43B" stroke={INK} strokeWidth="3" />
-        <rect x="95" y="10" width="40" height="28" rx="6" fill="#FF8FB1" stroke={INK} strokeWidth="3" />
-        <path d="M95 170h40l-20 44z" fill="#FFF6E5" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <path d="M108 199h14l-7 15z" fill={INK} />
-      </g>
-    </svg>
-  );
-}
-
-function APlusPaper({ style, className }) {
-  return (
-    <svg aria-hidden="true" width="170" height="190" viewBox="0 0 200 220" className={`lv-prop ${className || ""}`} style={{ "--r": "0deg", animationDelay: "1.2s", ...style }}>
-      <g transform="rotate(9 100 110)">
-        <path d="M30 20h110l30 30v150H30z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <path d="M140 20v30h30" fill="#EEEAF6" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <rect x="50" y="70" width="80" height="8" rx="4" fill="#DCD6EA" />
-        <rect x="50" y="90" width="100" height="8" rx="4" fill="#DCD6EA" />
-        <rect x="50" y="110" width="70" height="8" rx="4" fill="#DCD6EA" />
-        <circle cx="122" cy="160" r="26" fill="none" stroke="#E5484D" strokeWidth="4" />
-        <text x="122" y="170" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="26" fill="#E5484D">A+</text>
-      </g>
-    </svg>
-  );
-}
-
 function PillButton({ children, onClick, dark = true, size = "lg", style }) {
   const big = size === "lg";
   return (
@@ -129,6 +100,23 @@ export default function LandingV2() {
     link.href = "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap";
     document.head.appendChild(link);
     return () => { try { document.head.removeChild(link); } catch { /* already gone */ } };
+  }, []);
+
+  // Smooth scrolling (Lenis): the wheel and trackpad glide, and the nav's
+  // links glide to their section under the nav. Off for reduced motion, and
+  // touch keeps the phone's own scrolling. Loaded after the page shows.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lenis = null;
+    let frame = 0;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (gone) return;
+      lenis = new Lenis({ lerp: 0.1, anchors: { offset: -90 } });
+      const tick = (time) => { lenis.raf(time); frame = requestAnimationFrame(tick); };
+      frame = requestAnimationFrame(tick);
+    });
+    return () => { gone = true; cancelAnimationFrame(frame); lenis?.destroy(); };
   }, []);
 
   // The nav floats as a card once the page scrolls, as on the old page.
@@ -211,20 +199,11 @@ export default function LandingV2() {
           <HeroCanvas />
         </div>
 
-        <div aria-hidden="true" className="lv-props" style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
-          <Prop name="books" size={150} rotate={-10} style={{ left: "max(24px, calc(50% - 640px))", top: 130 }} />
-          <Prop name="light_bulb" size={96} rotate={14} delay={0.8} className="lv-wide" style={{ right: "max(250px, calc(50% - 430px))", top: 96 }} />
-          <Prop name="graduation_cap" size={130} rotate={-8} delay={1.6} className="lv-wide" style={{ left: "max(40px, calc(50% - 560px))", top: 430 }} />
-          <Prop name="alarm_clock" size={120} rotate={10} delay={0.4} className="lv-wide" style={{ right: "max(20px, calc(50% - 700px))", top: 430 }} />
-          <Prop name="brain" size={140} rotate={6} delay={2} className="lv-wide" style={{ left: "max(20px, calc(50% - 700px))", top: 760 }} />
-          <Pencil style={{ position: "absolute", right: "max(20px, calc(50% - 660px))", top: 140 }} />
-          <APlusPaper className="lv-wide" style={{ position: "absolute", right: "max(10px, calc(50% - 640px))", top: 760 }} />
-        </div>
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1000, margin: "0 auto", padding: "110px 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 26, textAlign: "center" }} className="lv-hero-text">
           <h1 className="lv-h1">Never forget<br />what you study.</h1>
-          <p className="lv-sub">Flashcards from your notes, an AI tutor that teaches your PDFs, and past papers for your exam. Students at 1,800+ institutions use FORKSAI to walk into exams ready.</p>
-          <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start free</PillButton>
+          <p className="lv-sub">How do you want to study today?</p>
+          <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start Studying</PillButton>
           <span style={{ fontWeight: 500, fontSize: 15, color: SOFT, marginTop: -8 }}>Free to start. No card needed.</span>
           <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
         </div>
@@ -237,9 +216,6 @@ export default function LandingV2() {
           <div style={{ position: "relative", aspectRatio: "16 / 10", borderRadius: 28, background: INK, overflow: "hidden", lineHeight: 0 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/hero-dashboard.webp" width={2000} height={1250} alt="The FORKSAI dashboard: today's review with cards due, the daily goal and the study streak, Miso's tip about the exam, and the plan for today" fetchPriority="high" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-          </div>
-          <div className="lv-video-miso" aria-hidden="true">
-            <Miso mood="happy" size={200} title="" />
           </div>
         </div>
       </section>
@@ -332,6 +308,10 @@ export default function LandingV2() {
 
       <style>{`
         html { scroll-behavior: smooth; }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: clip; }
         section[id], #free-tools { scroll-margin-top: 84px; }
         .lv-sec { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
         .lv-sub { margin: -6px 0 0; max-width: 640px; font-family: ${FONT}; font-weight: 500; font-size: clamp(17px, 2vw, 21px); line-height: 1.45; color: ${SOFT}; text-wrap: balance; }
@@ -359,15 +339,11 @@ export default function LandingV2() {
         .lv-plan { flex: 1 1 380px; border-radius: 32px; padding: 34px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; color: ${INK}; }
         .lv-price { font-weight: 900; font-size: 54px; line-height: 1; letter-spacing: -0.03em; }
         .lv-rows { margin: 6px 0 8px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 9px; font-size: 16.5px; line-height: 1.45; }
-        .lv-video-miso { position: absolute; right: -110px; bottom: 40px; z-index: 3; pointer-events: none; }
         .lv-prop { position: absolute; transform: rotate(var(--r)); animation: lv-bob 6s ease-in-out infinite; user-select: none; }
         @keyframes lv-bob { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-12px) rotate(var(--r)); } }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .lv-prop { animation: none; } }
-        @media (max-width: 1280px) { .lv-video-miso { right: -20px; bottom: 30px; zoom: 0.75; } }
         @media (max-width: 900px) {
           .lv-wide { display: none; }
-          .lv-props > :first-child { width: 84px !important; height: 84px !important; top: 84px !important; left: 10px !important; }
-          .lv-props > svg { width: 110px; height: 110px; top: 80px !important; right: 4px !important; }
           .lv-hero-text { padding-top: 96px !important; }
           .lv-tutor { padding: 56px 20px 40px; border-radius: 28px; }
           .tutor-board { flex-direction: column; }
@@ -376,7 +352,6 @@ export default function LandingV2() {
         }
         @media (max-width: 640px) {
           .lv-video-wrap { padding: 0 16px 60px !important; margin-top: 44px !important; }
-          .lv-video-miso { display: none; }
           .lv-feat { flex: 1 1 100%; height: 300px; }
           .lv-feat img { width: 160px; height: 160px; }
           .logo-miso { zoom: 0.74; }

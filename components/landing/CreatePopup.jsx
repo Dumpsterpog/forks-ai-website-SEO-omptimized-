@@ -77,6 +77,7 @@ export default function CreatePopup({ open, onClose, onPick }) {
           <MotionDiv
             key="scrim"
             className="cp-scrim"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

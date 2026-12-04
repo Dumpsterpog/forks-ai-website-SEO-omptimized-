@@ -1,7 +1,7 @@
 import Link from "next/link";
 import FooterFreeTools from "@/components/FooterFreeTools";
 import SiteFooter from "@/components/site/SiteFooter";
-const title="Free Student Study Kit: Revision Planner and Flashcard Checklist";
+const title="Free Student Study Kit and Revision Planner";
 const description="Download free weekly revision, practice-question error log and flashcard-checking templates. No account needed; use them with any study app.";
 const url="https://forksai.app/resources/student-study-kit";
 export const metadata={title,description,alternates:{canonical:url},openGraph:{type:"website",title,description,url,images:[{url:"/body.png",width:1200,height:630}]},twitter:{card:"summary_large_image",title,description,images:["/body.png"]}};

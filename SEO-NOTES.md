@@ -27,3 +27,15 @@ The old page components (AIFlashcardsContent, PdfToFlashcardsContent, AISummariz
 - Public deck pages are in the home page's style with "Quiz me on these cards" (into the app's /decks/<id>) at the top, after card 10 and at the end, and card questions as headings. The app now offers to make a finished AI deck public (ShareDeckCard), only when pressed.
 - /blog/remnote-vs-notion and /blog/best-flashcard-app-medical-school were expanded, with FAQ data, and are linked from the footer and the feature pages.
 - GA4 starts once NEXT_PUBLIC_GA4_ID is set at build. IndexNow: npm run seo:indexnow after each deploy (key file in public/).
+
+# Search Console audit: December 3, 2026
+
+Search Console (sc-domain:forksai.app), 2 Sep to 1 Dec 2026: 3,600 clicks, 40,500 impressions. Brand searches ("forks ai", "forksai", "fork ai") brought about 3,209 of the clicks; every other search together brought 27 clicks from 2,931 impressions. Weekly clicks fell from 375 (week of 20 Sep) to 161 (week of 22 Nov) at position 1 throughout: fewer people searched the name ("forks ai" 730 impressions in 15 to 28 Sep, 302 in 17 to 30 Nov). Brand search volume is the best measure of what TikTok sends. "fork ai" sits at position 3.7 with 17% CTR.
+
+Indexing: 335 indexed, 168 not. Every address that is not a page answered 500 "Worker threw exception" instead of 404 (the 1.20.6 OpenNext adapter with Next 16.4.6), so 8 old blog URLs showed as Server error (5xx). Fixed by @opennextjs/cloudflare 1.20.19; checked with wrangler dev: missing pages answer 404 with not-found.js.
+
+Every page in the sitemap (341) is server-rendered: full text, one h1, canonical, description and JSON-LD in the HTML, no client-side bailout. No SSR work is needed; dashboard.forksai.app is noindex on purpose.
+
+Changes: 16 redirects for the old addresses Search Console still crawls (next.config.mjs); WebSite and Organization JSON-LD on the home page carry alternateName Forks AI, ForksAI, Fork AI; shared deck pages are offered to Google only when the title names a subject (no copyright notices, names with credentials, OCR fragments, headings like "Semester:", PDF first lines cut at 60 characters) and only the fullest deck of each title (lib/publicDecks.js, deckIndexable(deck, decks)); deck, past paper and long page titles cut to about 60 characters; the past papers hub names only exams that have papers up.
+
+Next: deploy, then in Search Console "Validate fix" on Server error (5xx) and Not found (404), and run npm run seo:indexnow. The largest gap is content, not code: only JEE Main papers are published, while NEET UG, CUET UG and the rest of SEO_PAPER_EXAMS have far more searches.

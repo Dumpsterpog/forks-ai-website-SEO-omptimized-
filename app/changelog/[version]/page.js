@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import SitePage from "@/components/site/SitePage";
 import CtaButton from "@/components/site/CtaButton";
 import { Crumbs } from "@/components/site/PaperBits";
-import { ChangelogStyles, KindTag } from "@/components/site/ChangelogBits";
-import { CHANGELOG_URL, clip, getChangelogs, getRelease, groupChanges, releaseDate, changeSummary } from "@/lib/changelogs";
+import { ChangelogStyles, ReleaseEntry } from "@/components/site/ChangelogBits";
+import { CHANGELOG_URL, clip, getChangelogs, getRelease, releaseDate, changeSummary } from "@/lib/changelogs";
 
 // One release: everything that changed in it, by kind. Built for every
 // published release; any other address is a 404.
@@ -39,7 +39,6 @@ export default async function ReleasePage({ params }) {
   if (!found) notFound();
   const { release: r, newer, older } = found;
   const url = `${CHANGELOG_URL}/${r.slug}`;
-  const groups = groupChanges(r);
 
   const schema = [
     {
@@ -69,44 +68,27 @@ export default async function ReleasePage({ params }) {
     <SitePage where="changelog_release">
       <ChangelogStyles />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <article>
-        <header className="sx-sec" style={{ maxWidth: 860, paddingTop: 130, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, textAlign: "center" }}>
-          <Crumbs items={[["FORKSAI", "/"], ["Changelog", "/changelog"], [`v${r.version}`]]} />
-          <span className="cl-meta" style={{ justifyContent: "center" }}>
-            <span className={`cl-ver${newer ? "" : " cl-ver-lime"}`}>v{r.version}{newer ? "" : " · Latest"}</span>
-            {r.date && <time dateTime={r.date}>{releaseDate(r)}</time>}
-          </span>
-          <h1 className="sx-h1" style={{ fontSize: "clamp(34px, 5.4vw, 66px)", overflowWrap: "anywhere" }}>{r.title}</h1>
-          <p className="sx-lead">FORKSAI {r.version} brings {changeSummary(r)}.</p>
-        </header>
-
-        <div className="sx-sec sx-narrow" style={{ marginTop: 20 }}>
-          {groups.map((g) => (
-            <section key={g.id} className="cl-group" aria-labelledby={`cl-${g.id}`}>
-              <h2 id={`cl-${g.id}`}><KindTag kind={g.id}>{g.label}</KindTag><span style={{ fontSize: 18, color: "#3B2E52", fontWeight: 700 }}>{g.items.length}</span></h2>
-              <ul className="cl-changes">
-                {g.items.map((c, i) => <li key={i}>{c.text}</li>)}
-              </ul>
-            </section>
-          ))}
-
-          <nav className="cl-nav" aria-label="Other releases">
-            {older ? (
-              <Link href={`/changelog/${older.slug}`} prefetch={false}>
-                <small>Previous: v{older.version}</small>
-                <strong>{older.title}</strong>
-              </Link>
-            ) : <span />}
-            {newer ? (
-              <Link href={`/changelog/${newer.slug}`} prefetch={false} style={{ textAlign: "right" }}>
-                <small>Next: v{newer.version}</small>
-                <strong>{newer.title}</strong>
-              </Link>
-            ) : <span />}
-          </nav>
-          <p style={{ marginTop: 22, textAlign: "center" }}><Link href="/changelog" style={{ fontWeight: 800 }}>See every release</Link></p>
-        </div>
-      </article>
+      <header className="sx-sec cl-head" style={{ maxWidth: 1000 }}>
+        <Crumbs items={[["FORKSAI", "/"], ["Changelog", "/changelog"], [`v${r.version}`]]} />
+      </header>
+      <div className="sx-sec" style={{ maxWidth: 1000, marginTop: 28 }}>
+        <ReleaseEntry release={r} latest={!newer} as="h1" />
+        <nav className="cl-nav" aria-label="Other releases">
+          {older ? (
+            <Link href={`/changelog/${older.slug}`} prefetch={false}>
+              <small>Previous: v{older.version}</small>
+              <strong>{older.title}</strong>
+            </Link>
+          ) : <span />}
+          {newer ? (
+            <Link href={`/changelog/${newer.slug}`} prefetch={false} style={{ textAlign: "right" }}>
+              <small>Next: v{newer.version}</small>
+              <strong>{newer.title}</strong>
+            </Link>
+          ) : <span />}
+        </nav>
+        <p style={{ marginTop: 22 }}><Link href="/changelog" className="cl-permalink" style={{ marginTop: 0 }}>See every release</Link></p>
+      </div>
 
       <section className="sx-sec" style={{ maxWidth: 860, marginTop: 70 }}>
         <div className="sx-band" style={{ padding: "30px 22px", borderRadius: 26 }}>

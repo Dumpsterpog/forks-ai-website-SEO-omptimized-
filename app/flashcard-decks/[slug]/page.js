@@ -19,23 +19,33 @@ export async function generateStaticParams() {
 }
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}...` : s);
+// Cut at a word, for titles: "Thermochemistry and Thermodynamics", not "Thermochemistry and Thermody...".
+const clipWords = (s, n) => {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n + 1).replace(/\s+\S*$/, "").replace(/[\s,;:&+-]+$/, "").replace(/\s+(and|or|the|of|in|on|to|for|with|a|an|vs)$/i, "");
+  return cut.length >= n / 2 ? cut : clip(s, n);
+};
 const LEVEL = { easy: "Easy", medium: "Medium", hard: "Hard" };
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const deck = await getPublicDeck(slug);
   if (!deck) return {};
+  const indexable = deckIndexable(deck, await getPublicDecks());
   const url = `https://forksai.app/flashcard-decks/${deck.slug}`;
-  const title = `${clip(deck.title, 60)} Flashcards: ${deck.cardCount} Questions and Answers`;
+  // About 60 characters, so Google shows it whole, and in the words a student
+  // searches: "<topic> flashcards". The brand is left off to make room.
+  const name = clipWords(deck.title.replace(/\s*flash ?cards?\s*$/i, ""), 36);
+  const title = `${name} Flashcards (${deck.cardCount} Questions)`;
   const description = clip(
     `${deck.cardCount} free ${deck.title} flashcards with answers. ${deck.cards[0]?.q || ""} Quiz yourself on them free on FORKSAI.`,
     158,
   );
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
-    ...(deckIndexable(deck) ? {} : { robots: { index: false, follow: true } }),
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: { type: "article", title: `${title} | FORKSAI`, description, url, images: [{ url: "/body.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: `${title} | FORKSAI`, description, images: ["/body.png"] },
   };

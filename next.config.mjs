@@ -71,6 +71,24 @@ const nextConfig = {
   { "source": "/blog/how-to-calculate-gpa", "destination": "/gpa-calculator", "permanent": true },
   { "source": "/blog/pomodoro-technique-for-studying", "destination": "/pomodoro-timer", "permanent": true },
   { "source": "/blog/ai-podcasts", "destination": "/ai-study-tools", "permanent": true },
+  // Old addresses Search Console still crawls (Not found and Server error, 3 Dec
+  // 2026). Each goes to the live page closest to what it answered.
+  { "source": "/blog/feynman-technique", "destination": "/blog/active-recall", "permanent": true },
+  { "source": "/blog/how-to-memorize", "destination": "/blog/active-recall", "permanent": true },
+  { "source": "/blog/pomodoro-technique", "destination": "/pomodoro-timer", "permanent": true },
+  { "source": "/blog/how-to-focus-while-studying", "destination": "/pomodoro-timer", "permanent": true },
+  { "source": "/pomodoro-mode", "destination": "/pomodoro-timer", "permanent": true },
+  { "source": "/blog/study-tips-for-college", "destination": "/blog/study-schedule", "permanent": true },
+  { "source": "/blog/anki-vs-quizlet", "destination": "/blog/quizlet-alternative", "permanent": true },
+  { "source": "/blog/pharmacology-flashcards-app", "destination": "/blog/best-flashcard-app-medical-school", "permanent": true },
+  { "source": "/blog/flashcards-for-engineering-students", "destination": "/for/university-students", "permanent": true },
+  { "source": "/blog/bar-exam-flashcards", "destination": "/flashcards", "permanent": true },
+  { "source": "/blog/law-school-flashcards", "destination": "/flashcards", "permanent": true },
+  { "source": "/blog/flashcard-app-free", "destination": "/flashcards", "permanent": true },
+  { "source": "/blog/ai-quiz-generator", "destination": "/ai-flashcards", "permanent": true },
+  { "source": "/import-decks", "destination": "/flashcards", "permanent": true },
+  { "source": "/podcast-maker", "destination": "/ai-study-tools", "permanent": true },
+  { "source": "/careers", "destination": "/apply", "permanent": true },
   // Short policy addresses, as older emails and people type them. /privacy
   // fell through to the app fallback and answered a server error.
   { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },

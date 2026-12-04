@@ -6,7 +6,7 @@ import { TOOL_OG_IMAGE } from "@/lib/studentTools";
 export const metadata = {
   // Absolute rather than the root layout's title template, which spells the
   // brand in mixed case. House style is FORKSAI in caps.
-  title: { absolute: "Marks Percentage Calculator: Convert Marks to Percentage | FORKSAI" },
+  title: { absolute: "Marks to Percentage Calculator, Out of Any Total | FORKSAI" },
   description:
     "Convert marks to percentage: marks obtained divided by maximum marks, times 100. 450 out of 500 is 90%. Add every subject with its own maximum and get your overall percentage. Free.",
   alternates: {
