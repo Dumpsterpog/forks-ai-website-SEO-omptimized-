@@ -3,7 +3,7 @@ import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { TOOLS_HUB } from "@/lib/studentTools";
 import { ALL_TOOLS } from "@/app/tools/toolGroups";
 import { COMPARE_PAGES } from "@/lib/comparePages";
-import { FEATURE_PATHS } from "@/lib/featurePages";
+import { FEATURE_PAGES as FEATURE_ENTRIES, FEATURE_PATHS } from "@/lib/featurePages";
 import { getPastPapers, pastPaperUrl } from "@/lib/pastPaperPages";
 
 // Rewritten in the home page's design on this day, with new copy and links.
@@ -73,7 +73,7 @@ export default async function sitemap() {
     ...STUDENT_AUDIENCES.map((a) => ({ url: `${BASE_URL}/for/${a.slug}`, lastModified: REDESIGNED })),
     ...FEATURE_PAGES.map((p) => ({
       ...entry(p, { changeFrequency: "monthly", priority: 0.9 }),
-      ...(FEATURE_PATHS.includes(p) ? { lastModified: REDESIGNED } : {}),
+      ...(FEATURE_PATHS.includes(p) ? { lastModified: FEATURE_ENTRIES[p].updated || REDESIGNED } : {}),
     })),
     ...COMPARISON_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.8 })),
     entry(TOOLS_HUB, { changeFrequency: "monthly", priority: 0.8 }),

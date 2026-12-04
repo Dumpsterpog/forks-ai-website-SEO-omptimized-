@@ -53,7 +53,7 @@ export default function FeaturePage({ page }) {
             </nav>
             <h1 className="sx-h1">{lines.map((l, i) => <span key={i}>{l}{i < lines.length - 1 && <br />}</span>)}</h1>
             <p className="sx-lead">{page.lead}</p>
-            <CtaButton where={`${where}_hero`}>{page.cta || "Start free"}</CtaButton>
+            <CtaButton where={`${where}_hero`} path={page.appPath || "/"}>{page.cta || "Start free"}</CtaButton>
             <span className="sx-note" style={{ marginTop: -6 }}>{page.ctaNote || "Free to start. No card needed."}</span>
           </div>
           <div className="sx-sec" style={{ maxWidth: 1100, marginTop: 56 }}>
@@ -145,7 +145,7 @@ export default function FeaturePage({ page }) {
             <Miso mood="happy" size={130} title="" />
             <h2 className="sx-h2" style={{ color: "#fff", textAlign: "center" }}>{page.finalTitle}</h2>
             <p style={{ margin: 0, color: "#C9C1DA", fontSize: 18, maxWidth: 560, lineHeight: 1.5 }}>{page.finalLine}</p>
-            <CtaButton where={`${where}_final`} tone="lime" style={{ marginTop: 8 }}>{page.cta || "Start free"}</CtaButton>
+            <CtaButton where={`${where}_final`} path={page.appPath || "/"} tone="lime" style={{ marginTop: 8 }}>{page.cta || "Start free"}</CtaButton>
           </div>
         </section>
       </main>
