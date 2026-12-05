@@ -22,6 +22,10 @@ export default function ConsentBanner() {
     // render, and reading it there would hydrate the wrong state.
     setPrefs(grantedCategories());
     if (needsPrompt()) setPhase("ask");
+    // Cookie settings (footer, cookie policy) reopens the choices.
+    const reopen = () => { setPrefs(grantedCategories()); setPhase("manage"); };
+    window.addEventListener("forksai:open-consent", reopen);
+    return () => window.removeEventListener("forksai:open-consent", reopen);
   }, []);
 
   if (!phase) return null;

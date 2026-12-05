@@ -7,8 +7,8 @@ import Miso from "@/components/maintenance/Miso";
 import { legalDisplay, legalBody } from "@/lib/legalFonts";
 import SiteFooter from "@/components/site/SiteFooter";
 
-// The one layout the three legal pages share (privacy policy, terms, refund
-// policy), in the landing page's look: ink on the pale lilac ground, electric
+// The one layout the legal pages share (privacy policy, terms, refund
+// policy, cookie policy), in the landing page's look: ink on the pale lilac ground, electric
 // lime, 2px ink borders and the hard offset shadow, Lexend headings over
 // Hanken Grotesk text.
 //
@@ -29,6 +29,7 @@ const PAGES = [
   { key: "privacy", label: "Privacy", href: "/privacy-policy" },
   { key: "terms", label: "Terms", href: "/terms" },
   { key: "refund", label: "Refunds", href: "/refund-policy" },
+  { key: "cookies", label: "Cookies", href: "/cookie-policy" },
 ];
 
 function NewTag() {

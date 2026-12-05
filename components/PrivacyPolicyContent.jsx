@@ -177,9 +177,10 @@ const sections = [
       <List
         items={[
           "Necessary: keeping you signed in, remembering your settings, language and theme, and your cookie choice. These are stored in cookies and your browser's local storage.",
-          "Optional, on forksai.app and the study app: analytics and ad measurement through the Google tag and Vercel Analytics. They run only after you accept them in the cookie banner (the Google tag on both sites, Vercel Analytics on forksai.app). To change your choice later, clear the site data for forksai.app in your browser and the banner asks again.",
+          "Optional, on forksai.app and the study app: analytics and ad measurement through the Google tag and Vercel Analytics. They run only after you accept them in the cookie banner (the Google tag on both sites, Vercel Analytics on forksai.app). To change your choice later, use the Cookie settings link at the bottom of forksai.app, or clear the site data for the study app in your browser and the banner asks again.",
           "Cloudflare's visit counts use no cookies.",
           "The Android app has no ads or analytics trackers.",
+          <>Our <a href="/cookie-policy" className="text-[#b5ff4d] hover:underline underline-offset-4">Cookie Policy</a> lists each cookie, what it does and how long it stays, and the Cookie settings link at the bottom of forksai.app changes your choice at any time.</>,
         ]}
       />
     ),

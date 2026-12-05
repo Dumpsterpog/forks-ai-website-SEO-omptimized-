@@ -47,7 +47,7 @@ const BLOG_POSTS = [
   "/blog/how-to-make-anki-cards",
 ];
 
-const LEGAL_PAGES = ["/privacy-policy", "/terms", "/refund-policy"];
+const LEGAL_PAGES = ["/privacy-policy", "/terms", "/refund-policy", "/cookie-policy"];
 
 const APPLY_PAGES = ["/apply", "/apply/ambassadors", "/apply/creators"];
 
