@@ -66,6 +66,7 @@ const sections = [
           ["Reviews and study history", "Each card you review, how you rated it, your answer when you type one, and when; each study session's mode, cards and time. These build your schedule, statistics, streak and the time estimates on your dashboard."],
           ["AI tutor", "The lessons planned for your files, the marks you draw on the board, the answers you give, what you write when you explain a section back, and your progress."],
           ["Exams and papers", "Exams and dates you add, days you mark off, mock exams made for you and every sitting of them, and past papers you sit with your answers."],
+          ["Calendar link", "If you connect a calendar on the exam page (Canvas, Blackboard, Moodle, Brightspace, Google Calendar, Outlook or another), its private link, kept on our servers and never shown back in your browser, and the exams we found in it. We read it to find exams and their dates, and again from time to time so a moved exam moves in your plan. Disconnecting deletes the link."],
           ["Study Desk", "The boards you make, with their notes, copied cards, drawings and layout."],
           ["Progress", "Your XP, level, daily goal, streak, streak repairs and achievements."],
           ["Invites and challenges", "Your invite code, who joined through it and the Scholar weeks earned; mock exam challenges you send or take, with the first names and scores of the people who take them."],
@@ -348,7 +349,7 @@ export default function PrivacyPolicyContent() {
       updated="December 5, 2026"
       changes={[
         "Files you add to your library or the AI tutor are now uploaded and kept, with their page pictures, summaries, highlights and the questions you ask Miso.",
-        "Everything we keep today, including reviews, mock exams, past papers, Study Desk, invites and challenges, help tickets and reminders.",
+        "Everything we keep today, including reviews, mock exams, past papers, a calendar you connect, Study Desk, invites and challenges, help tickets and reminders.",
         "A section on what other students can see: public decks, challenge links and invites.",
         "Every company that processes data for us and what each receives, including that checkout is filled in with your email, name and country.",
         "The Android app's offline copy, the optional cookies on our websites, and what is kept to a limit.",
