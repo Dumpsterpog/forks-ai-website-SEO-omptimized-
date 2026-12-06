@@ -73,6 +73,22 @@ export default function FeaturePage({ page }) {
           </section>
         )}
 
+        {/* SAMPLE CARDS: what a card for this exam looks like, as real text */}
+        {page.samples && (
+          <section className="sx-sec sx-narrow" style={{ marginTop: 110 }} aria-labelledby="sx-samples">
+            <h2 id="sx-samples" className="sx-h3" style={{ marginBottom: 10 }}>{page.samplesTitle}</h2>
+            {page.samplesNote && <p style={{ margin: "0 0 22px", fontSize: 16, lineHeight: 1.55, color: MUTED }}>{page.samplesNote}</p>}
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {page.samples.map(([q, a]) => (
+                <div key={q} style={{ background: "#fff", border: `2px solid ${LINE}`, borderRadius: 20, padding: "18px 22px" }}>
+                  <dt style={{ fontWeight: 700, fontSize: 18, lineHeight: 1.4 }}>{q}</dt>
+                  <dd style={{ margin: "8px 0 0", fontSize: 17, lineHeight: 1.55, color: SOFT }}>{a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {/* HOW IT WORKS, with the app itself beside each step */}
         <section className="sx-sec" style={{ marginTop: 130 }} aria-labelledby="sx-how">
           <h2 id="sx-how" className="sx-h2" style={{ textAlign: "center", marginBottom: 64 }}>{page.stepsTitle}</h2>
