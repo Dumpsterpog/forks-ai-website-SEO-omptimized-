@@ -101,7 +101,7 @@ export default async function sitemap() {
     ...APPLY_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.5 })),
     ...LEGAL_PAGES.map((p) => entry(p, { changeFrequency: "yearly", priority: 0.3 })),
     // Rewritten 4 Dec 2026 from how the app works today.
-    ...["/docs", "/faq"].map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.6 }), lastModified: DOCS_UPDATED })),
+    ...["/docs", "/faq", "/ask-miso"].map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.6 }), lastModified: DOCS_UPDATED })),
     entry("/past-papers", { changeFrequency: "weekly", priority: 0.8 }),
     ...paperExams.map((e) => entry(`/past-papers/${e}`, { changeFrequency: "weekly", priority: 0.8 })),
     ...[...new Set(papers.filter((p) => p.year).map((p) => `${p.examId}/${p.year}`))].map((k) => entry(`/past-papers/${k}`, { changeFrequency: "monthly", priority: 0.8 })),

@@ -15,7 +15,7 @@ const page = {
   updated: DOCS_UPDATED,
   toc: true,
   sections: DOCS_SECTIONS,
-  related: ["/faq", "/about", "/answers", "/ai-tutor", "/learn", "/past-papers"],
+  related: ["/faq", "/ask-miso", "/about", "/answers", "/ai-tutor", "/learn", "/past-papers"],
   cta: { title: "See it with your own file.", line: "Upload a lecture and try every part of this on it. Free to start.", button: "Start free", path: "/" },
 };
 
