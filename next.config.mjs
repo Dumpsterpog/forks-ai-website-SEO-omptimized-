@@ -37,6 +37,10 @@ const nextConfig = {
     "destination": "/blog/fsrs-vs-sm2",
     "permanent": true
   },
+  // The old ambassador and creator application pages: the affiliate program
+  // is its own app now (forksai-affiliates), on affiliate.forksai.app.
+  { "source": "/apply", "destination": "https://affiliate.forksai.app", "permanent": true },
+  { "source": "/apply/:rest*", "destination": "https://affiliate.forksai.app", "permanent": true },
   {
     "source": "/notes-maker",
     "destination": "/notes",

@@ -9,7 +9,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Plus } from "lucide-react";
 import { goToDashboard } from "@/lib/goToDashboard";
@@ -88,7 +87,6 @@ function PillButton({ children, onClick, dark = true, size = "lg", style }) {
 }
 
 export default function LandingV2() {
-  const router = useRouter();
   const [showEarnPrompt, setShowEarnPrompt] = useState(false);
   const [logoMood, setLogoMood] = useState("idle");
   const [createOpen, setCreateOpen] = useState(false);
@@ -152,10 +150,10 @@ export default function LandingV2() {
           <MotionDiv className="fixed inset-0 z-60 flex items-center justify-center px-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ background: "rgba(0,0,0,0.5)" }} onClick={dismissEarnPrompt}>
             <MotionDiv onClick={(e) => e.stopPropagation()} initial={{ scale: 0.96, opacity: 0, y: 10 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.96, opacity: 0, y: 10 }} transition={{ type: "spring", stiffness: 320, damping: 26 }} style={{ background: "#fff", borderRadius: 24, maxWidth: 480, width: "100%", padding: 28 }}>
               <h3 style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, margin: 0 }}>Earn while you study?</h3>
-              <p style={{ color: MUTED, fontSize: 15, lineHeight: 1.5, margin: "10px 0 20px" }}>We work with students and creators who share FORKSAI. Apply to either program and start earning.</p>
+              <p style={{ color: MUTED, fontSize: 15, lineHeight: 1.5, margin: "10px 0 20px" }}>Share FORKSAI with your classmates and earn 20% to 35% of every payment they make, for a year each. The program is invite only: sign in and apply.</p>
               <div style={{ display: "grid", gap: 10 }}>
-                {["Student Ambassador Program", "Affiliate Program"].map((label, i) => (
-                  <button key={label} type="button" onClick={() => { dismissEarnPrompt(); router.push("/apply"); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 52, padding: "0 18px", borderRadius: 14, border: 0, cursor: "pointer", background: i ? LIME : INK, color: i ? INK : "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 15 }}>
+                {["Open the affiliate program"].map((label, i) => (
+                  <button key={label} type="button" onClick={() => { dismissEarnPrompt(); window.location.assign("https://affiliate.forksai.app"); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 52, padding: "0 18px", borderRadius: 14, border: 0, cursor: "pointer", background: i ? LIME : INK, color: i ? INK : "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 15 }}>
                     {label}<ArrowRight size={16} />
                   </button>
                 ))}
@@ -183,6 +181,7 @@ export default function LandingV2() {
               ))}
             </div>
             <div className="lv-navbtns" style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <a href="https://affiliate.forksai.app" className="hidden lg:inline-flex lv-affnav">Become an affiliate</a>
               <button type="button" onClick={() => goLogin("nav")} className="hidden md:block lv-login">Login</button>
               <button type="button" onClick={() => setCreateOpen(true)} aria-haspopup="dialog" aria-expanded={createOpen} className="lv-create">
                 <Plus size={17} strokeWidth={2.6} aria-hidden="true" />Create
@@ -201,13 +200,18 @@ export default function LandingV2() {
 
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1000, margin: "0 auto", padding: "110px 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 26, textAlign: "center" }} className="lv-hero-text">
+          {/* The affiliate program (affiliate.forksai.app, invite only: sign in,
+              apply, the team approves), shown above the headline. */}
+          <a href="https://affiliate.forksai.app" className="lv-affchip">
+            <span className="lv-affchip-tag">New</span>
+            Become a FORKSAI affiliate
+            <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" />
+          </a>
           <h1 className="lv-h1">Never forget<br />what you study.</h1>
-          {/* What it does, in the line a visitor from a video reads first
-              (4 Dec 2026): it asked "How do you want to study today?", which
-              said nothing about what goes in or what comes out. */}
-          <p className="lv-sub">Upload your notes, slides or PDF. FORKSAI turns them into flashcards, quizzes you before you forget, and Miso the AI tutor explains what doesn&apos;t click.</p>
+          {/* One short line under the headline, nothing to read through
+              (8 Dec 2026): a sentence-long paragraph here went unread. */}
+          <p className="lv-sub">AI flashcards and a tutor, made from your notes</p>
           <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start studying free</PillButton>
-          <span style={{ fontWeight: 500, fontSize: 15, color: SOFT, marginTop: -8 }}>Free to start. No card needed.</span>
           <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
         </div>
 
@@ -323,6 +327,11 @@ export default function LandingV2() {
         .lv-h2 { margin: 0; font-family: ${FONT}; font-weight: 800; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-align: center; color: ${INK}; }
         .lv-navlink { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${MUTED}; text-decoration: none; padding: 8px 0; transition: color .2s; }
         .lv-navlink:hover { color: ${INK}; }
+        .lv-affnav { align-items: center; font-family: ${MONO}; font-size: 14px; font-weight: 700; color: ${INK}; text-decoration: none; height: 40px; padding: 0 14px; border-radius: 10px; border: 2px solid ${INK}; background: #fff; white-space: nowrap; transition: background .2s; }
+        .lv-affnav:hover { background: ${LIME}; }
+        .lv-affchip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: -6px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 2px solid ${INK}; background: #fff; color: ${INK}; font-family: ${FONT}; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 3px 3px 0 0 ${INK}; transition: background .2s; }
+        .lv-affchip:hover { background: ${LIME}; }
+        .lv-affchip-tag { padding: 4px 10px; border-radius: 999px; background: ${LIME}; border: 1.5px solid ${INK}; font-family: ${MONO}; font-size: 12px; font-weight: 800; }
         .lv-login { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${INK}; background: none; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: background .2s; }
         .lv-login:hover { background: rgba(231,224,233,.5); }
         .lv-getstarted { white-space: nowrap; font-family: ${FONT}; font-weight: 800; font-size: 16px; background: ${LIME}; color: ${INK}; border: 0; height: 40px; padding: 0 20px; border-radius: 10px; cursor: pointer; box-shadow: 4px 4px 0 0 ${INK}; }

@@ -258,6 +258,21 @@ const sections = [
     ),
   },
   {
+    id: "affiliate-links",
+    title: "Discounts from Affiliate Links",
+    isNew: true,
+    content: (
+      <>
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          A student who signs up through an affiliate's link gets 15% off yearly Scholar. The discount does not change anything on this page: refunds and cancellations work the same way, and are decided by FORKSAI, never by the affiliate.
+        </p>
+        <p className="text-sm text-zinc-400 leading-relaxed mt-3">
+          When a payment is refunded or charged back, the affiliate's commission on it is cancelled. That never costs the student anything. Affiliates' own terms are on the <a href="/affiliate-terms" className="text-[#b5ff4d] hover:underline underline-offset-4">affiliate terms</a> page.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "cancel",
     title: "How to Cancel",
     content: (
@@ -302,7 +317,7 @@ const sections = [
         <p className="text-sm text-zinc-400 leading-relaxed">
           We may update this Refund Policy from time to time to reflect pricing changes, billing model updates, or legal requirements. The most recent revision date will always appear below.
         </p>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 5, 2026 (v1.5)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v1.6)</p>
       </>
     ),
   },
@@ -332,9 +347,10 @@ export default function RefundPolicyContent() {
       page="refund"
       title="Refund Policy"
       intro="This page explains how refunds, cancellations, and billing disputes are handled for FORKSAI's Scholar plan."
-      version="1.5"
-      updated="December 5, 2026"
+      version="1.6"
+      updated="December 8, 2026"
       changes={[
+        "New: discounts from affiliate links, and what a refund means for the affiliate's commission.",
         "The plans as sold today: Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; the rules for those already bought are unchanged.",
         "What happens after you cancel: you move to the free plan and keep your decks, notes and files.",
         "New: what happens to a paid plan when you delete your account.",

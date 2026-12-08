@@ -576,7 +576,7 @@ export default function LandingPage() {
 
               <div className="grid gap-3">
                 <a
-                  href="/apply/ambassadors"
+                  href="https://affiliate.forksai.app"
                   className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 bg-green shadow-[3px_3px_0_#111] text-white font-bold text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 no-underline"
                   onClick={dismissEarnPrompt}
                 >
@@ -584,7 +584,7 @@ export default function LandingPage() {
                   <ArrowRight size={16} />
                 </a>
                 <a
-                  href="/apply/creators"
+                  href="https://affiliate.forksai.app"
                   className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 bg-yellow shadow-[3px_3px_0_#111] text-[#111] font-bold text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 no-underline"
                   onClick={dismissEarnPrompt}
                 >
@@ -1473,7 +1473,7 @@ export default function LandingPage() {
             </div>
             <div>
               <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Company</div>
-              {[["Work with us", "/apply"], ["Creator Program", "/apply/creators"], ["Ambassador Program", "/apply/ambassadors"]].map(([l, href]) => (
+              {[["Affiliate program", "https://affiliate.forksai.app"]].map(([l, href]) => (
                 <a key={l} href={href} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</a>
               ))}
               {/* Re-homed from the hero badge, which was diverting first-time

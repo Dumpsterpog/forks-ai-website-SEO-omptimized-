@@ -23,6 +23,9 @@ export default function SiteStyles() {
       .sx-navbtns { display: flex; align-items: center; gap: 12px; }
       .sx-login { display: none; font-family: ${MONO}; font-size: 14px; font-weight: 700; color: ${INK}; background: none; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: background .2s; }
       .sx-login:hover { background: rgba(231,224,233,.5); }
+      .sx-affnav { display: none; align-items: center; font-family: ${MONO}; font-size: 14px; font-weight: 700; color: ${INK}; text-decoration: none; height: 40px; padding: 0 14px; border-radius: 10px; border: 2px solid ${INK}; background: #fff; white-space: nowrap; transition: background .2s; }
+      .sx-affnav:hover { background: ${LIME}; }
+      @media (min-width: 1100px) { .sx-affnav { display: inline-flex; } }
       .sx-getstarted { white-space: nowrap; font-family: ${FONT}; font-weight: 800; font-size: 16px; background: ${LIME}; color: ${INK}; border: 0; height: 40px; padding: 0 20px; border-radius: 10px; cursor: pointer; box-shadow: 4px 4px 0 0 ${INK}; }
       .sx-getstarted:active { box-shadow: 2px 2px 0 0 ${INK}; }
       @media (min-width: 900px) { .sx-navlinks { display: flex; } .sx-login { display: block; } }

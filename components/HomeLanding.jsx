@@ -264,10 +264,10 @@ export default function GizmoLanding() {
                 <button onClick={dismissEarnPrompt} className="border-2 border-black rounded-xl px-3 py-1 text-xs font-bold text-[#111] bg-white shadow-[2px_2px_0_#111]">Not now</button>
               </div>
               <div className="grid gap-3">
-                <button className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 text-white font-bold text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 shadow-[3px_3px_0_#111]" style={{ background: SECONDARY }} onClick={() => { dismissEarnPrompt(); navigate("/apply"); }}>
+                <button className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 text-white font-bold text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 shadow-[3px_3px_0_#111]" style={{ background: SECONDARY }} onClick={() => { dismissEarnPrompt(); window.location.assign("https://affiliate.forksai.app"); }}>
                   <span>Student Ambassador Program</span><ArrowRight size={16} />
                 </button>
-                <button className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 font-bold text-[#111] text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 shadow-[3px_3px_0_#111]" style={{ background: ELECTRIC_LIME }} onClick={() => { dismissEarnPrompt(); navigate("/apply"); }}>
+                <button className="w-full flex items-center justify-between gap-3 border-2 border-black rounded-xl px-4 py-3 font-bold text-[#111] text-sm transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 shadow-[3px_3px_0_#111]" style={{ background: ELECTRIC_LIME }} onClick={() => { dismissEarnPrompt(); window.location.assign("https://affiliate.forksai.app"); }}>
                   <span>Affiliate Program</span><ArrowRight size={16} />
                 </button>
               </div>
@@ -674,7 +674,7 @@ export default function GizmoLanding() {
 
             <div>
               <div className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Company</div>
-              {[["Work with us", "/apply"], ["Creator Program", "/apply/creators"], ["Ambassador Program", "/apply/ambassadors"]].map(([l, href]) => (
+              {[["Affiliate program", "https://affiliate.forksai.app"]].map(([l, href]) => (
                 <Link key={l} href={href} prefetch={false} className="block text-sm text-white/40 hover:text-white transition-colors mb-2 no-underline">{l}</Link>
               ))}
               <button onClick={() => setShowEarnPrompt(true)} className="block text-left text-sm text-white/40 hover:text-white transition-colors mb-2 bg-transparent border-0 p-0 cursor-pointer">

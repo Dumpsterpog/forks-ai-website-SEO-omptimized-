@@ -70,6 +70,8 @@ const sections = [
           ["Study Desk", "The boards you make, with their notes, copied cards, drawings and layout."],
           ["Progress", "Your XP, level, daily goal, streak, streak repairs and achievements."],
           ["Invites and challenges", "Your invite code, who joined through it and the Scholar weeks earned; mock exam challenges you send or take, with the first names and scores of the people who take them."],
+          ["Affiliate links", "If you sign up through an affiliate's link: which affiliate and which of their tracking links brought you, and the amounts of your payments, so their commission can be worked out."],
+          ["If you apply to the affiliate program", "Your application, with the age you give, used to decide on it; once approved, your link name and tracking links; your Stripe link and the full name on that Stripe account, used to pay you and to check it is yours; when you agreed to the affiliate terms; the visits, sign-ups and payments your links bring; your commissions and payouts; and, if you apply to be a campus ambassador, your school, country, where you would share and why."],
           ["Plan and payments", "Your plan, its status and renewal date, and the payment and checkout records Dodo Payments sends us. We never receive or store your full card number."],
           ["Messages to us", "Help tickets and their replies, screenshots you attach, feedback you send, deck reports you make, and waitlist sign-ups."],
           ["Emails and reminders", "Which emails we have sent you and when, whether you have unsubscribed, and, if you turn on daily reminders, your browser's push subscription or your email reminder choice, your time zone and the hour to remind you."],
@@ -128,6 +130,7 @@ const sections = [
           ["Public decks", "If you make a deck public, its title and cards and your account name as its maker can be seen in Explore Decks and on forksai.app, and copied by other students. Your email and other account details are never shown. Making it private takes it down; copies already made stay with those students."],
           ["Mock exam challenges", "Anyone with a challenge link you send sees your first name, the paper and your score. If you take a friend's challenge, they see your first name and score."],
           ["Invites", "A friend who opens your invite link sees your first name. You may be told when a friend you invited joins or earns you a week."],
+          ["Affiliates", "If you sign up through an affiliate's link, that affiliate sees your first name, when you signed up, which of their links you came from, whether you pay, and the commission your payments earn them. They never see your email, your studying or anything else in your account. Anyone who opens an affiliate's link sees that affiliate's first name."],
         ]}
       />
     ),
@@ -210,6 +213,7 @@ const sections = [
             ["Kept to a limit", "The last 30 questions a file, the last 20 sittings of a mock exam, your 100 newest mock exams, and the last 10 sittings of a past paper."],
             ["Devices list", "Each device is listed for 90 days after it was last active. Signing out of all devices clears it."],
             ["Payment records", "Kept as long as tax and accounting law requires."],
+            ["Affiliate records", "An affiliate's commissions and payouts, and the application and details used to check their age and identity, are kept while the affiliate account is open and then as long as tax and accounting law requires."],
             ["Logs", "Server and error logs are kept for about 30 to 90 days."],
             ["Backups", "Encrypted, not public, and replaced on a rolling schedule, so deleted data leaves them in time."],
           ]}
@@ -321,7 +325,7 @@ const sections = [
         <P>
           We update this policy when FORKSAI or the law changes, and tell you about important changes in the app or by email. The date below always shows the latest version.
         </P>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 5, 2026 (v14.0)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v14.1)</p>
       </>
     ),
   },
@@ -346,9 +350,10 @@ export default function PrivacyPolicyContent() {
       page="privacy"
       title="Privacy Policy"
       intro="What FORKSAI collects, why, who else receives it, how long we keep it, and the choices you have, across forksai.app, the study app and the Android app."
-      version="14.0"
-      updated="December 5, 2026"
+      version="14.1"
+      updated="December 8, 2026"
       changes={[
+        "New: the affiliate program. What we keep when you sign up through an affiliate's link or join the program, including the application and the Stripe name used to check an affiliate is 18 or over, and what an affiliate can see about the students they bring.",
         "Files you add to your library or the AI tutor are now uploaded and kept, with their page pictures, summaries, highlights and the questions you ask Miso.",
         "Everything we keep today, including reviews, mock exams, past papers, a calendar you connect, Study Desk, invites and challenges, help tickets and reminders.",
         "A section on what other students can see: public decks, challenge links and invites.",

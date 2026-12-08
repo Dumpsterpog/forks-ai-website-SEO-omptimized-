@@ -118,6 +118,21 @@ const sections = [
     ),
   },
   {
+    id: "affiliates",
+    title: "The Affiliate Program",
+    isNew: true,
+    content: (
+      <List
+        items={[
+          <>The affiliate program is invite only: you apply at <a href="https://affiliate.forksai.app" className="text-[#b5ff4d] hover:underline underline-offset-4">affiliate.forksai.app</a> and we decide. Approved affiliates earn a share of payments from the students they bring. Joining means agreeing to the separate <a href="/affiliate-terms" className="text-[#b5ff4d] hover:underline underline-offset-4">Affiliate Program Terms</a>, which apply on top of these Terms.</>,
+          "If you sign up through an affiliate's link, you get 15% off yearly Scholar while you are on the free plan, for 90 days after you sign up. The affiliate is told your first name, when you joined, and whether and how much you pay, never your email or your studying.",
+          "Affiliates are independent people, not FORKSAI staff, and must say they are paid when they share their link. What they say about FORKSAI is their own; this page and our app say what FORKSAI actually does.",
+          "Your price and your rights under these Terms and the Refund Policy are the same whether or not you came through a link.",
+        ]}
+      />
+    ),
+  },
+  {
     id: "ai",
     title: "AI Features",
     isNew: true,
@@ -331,7 +346,7 @@ const sections = [
         <P>
           We update these Terms when the Service or the law changes. We tell you about important changes in the app or by email before they take effect. If you keep using the Service after that, the new Terms apply.
         </P>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 5, 2026 (v14.0)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v14.1)</p>
       </>
     ),
   },
@@ -356,9 +371,10 @@ export default function TermsContent() {
       page="terms"
       title="Terms & Conditions"
       intro="These terms apply to everything FORKSAI offers: forksai.app, the study app, the Android app, the AI features and the Scholar plan."
-      version="14.0"
-      updated="December 5, 2026"
+      version="14.1"
+      updated="December 8, 2026"
       changes={[
+        "New: the affiliate program, the discount from an affiliate's link, and the separate Affiliate Program Terms.",
         "The plans as they are sold today: the free plan and Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; Lifetime plans already bought keep working.",
         "New: invites and referral weeks, a friend paying for your plan, and gifted Scholar.",
         "New: the AI features as they work now, including Ask Miso staying on your files, and the limits on AI use.",

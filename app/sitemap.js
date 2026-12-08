@@ -47,9 +47,7 @@ const BLOG_POSTS = [
   "/blog/how-to-make-anki-cards",
 ];
 
-const LEGAL_PAGES = ["/privacy-policy", "/terms", "/refund-policy", "/cookie-policy"];
-
-const APPLY_PAGES = ["/apply", "/apply/ambassadors", "/apply/creators"];
+const LEGAL_PAGES = ["/privacy-policy", "/terms", "/refund-policy", "/cookie-policy", "/affiliate-terms"];
 
 // Built once with the site, like every other page here.
 export const dynamic = "force-static";
@@ -98,7 +96,6 @@ export default async function sitemap() {
     })),
     entry("/blogs", { changeFrequency: "weekly", priority: 0.7 }),
     ...BLOG_POSTS.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.6 })),
-    ...APPLY_PAGES.map((p) => entry(p, { changeFrequency: "monthly", priority: 0.5 })),
     ...LEGAL_PAGES.map((p) => entry(p, { changeFrequency: "yearly", priority: 0.3 })),
     // Rewritten 4 Dec 2026 from how the app works today.
     ...["/docs", "/faq", "/ask-miso"].map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.6 }), lastModified: DOCS_UPDATED })),

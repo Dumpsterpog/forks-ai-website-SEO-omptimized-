@@ -53,6 +53,7 @@ export default function SiteNav({ where = "nav" }) {
             ))}
           </div>
           <div className="sx-navbtns">
+            <a href="https://affiliate.forksai.app" className="sx-affnav">Become an affiliate</a>
             <button type="button" onClick={() => go("login")} className="sx-login">Login</button>
             <button type="button" onClick={() => go("signup")} className="sx-getstarted">Get Started</button>
           </div>

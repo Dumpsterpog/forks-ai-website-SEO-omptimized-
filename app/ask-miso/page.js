@@ -55,12 +55,12 @@ const page = {
       } },
       { note: "**/quiz**, **/find**, **/plan**, **/exam**, **/stats** and **/review** run on your own cards and library, so they never use up your questions, on any plan." },
       { h3: "A photo of a question" },
-      "Stuck on a question in a book or worksheet? Tap the camera in the box, or paste a screenshot, and add a note if you like (\"just part b\"). Miso writes out what he read, works through it step by step, gives the answer and the mistake to avoid. If he misread something, tell him what it says.",
+      "Stuck on a question in a book or worksheet? Tap the + in the box and choose Photos of a question (up to 5, so a question over two pages works), or paste a screenshot, and add a note if you like (\"just part b\"). Miso writes out what he read, works through it step by step, gives the answer and the mistake to avoid. If he misread something, tell him what it says. Photo questions are part of Scholar.",
       "The photo is shrunk on your phone before it's sent, and it isn't kept with the chat.",
     ] },
     { id: "tips", h2: "Getting good answers", blocks: [
       [
-        "**Give Miso your material.** He's best on what you've added. Drop a PDF or slides into the chat, paste your notes, or paste a link to a page, and he reads it the way AI Flashcards does.",
+        "**Give Miso your material.** He's best on what you've added. Tap the + to add a PDF, Word file or slides (Scholar can add up to 5 at once), paste your notes, or paste a link to a page, and he reads it the way AI Flashcards does.",
         "**Name the deck or file.** \"Explain the hardest idea in Design of Springs\" beats \"explain springs\".",
         "**Ask for one thing at a time.** A short, specific question gets a sharper answer than three questions at once.",
         "**Follow up.** \"Explain it simpler\", \"give me another example\" or \"how is this examined?\" carry on from his last answer.",
@@ -74,7 +74,8 @@ const page = {
         head: ["", "Free", "Scholar"],
         rows: [
           ["Questions to Miso", "3 a day", "60 a day"],
-          ["Photos of a question", "1 a day", "20 a day"],
+          ["Photos of a question", "Not included", "20 a day, up to 5 photos each"],
+          ["Files at once", "1", "Up to 5"],
           ["/quiz, /find, /plan, /exam, /stats, /review", "Unlimited", "Unlimited"],
           ["Flashcards made in the chat", "Your free AI deck each week", "Same as AI Flashcards"],
           ["Notes made in the chat", "Your one free set of AI notes", "Same as AI Notes"],

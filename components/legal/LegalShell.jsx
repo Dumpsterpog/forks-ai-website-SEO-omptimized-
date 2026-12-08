@@ -30,6 +30,7 @@ const PAGES = [
   { key: "terms", label: "Terms", href: "/terms" },
   { key: "refund", label: "Refunds", href: "/refund-policy" },
   { key: "cookies", label: "Cookies", href: "/cookie-policy" },
+  { key: "affiliates", label: "Affiliates", href: "/affiliate-terms" },
 ];
 
 function NewTag() {
@@ -214,6 +215,11 @@ const LEGAL_CSS = `
     .legal .lg-tabs a { padding: 6px 11px !important; font-size: 13px !important; }
     .legal .lg-content li:has(> .w-48), .legal .lg-content li:has(> .w-40), .legal .lg-content li:has(> .w-36), .legal .lg-content li:has(> .w-28) { flex-direction: column; gap: 4px; }
     .legal .lg-content li > .w-48, .legal .lg-content li > .w-40, .legal .lg-content li > .w-36, .legal .lg-content li > .w-28 { width: auto; }
+  }
+  @media (max-width: 480px) {
+    .legal .lg-tabs { max-width: calc(100vw - 84px); overflow-x: auto !important; scrollbar-width: none; }
+    .legal .lg-tabs::-webkit-scrollbar { display: none; }
+    .legal .lg-tabs a { padding: 6px 9px !important; flex-shrink: 0; }
   }
   @media (max-width: 420px) {
     .legal .lg-header a[href="/"] { font-size: 0 !important; gap: 0 !important; }

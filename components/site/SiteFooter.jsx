@@ -9,7 +9,7 @@ import { FONT, INK, LIME, lexend } from "@/components/site/theme";
 // The one footer: the home page's, with every product page, guide and
 // comparison linked from lib/siteLinks.js, then every free tool. It is on
 // every page, so it is also how a crawler reaches a page from anywhere.
-const COMPANY = [["About FORKSAI", "/about"], ["Answers", "/answers"], ["Work with us", "/apply"], ["Creator program", "/apply/creators"], ["Ambassador program", "/apply/ambassadors"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
+const COMPANY = [["About FORKSAI", "/about"], ["Answers", "/answers"], ["Affiliate program", "https://affiliate.forksai.app"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
 const LEGAL = [["Privacy policy", "/privacy-policy"], ["Terms of service", "/terms"], ["Refund policy", "/refund-policy"], ["Cookie policy", "/cookie-policy"], ["Report your content", "/report-content"]];
 
 // FORKSAI's own accounts, as brand marks (lucide has no TikTok). Paths from
@@ -48,7 +48,9 @@ export default function SiteFooter() {
           ))}
           <div>
             <div className={labelClass}>FORKSAI</div>
-            {COMPANY.map(([l, href]) => <Link key={href} href={href} prefetch={false} className={linkClass}>{l}</Link>)}
+            {COMPANY.map(([l, href]) => (href.startsWith("http")
+              ? <a key={href} href={href} className={linkClass}>{l}</a>
+              : <Link key={href} href={href} prefetch={false} className={linkClass}>{l}</Link>))}
             <div className={labelClass} style={{ marginTop: 22 }}>Legal</div>
             {LEGAL.map(([l, href]) => <Link key={href} href={href} prefetch={false} className={linkClass}>{l}</Link>)}
             <CookieSettingsLink className={linkClass} />
