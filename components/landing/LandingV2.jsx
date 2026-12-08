@@ -181,7 +181,9 @@ export default function LandingV2() {
               ))}
             </div>
             <div className="lv-navbtns" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <a href="https://affiliate.forksai.app" className="hidden lg:inline-flex lv-affnav">Become an affiliate</a>
+              {/* "Become an affiliate" left the bar on 9 Dec 2026: it crowded the
+                  buttons. The program stays one tap away in the hero's
+                  "Become a FORKSAI affiliate" chip and the footer. */}
               <button type="button" onClick={() => goLogin("nav")} className="hidden md:block lv-login">Login</button>
               <button type="button" onClick={() => setCreateOpen(true)} aria-haspopup="dialog" aria-expanded={createOpen} className="lv-create">
                 <Plus size={17} strokeWidth={2.6} aria-hidden="true" />Create
