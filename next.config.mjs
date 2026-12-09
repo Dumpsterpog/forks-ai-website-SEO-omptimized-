@@ -1,4 +1,13 @@
 /** @type {import('next').NextConfig} */
+import { EXAM_FLASHCARDS } from "./lib/examFlashcards.js";
+
+// The exam flashcard pages this site builds at /flashcards/<slug>. Every other
+// /flashcards/<something> is a deck in the app. Before 9 Dec 2026 the redirect
+// below sent these pages to the app too, as did the app Worker's
+// forksai.app/flashcards/* route: searchers landed on the app's sign-up and
+// Google read the pages as noindex.
+const EXAM_SLUGS = EXAM_FLASHCARDS.map((e) => e.slug).join("|");
+
 // The app's own pages (the dashboard repo's src/main.jsx routes) that this
 // site does not have, sent to dashboard.forksai.app by redirects() below.
 const APP_PATHS = [
@@ -122,9 +131,8 @@ const nextConfig = {
   ]),
   // Pages the app and this site both have a root for: only the app's deeper
   // addresses go there (/flashcards/<deck>, /spaced-repetition/<deck>).
-  ...["flashcards", "spaced-repetition"].map((path) => (
-    { source: `/${path}/:rest+`, destination: `https://dashboard.forksai.app/${path}/:rest+`, permanent: false }
-  )),
+  { source: `/flashcards/:rest((?!(?:${EXAM_SLUGS})/?$).+)`, destination: "https://dashboard.forksai.app/flashcards/:rest", permanent: false },
+  { source: "/spaced-repetition/:rest+", destination: "https://dashboard.forksai.app/spaced-repetition/:rest+", permanent: false },
   // Short links for bios. Someone who has just watched a video knows what
   // FORKSAI is, so these go straight to the app's sign-up (Miso's onboarding)
   // rather than this landing page, tagged so their sign-ups show by name on
