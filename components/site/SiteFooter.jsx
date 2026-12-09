@@ -9,7 +9,7 @@ import { FONT, INK, LIME, lexend } from "@/components/site/theme";
 // The one footer: the home page's, with every product page, guide and
 // comparison linked from lib/siteLinks.js, then every free tool. It is on
 // every page, so it is also how a crawler reaches a page from anywhere.
-const COMPANY = [["About FORKSAI", "/about"], ["Answers", "/answers"], ["Affiliate program", "https://affiliate.forksai.app"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
+const COMPANY = [["About FORKSAI", "/about"], ["Answers", "/answers"], ["Affiliate program", "https://affiliate.forksai.app"], ["Careers", "/careers"], ["Blog", "/blogs"], ["Changelog", "/changelog"], ["FAQ", "/faq"], ["Docs", "/docs"]];
 const LEGAL = [["Privacy policy", "/privacy-policy"], ["Terms of service", "/terms"], ["Refund policy", "/refund-policy"], ["Cookie policy", "/cookie-policy"], ["Report your content", "/report-content"]];
 
 // FORKSAI's own accounts, as brand marks (lucide has no TikTok). Paths from

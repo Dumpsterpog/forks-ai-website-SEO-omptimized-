@@ -101,7 +101,8 @@ const nextConfig = {
   { "source": "/blog/ai-quiz-generator", "destination": "/ai-flashcards", "permanent": true },
   { "source": "/import-decks", "destination": "/flashcards", "permanent": true },
   { "source": "/podcast-maker", "destination": "/ai-study-tools", "permanent": true },
-  { "source": "/careers", "destination": "/apply", "permanent": true },
+  // /careers was sent to the affiliate program until 9 Dec 2026; it is its
+  // own page now (app/careers).
   // Short policy addresses, as older emails and people type them. /privacy
   // fell through to the app fallback and answered a server error.
   { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },

@@ -84,6 +84,7 @@ export default async function sitemap() {
     { ...entry("/answers", { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED },
     ...ANSWER_SLUGS.map((s) => ({ ...entry(`/answers/${s}`, { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED })),
     { ...entry("/about", { changeFrequency: "monthly", priority: 0.8 }), lastModified: DOCS_UPDATED },
+    entry("/careers", { changeFrequency: "monthly", priority: 0.4 }),
     entry(TOOLS_HUB, { changeFrequency: "monthly", priority: 0.8 }),
     ...TOOL_PAGES.map((p) => ({
       ...entry(p, { changeFrequency: "monthly", priority: 0.8 }),
