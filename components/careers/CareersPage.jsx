@@ -3,14 +3,21 @@
 // /careers: no open roles for now, and a form to be considered for future
 // ones. Posts to /api/careers, which keeps the details and the resume for the
 // admin panel's Careers page. When roles open, list them in ROLES.
+//
+// Drawn like the affiliate site's landing page (affiliate.forksai.app): its
+// own pill nav with the sitting Miso, a rust hero, cards that stand off the
+// page by tone, ink buttons, DM Sans with Caveat for the hand-written words.
+// The fonts come from app/careers/page.js (--font-dm, --font-caveat).
 
-import { useRef, useState } from "react";
-import { Briefcase, Check, FileText, Upload, X } from "lucide-react";
-import { INK, LIME, LINE, MUTED, PAGE, SOFT } from "@/components/site/theme";
+import { useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import { ArrowRight, ArrowUpRight, Briefcase, Check, FileText, Upload, X } from "lucide-react";
 
 const ROLES = [];
 
 const RED = "#C2353A";
+const APP_URL = "https://dashboard.forksai.app";
+const AFFILIATES_URL = "https://affiliate.forksai.app";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_MB = 5;
 
@@ -62,7 +69,18 @@ function Field({ id, label, hint, error, children, optional }) {
 
 const ORDER = ["name", "email", "contact", "location", "area", "about", "resume", "consent"];
 
+// Eased scrolling for the wheel and trackpad, as on the affiliate site. Touch
+// keeps the phone's own scroll, and reduced motion gets none of it.
+function useSmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+    return () => lenis.destroy();
+  }, []);
+}
+
 export default function CareersPage() {
+  useSmoothScroll();
   const [f, setF] = useState(EMPTY);
   const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
@@ -127,52 +145,73 @@ export default function CareersPage() {
   const way = CONTACT_WAYS.find(([k]) => k === f.contactWay);
 
   return (
-    <>
-      <section className="sx-sec cx-hero">
-        <p className="cx-kicker">Careers</p>
-        <h1 className="sx-h1">Work on FORKSAI</h1>
-        <p className="sx-lead" style={{ margin: "22px auto 0" }}>
-          FORKSAI turns students&apos; own notes and PDFs into flashcards, mock exams and lessons with an AI tutor.
-          We build it for students preparing for the exams that matter most to them.
-        </p>
-      </section>
+    <div className="cr">
+      <header className="cr-nav-wrap">
+        <nav className="cr-nav" aria-label="FORKSAI careers">
+          <a href="/" className="cr-brand" aria-label="FORKSAI home">
+            <img src="/careers/miso-sitting.webp" alt="" width={40} height={40} />
+            <b>FORKSAI</b>
+            <span className="cr-script">Careers</span>
+          </a>
+          <div className="cr-nav-right">
+            <a className="cr-nav-link" href="/">Home</a>
+            <a className="cr-nav-link" href={AFFILIATES_URL}>Affiliates</a>
+            <a className="cr-btn dark small" href={APP_URL}>Try FORKSAI</a>
+          </div>
+        </nav>
+      </header>
 
-      <section className="sx-sec cx-roles" aria-labelledby="roles-h">
-        <div className="cx-roles-head">
-          <h2 id="roles-h" className="sx-h3">Open roles</h2>
-          <span className="cx-count">{ROLES.length} open</span>
-        </div>
-        <div className="cx-empty">
-          <span className="cx-empty-icon" aria-hidden="true"><Briefcase size={22} /></span>
-          <div>
-            <h3>No open roles right now</h3>
-            <p>We aren&apos;t hiring at the moment. When a role opens it will be posted here first, with what the work involves and how to apply. You can also leave your details below to be considered for future roles.</p>
+      <section className="cr-hero">
+        <div className="cr-hero-in">
+          <p className="cr-kicker cr-script">Careers</p>
+          <h1>Work on <span className="cr-nowrap">FORKSAI</span></h1>
+          <p className="cr-hero-sub">
+            FORKSAI turns students&apos; own notes and PDFs into flashcards, mock exams and lessons with an AI tutor.
+            We build it for students preparing for the exams that matter most to them.
+          </p>
+          <div className="cr-hero-actions">
+            <a className="cr-btn cream" href="#talent-pool">Leave your details</a>
+            <a className="cr-btn ghost" href={AFFILIATES_URL}>Earn with FORKSAI today</a>
           </div>
         </div>
       </section>
 
-      <section id="talent-pool" className="sx-sec cx-grid">
-        <div className="cx-side">
-          <h2 className="sx-h2">Be first to hear about new roles</h2>
-          <p className="cx-side-lead">Leave your details and we&apos;ll consider you when a role opens that fits what you do.</p>
-          <ol className="cx-steps">
+      <section className="cr-roles" aria-labelledby="roles-h">
+        <div className="cr-roles-head">
+          <h2 id="roles-h" className="cr-h2">Open <span className="cr-script">roles</span></h2>
+          <span className="cr-count">{ROLES.length} open</span>
+        </div>
+        <div className="cr-empty">
+          <span className="cr-tile" aria-hidden="true"><Briefcase size={22} /></span>
+          <div>
+            <h3>No open roles right now</h3>
+            <p>We aren&apos;t hiring at the moment. When a role opens it will be posted here first, with what the work involves and how to apply. You can leave your details below to be considered for future roles.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="talent-pool" className="cr-grid">
+        <div className="cr-side">
+          <h2 className="cr-h2">Be first to <span className="cr-script">hear</span></h2>
+          <p className="cr-side-lead">Leave your details and we&apos;ll consider you when a role opens that fits what you do.</p>
+          <ol className="cr-steps">
             {STEPS.map(([head, line], i) => (
               <li key={head}>
-                <span className={`cx-step-n${i === 2 ? " on" : ""}`} aria-hidden="true">{i + 1}</span>
-                <span><strong>{head}</strong> <span style={{ color: MUTED }}>{line}</span></span>
+                <span className={`cr-step-n${i === 2 ? " on" : ""}`} aria-hidden="true">{i + 1}</span>
+                <span><strong>{head}</strong> <span className="cr-muted">{line}</span></span>
               </li>
             ))}
           </ol>
-          <p className="cx-small">
+          <p className="cr-small">
             FORKSAI never asks for payment, bank details or ID documents during hiring. If anyone does in our name,
             tell us at <a href="mailto:team.forksai@gmail.com">team.forksai@gmail.com</a>.
           </p>
         </div>
 
-        <div className="cx-card" aria-live="polite">
+        <div className="cr-card" aria-live="polite">
           {done ? (
-            <div className="cx-done">
-              <span className="cx-done-icon" aria-hidden="true"><Check size={30} strokeWidth={3} /></span>
+            <div className="cr-done">
+              <span className="cr-done-icon" aria-hidden="true"><Check size={30} strokeWidth={3} /></span>
               <h2>Thanks, {done.name}. You&apos;re on our list.</h2>
               <p>We&apos;ve got your details and resume. If a role opens that fits, we&apos;ll get in touch the way you asked. We keep your details for 12 months; to have them deleted sooner, email team.forksai@gmail.com from {done.email}.</p>
             </div>
@@ -260,82 +299,173 @@ export default function CareersPage() {
 
               {failed && <p role="alert" className="cx-failed">{failed}</p>}
 
-              <button type="submit" className="cx-send" disabled={sending}>{sending ? "Sending..." : "Send my details"}</button>
+              <button type="submit" className="cr-btn dark big cx-send" disabled={sending}>{sending ? "Sending..." : <>Send my details <ArrowRight size={18} /></>}</button>
             </form>
           )}
         </div>
       </section>
 
-      <style>{`
-        .cx-hero { text-align: center; padding-top: 150px; padding-bottom: 24px; }
-        .cx-kicker { display: inline-flex; margin: 0 0 18px; height: 34px; align-items: center; padding: 0 14px; border-radius: 999px; background: ${LIME}; font-weight: 800; font-size: 14px; letter-spacing: .02em; }
-        .cx-roles { max-width: 960px; padding-top: 56px; }
-        .cx-roles-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        .cx-count { height: 32px; padding: 0 14px; border-radius: 999px; background: #fff; border: 2px solid ${LINE}; font-weight: 700; font-size: 14px; line-height: 28px; }
-        .cx-empty { display: flex; gap: 18px; margin-top: 18px; padding: 28px; border-radius: 28px; background: #fff; border: 2px solid ${LINE}; }
-        .cx-empty-icon { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: ${PAGE}; border: 2px solid ${LINE}; }
-        .cx-empty h3 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-        .cx-empty p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: ${SOFT}; max-width: 680px; }
+      <section className="cr-end">
+        <div className="cr-end-in">
+          <h2><span className="cr-script">Not hiring yet,</span><br />but you can earn today</h2>
+          <p>Students and creators earn with FORKSAI through the affiliate program: share your link, students get 15% off, and you earn a share of every payment they make for a year.</p>
+          <a className="cr-btn cream big" href={AFFILIATES_URL}>See the affiliate program <ArrowRight size={18} /></a>
+        </div>
+      </section>
 
-        .cx-grid { padding-top: 96px; padding-bottom: 112px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; scroll-margin-top: 90px; }
-        .cx-side { position: sticky; top: 110px; }
-        .cx-side-lead { margin: 18px 0 0; font-size: 18px; line-height: 1.55; color: ${SOFT}; max-width: 460px; }
-        .cx-steps { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; max-width: 460px; }
-        .cx-steps li { display: flex; gap: 14px; font-size: 16px; line-height: 1.5; }
-        .cx-step-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2px solid ${LINE}; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-        .cx-step-n.on { background: ${LIME}; border-color: ${LIME}; }
-        .cx-small { margin: 32px 0 0; font-size: 14px; line-height: 1.55; color: ${MUTED}; max-width: 460px; }
-        .cx-small a, .cx-check a { color: ${INK}; font-weight: 700; }
+      <footer className="cr-foot">
+        <span>© {new Date().getFullYear()} FORKSAI</span>
+        <nav aria-label="Legal">
+          <a href="/">Home</a>
+          <a href={AFFILIATES_URL}>Affiliates</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy-policy">Privacy</a>
+          <a href="mailto:team.forksai@gmail.com?subject=Careers%20at%20FORKSAI">team.forksai@gmail.com</a>
+          <a href={APP_URL}>FORKSAI <ArrowUpRight size={13} /></a>
+        </nav>
+      </footer>
 
-        .cx-card { background: #fff; border: 2px solid ${LINE}; border-radius: 28px; padding: 32px; }
-        .cx-form { display: flex; flex-direction: column; gap: 22px; }
-        .cx-form-h { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-        .cx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .cx-field { display: flex; flex-direction: column; gap: 7px; }
-        .cx-field > label, .cx-label, .cx-fieldset legend { font-weight: 700; font-size: 15px; padding: 0; display: flex; align-items: center; gap: 8px; }
-        .cx-opt { font-weight: 600; font-size: 12px; color: ${MUTED}; background: ${PAGE}; border: 1.5px solid ${LINE}; border-radius: 999px; padding: 1px 8px; }
-        .cx-hint { font-size: 13.5px; color: ${MUTED}; margin-top: -3px; display: block; }
-        .cx-err { font-size: 13.5px; color: ${RED}; font-weight: 600; display: block; margin-top: 2px; }
-        .cx-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: ${INK}; background: ${PAGE}; border: 2px solid ${LINE}; border-radius: 14px; padding: 12px 14px; outline: none; transition: border-color .2s, background .2s; resize: vertical; }
-        .cx-input:focus { border-color: ${INK}; background: #fff; }
-        .cx-bad { border-color: ${RED} !important; }
-        .cx-fieldset { border: 0; margin: 0; padding: 0; }
-        .cx-fieldset legend { margin-bottom: 10px; }
-        .cx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .cx-chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid ${LINE}; background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; color: ${INK}; cursor: pointer; transition: background .2s, border-color .2s; }
-        .cx-chip:hover { border-color: ${INK}; }
-        .cx-chip.on { background: ${INK}; border-color: ${INK}; color: #fff; }
-        .cx-chip:focus-visible, .cx-drop:focus-visible, .cx-send:focus-visible { outline: 3px solid ${LIME}; outline-offset: 2px; }
-        .cx-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 26px 16px; border-radius: 18px; border: 2px dashed ${LINE}; background: ${PAGE}; font: inherit; font-size: 15px; color: ${INK}; cursor: pointer; transition: border-color .2s, background .2s; }
-        .cx-drop:hover { border-color: ${INK}; background: #fff; }
-        .cx-file { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 16px; background: ${PAGE}; border: 2px solid ${LINE}; }
-        .cx-file-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: ${LIME}; flex-shrink: 0; }
-        .cx-file-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
-        .cx-file-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
-        .cx-file-name span { color: ${MUTED}; }
-        .cx-file-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: ${INK}; cursor: pointer; }
-        .cx-file-x:hover { background: #fff; }
-        .cx-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; color: ${SOFT}; cursor: pointer; }
-        .cx-check input { flex-shrink: 0; width: 20px; height: 20px; margin: 2px 0 0; accent-color: ${INK}; cursor: pointer; }
-        .cx-failed { margin: 0; padding: 12px 14px; border-radius: 12px; background: #FDECEC; color: ${RED}; font-weight: 600; font-size: 14.5px; }
-        .cx-send { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: ${INK}; color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; transition: background .2s; }
-        .cx-send:hover { background: #2A1450; }
-        .cx-send:disabled { opacity: .6; cursor: default; }
-        .cx-done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 36px 8px; }
-        .cx-done-icon { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: ${LIME}; }
-        .cx-done h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
-        .cx-done p { margin: 0; font-size: 16.5px; line-height: 1.55; color: ${SOFT}; max-width: 440px; }
-
-        @media (max-width: 900px) {
-          .cx-hero { padding-top: 120px; }
-          .cx-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 72px; padding-bottom: 80px; }
-          .cx-side { position: static; }
-          .cx-card { padding: 22px; border-radius: 22px; }
-          .cx-two { grid-template-columns: 1fr; }
-          .cx-empty { padding: 22px; flex-direction: column; gap: 14px; }
-          .cx-send { align-self: stretch; }
-        }
-      `}</style>
-    </>
+      <style>{CSS}</style>
+    </div>
   );
 }
+
+const CSS = `
+.cr {
+  --page: #f5f5f4; --card: #ffffff; --fill: #eeeeec; --fill-hover: #e5e5e2; --line: rgba(28, 26, 22, 0.08);
+  --ink: #1c1a16; --ink-2: #5f5b55; --ink-3: #8f8b85; --rust: #c0563a; --cream: #fbf6ee; --cream-2: rgba(251, 246, 238, 0.78);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 100vh; background: var(--page); color: var(--ink);
+  font-family: var(--font-dm), "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cr *, .cr *::before, .cr *::after { box-sizing: border-box; }
+.cr-script { font-family: var(--font-caveat), "Caveat", cursive; font-weight: 600; letter-spacing: 0; }
+.cr-nowrap { white-space: nowrap; }
+.cr-muted { color: var(--ink-2); }
+
+.cr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; font: inherit; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease); }
+.cr-btn.small { min-height: 38px; padding: 0 16px; font-size: 13.5px; }
+.cr-btn.big { min-height: 56px; padding: 0 28px; font-size: 16.5px; }
+.cr-btn.dark { background: var(--ink); color: #ffffff; }
+.cr-btn.dark:hover { background: #33302a; }
+.cr-btn.cream { background: var(--cream); color: var(--ink); }
+.cr-btn.cream:hover { background: #ffffff; }
+.cr-btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--cream-2); }
+.cr-btn.ghost:hover { background: rgba(251, 246, 238, 0.12); }
+.cr-btn:disabled { opacity: 0.6; cursor: default; }
+.cr-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.cr-hero .cr-btn:focus-visible, .cr-end .cr-btn:focus-visible { outline-color: var(--cream); }
+
+.cr-nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 30; padding: 0 16px; pointer-events: none; }
+.cr-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1180px; height: 62px; margin: 0 auto; padding: 0 10px 0 12px; border-radius: 99px; pointer-events: auto; background: rgba(251, 246, 238, 0.9); box-shadow: 0 0 0 1px rgba(28, 26, 22, 0.06); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); }
+.cr-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.cr-brand img { width: 40px; height: 40px; }
+.cr-brand b { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; }
+.cr-brand .cr-script { font-size: 25px; line-height: 1; color: var(--rust); transform: translateY(1px); }
+.cr-nav-right { display: flex; align-items: center; gap: 6px; }
+.cr-nav-link { padding: 0 10px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink-2); }
+.cr-nav-link:hover { color: var(--ink); }
+
+.cr-hero { margin: 0; padding: 168px 24px 112px; border-radius: 0 0 36px 36px; background: var(--rust); color: var(--cream); }
+.cr-hero-in { max-width: 900px; margin: 0 auto; text-align: center; }
+.cr-kicker { margin: 0 0 6px; font-size: clamp(36px, 4.4vw, 52px); line-height: 1; color: var(--cream-2); }
+.cr-hero h1 { margin: 0; font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; font-size: clamp(50px, 8.6vw, 108px); }
+.cr-hero-sub { max-width: 640px; margin: 26px auto 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; font-weight: 600; color: var(--cream-2); }
+.cr-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+
+.cr-h2 { margin: 0; font-size: clamp(38px, 5.4vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.cr-h2 .cr-script { font-size: 1.1em; color: var(--rust); }
+
+.cr-roles { max-width: 1180px; margin: 0 auto; padding: 112px 24px 0; }
+.cr-roles-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.cr-count { padding: 7px 14px; border-radius: 99px; background: var(--fill); font-size: 14px; font-weight: 800; color: var(--ink-2); }
+.cr-empty { display: flex; gap: 18px; margin-top: 32px; padding: 30px; border-radius: 30px; background: var(--card); }
+.cr-tile { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--rust); color: #ffffff; }
+.cr-empty h3 { margin: 2px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.cr-empty p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 720px; }
+
+.cr-grid { max-width: 1180px; margin: 0 auto; padding: 132px 24px 0; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; scroll-margin-top: 90px; }
+.cr-side { position: sticky; top: 110px; }
+.cr-side-lead { margin: 20px 0 0; font-size: 17.5px; line-height: 1.55; color: var(--ink-2); max-width: 440px; }
+.cr-steps { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; max-width: 440px; }
+.cr-steps li { display: flex; gap: 14px; font-size: 16px; line-height: 1.5; }
+.cr-step-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 99px; background: var(--fill); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.cr-step-n.on { background: var(--rust); color: #ffffff; }
+.cr-small { margin: 32px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-3); max-width: 440px; }
+.cr-small a, .cx-check a { color: var(--ink); font-weight: 700; }
+
+.cr-card { background: var(--card); border-radius: 30px; padding: 32px; }
+.cx-form { display: flex; flex-direction: column; gap: 22px; }
+.cx-form-h { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.cx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cx-field { display: flex; flex-direction: column; gap: 7px; }
+.cx-field > label, .cx-label, .cx-fieldset legend { font-weight: 700; font-size: 15px; padding: 0; display: flex; align-items: center; gap: 8px; }
+.cx-opt { font-weight: 700; font-size: 12px; color: var(--ink-2); background: var(--fill); border-radius: 99px; padding: 2px 9px; }
+.cx-hint { font-size: 13.5px; color: var(--ink-3); margin-top: -3px; display: block; }
+.cx-err { font-size: 13.5px; color: ${RED}; font-weight: 600; display: block; margin-top: 2px; }
+.cx-input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--fill); border: 0; border-radius: 14px; padding: 13px 15px; outline: none; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow 0.2s, background-color 0.2s; resize: vertical; }
+.cx-input::placeholder { color: var(--ink-3); }
+.cx-input:hover { background: var(--fill-hover); }
+.cx-input:focus { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cx-bad { box-shadow: inset 0 0 0 1.5px ${RED} !important; }
+.cx-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cx-fieldset legend { margin-bottom: 10px; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-chip { height: 40px; padding: 0 16px; border-radius: 99px; border: 0; background: var(--fill); font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); cursor: pointer; transition: background-color 0.2s; }
+.cx-chip:hover { background: var(--fill-hover); }
+.cx-chip.on { background: var(--ink); color: #ffffff; }
+.cx-chip:focus-visible, .cx-drop:focus-visible, .cx-file-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cx-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 28px 16px; border-radius: 18px; border: 0; background: var(--fill); font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent; transition: background-color 0.2s; }
+.cx-drop:hover { background: var(--fill-hover); }
+.cx-drop svg { color: var(--rust); }
+.cx-file { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 16px; background: var(--fill); }
+.cx-file-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--rust); color: #ffffff; flex-shrink: 0; }
+.cx-file-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
+.cx-file-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.cx-file-name span { color: var(--ink-3); }
+.cx-file-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.cx-file-x:hover { background: var(--fill-hover); }
+.cx-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
+.cx-check input { flex-shrink: 0; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--rust); cursor: pointer; }
+.cx-failed { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fdecec; color: ${RED}; font-weight: 600; font-size: 14.5px; }
+.cx-send { align-self: flex-start; }
+.cr-done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 36px 8px; }
+.cr-done-icon { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 99px; background: var(--rust); color: #ffffff; }
+.cr-done h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.cr-done p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); max-width: 440px; }
+
+.cr-end { max-width: 1236px; margin: 132px auto 0; border-radius: 36px; background: var(--rust); color: var(--cream); }
+.cr-end-in { padding: 96px 24px 104px; text-align: center; }
+.cr-end h2 { margin: 0; font-size: clamp(36px, 5.6vw, 70px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.cr-end h2 .cr-script { font-size: 1.12em; }
+.cr-end p { max-width: 600px; margin: 22px auto 32px; font-size: 17px; line-height: 1.55; font-weight: 600; color: var(--cream-2); }
+
+.cr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; max-width: 1236px; margin: 0 auto; padding: 32px 24px 40px; font-size: 13.5px; color: var(--ink-3); }
+.cr-foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.cr-foot a { display: inline-flex; align-items: center; gap: 3px; color: var(--ink-2); text-decoration: none; }
+.cr-foot a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .cr-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 96px; }
+  .cr-side { position: static; }
+}
+@media (max-width: 640px) {
+  .cr-nav-wrap { top: 10px; padding: 0 10px; }
+  .cr-nav { height: 56px; padding: 0 8px; }
+  .cr-brand img { width: 36px; height: 36px; }
+  .cr-brand b { font-size: 15px; }
+  .cr-nav-link { display: none; }
+  .cr-hero { padding: 120px 18px 72px; border-radius: 0 0 28px 28px; }
+  .cr-hero-actions .cr-btn { width: 100%; }
+  .cr-roles, .cr-grid { padding-left: 20px; padding-right: 20px; }
+  .cr-roles { padding-top: 80px; }
+  .cr-empty { padding: 22px; flex-direction: column; gap: 14px; border-radius: 24px; }
+  .cr-card { padding: 22px 18px; border-radius: 24px; }
+  .cx-two { grid-template-columns: 1fr; }
+  .cx-send { align-self: stretch; }
+  .cr-end { margin: 96px 8px 0; border-radius: 28px; }
+  .cr-end-in { padding: 72px 20px 80px; }
+  .cr-end .cr-btn.big { width: 100%; }
+}
+`;

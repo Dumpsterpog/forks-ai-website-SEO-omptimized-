@@ -98,19 +98,22 @@ const sections = [
   {
     id: "commissions",
     title: "What You Earn",
+    isNew: true,
     content: (
       <>
         <Defs
           items={[
-            ["Affiliate", "20% of each payment, and 30% from the payment after your 10th paying student."],
-            ["Campus ambassador", "25% of each payment, and 35% from the payment after your 10th paying student. Ambassadors are affiliates the team has approved (see Campus Ambassadors)."],
+            ["Yearly plans", "20% of each yearly Scholar payment."],
+            ["Monthly plans", "15% of each monthly Scholar payment, and of a one-time Scholar pass if we sell one."],
+            ["Weekly plans", "No commission. A student on a weekly plan does not count as one of your paying students, but their later monthly or yearly payments do."],
+            ["Raises", "We may raise an affiliate's rates by 5 or 10 percentage points for strong results, at our discretion. A raise applies to payments made after it, and we may end it with notice in your dashboard. These rates are the same for affiliates and campus ambassadors."],
             ["Which payments", "Every Scholar payment a student of yours makes in the 12 months after their first one, as long as that first payment is within 90 days of their sign-up."],
             ["Of what", "The amount the student paid, less tax. A commission is in the currency the student paid in."],
             ["At which rate", "The rate you are on when the payment is made. A commission already earned keeps its rate if your rate changes later."],
           ]}
         />
         <P className="mt-4">
-          Commissions are the only thing we pay for. There is no pay for visits, sign-ups or posts, and no guarantee of any earnings.
+          Commissions, and the campus ambassador refund below, are the only things we pay for. There is no pay for visits, sign-ups or posts, and no guarantee of any earnings. Commissions earned before December 10, 2026 keep the rates in force when they were earned.
         </P>
       </>
     ),
@@ -184,12 +187,14 @@ const sections = [
   {
     id: "ambassadors",
     title: "Campus Ambassadors",
+    isNew: true,
     content: (
       <List
         items={[
           "Affiliates can apply in their dashboard to be a campus ambassador for their school or university. The team reads each application and decides; there is no right to be approved.",
-          "Ambassadors earn the higher rates above. They are still independent affiliates, not FORKSAI staff.",
-          "We may end ambassador status, for example if it is used against these terms or your school's rules; you then go back to the affiliate rates for future payments.",
+          "Ambassadors earn the same rates as affiliates. They are still independent affiliates, not FORKSAI staff.",
+          "Ambassadors can have their own Scholar payment refunded: in full once 5 students they brought pay for Scholar monthly or yearly, or half at 100 sign-ups through their link and in full at 200. Only sign-ups and payments that follow these terms count. We check it and refund it to the card that paid, once per ambassador; what is refunded is the ambassador's most recent Scholar payment.",
+          "We may end ambassador status, for example if it is used against these terms or your school's rules; you then stop counting towards the Scholar refund.",
         ]}
       />
     ),
@@ -228,7 +233,7 @@ const sections = [
         <P>
           We may change these Affiliate Terms, including rates and windows. We tell you in your dashboard or by email before a change takes effect, and may ask you to agree again. Commissions already earned keep the terms they were earned under. If you don&apos;t agree to a change, you can leave the program.
         </P>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v1.0)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 10, 2026 (v1.1)</p>
       </>
     ),
   },
@@ -259,7 +264,7 @@ export default function AffiliateTermsContent() {
       title="Affiliate Program Terms"
       intro="The terms for FORKSAI affiliates and campus ambassadors: who can join, what you earn, how commissions clear and are paid, and the rules for sharing your link."
       version="1.0"
-      updated="December 8, 2026"
+      updated="December 10, 2026"
       changes={[
         "First version, for the affiliate program at affiliate.forksai.app.",
       ]}
