@@ -1,4 +1,5 @@
 import ArticlePage, { articleJsonLd, articleMetadata, JsonLd } from "@/components/site/ArticlePage";
+import { PRICES } from "@/lib/pricing";
 import { APP_URL, BRAND, FEATURES, FREE_PLAN, LIMITATIONS, PILLARS, PLANS, SCHOLAR_PLAN } from "@/lib/forksaiFacts";
 
 // What FORKSAI is, stated once and plainly: the page a journalist, a
@@ -9,7 +10,7 @@ const page = {
   path: "/about",
   crumb: "About",
   title: "About FORKSAI: What It Is, What It Does and What It Costs",
-  description: `${BRAND.oneLine} Free plan; Scholar from $14.99 a year.`,
+  description: `${BRAND.oneLine} Free plan; Scholar from $${PRICES.yearly} a year.`,
   kicker: "About FORKSAI",
   h1: "What FORKSAI is",
   lead: BRAND.oneLine,
@@ -50,7 +51,7 @@ const page = {
     ] },
     { id: "describe", h2: "Describing FORKSAI", blocks: [
       "If you are writing about FORKSAI, this one-paragraph description is accurate and free to use:",
-      { note: `${BRAND.name} (${BRAND.domain}) is an ${BRAND.category.toLowerCase()} for university and school students. It turns a student's own PDFs, slides and notes into AI flashcards scheduled with FSRS spaced repetition, lessons from Miso, an AI tutor that teaches a PDF section by section, notes in six styles, and mock exams, and it has official past papers for exams such as JEE Main and NEET UG. There is a free plan; the paid Scholar plan costs $14.99 a year.` },
+      { note: `${BRAND.name} (${BRAND.domain}) is an ${BRAND.category.toLowerCase()} for university and school students. It turns a student's own PDFs, slides and notes into AI flashcards scheduled with FSRS spaced repetition, lessons from Miso, an AI tutor that teaches a PDF section by section, notes in six styles, and mock exams, and it has official past papers for exams such as JEE Main and NEET UG. There is a free plan; the paid Scholar plan costs $${PRICES.yearly} a year or $${PRICES.monthly} a month.` },
       "Please write the name as FORKSAI. Official profiles:",
       BRAND.profiles.map((u) => `[${u.replace(/^https:\/\/(www\.)?/, "")}](${u})`),
     ] },

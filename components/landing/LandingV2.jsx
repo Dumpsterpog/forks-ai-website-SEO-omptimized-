@@ -53,7 +53,7 @@ const FEATURES = [
 const FREE_ROWS = ["One AI flashcard deck every week", "Reviews that quiz you, with no limit", "A taste of the AI tutor and mock exams", "Past papers to sit, free"];
 const SCHOLAR_ROWS = ["100 AI decks and notes a month", "Miso teaches your own PDFs, with voice", "Mock exams, mind maps and case studies", "Miso explains every card you get wrong"];
 
-const yearlyMonth = (PRICES.yearly / 12).toFixed(2); // 14.99 a year is 1.25 a month
+const yearlyMonth = (PRICES.yearly / 12).toFixed(2); // 19.99 a year is 1.67 a month
 
 // A 3D object floating beside the headline. Decorative, so hidden from
 // assistive tech and from the pointer (the grid under it still lights up).
@@ -293,7 +293,7 @@ export default function LandingV2() {
               <span style={{ fontWeight: 500, fontSize: 15.5 }}>a month, billed ${PRICES.yearly} a year</span>
             </span>
             <ul className="lv-rows">{SCHOLAR_ROWS.map((r) => <li key={r}>{r}</li>)}</ul>
-            <span style={{ fontSize: 14, color: MUTED }}>Or ${PRICES.monthly} a month, or ${PRICES.weekly} a week. Cancel anytime.</span>
+            <span style={{ fontSize: 14, color: MUTED }}>Or ${PRICES.monthly} a month. Cancel anytime.</span>
             <PillButton onClick={() => goSignup("pricing_scholar")} size="md" style={{ marginTop: "auto" }}>Get Scholar</PillButton>
           </div>
         </div>

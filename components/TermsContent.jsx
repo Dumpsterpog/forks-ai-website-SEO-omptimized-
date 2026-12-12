@@ -74,9 +74,9 @@ const sections = [
         </P>
         <List
           items={[
-            `Scholar is sold as a weekly ($${PRICES.weekly} USD), monthly ($${PRICES.monthly} USD) or yearly ($${PRICES.yearly} USD) plan. Checkout may show the price in your local currency, and new students may be offered a lower first price for a limited time. The price you pay is the one shown at checkout.`,
-            "Every Scholar plan is a subscription that renews automatically at the end of each period until you cancel it. The weekly plan renews every week; it is not a one-time week of access.",
-            "Scholar's AI allowance is 100 AI decks and notes a month on the monthly and yearly plans and 25 a week on the weekly plan, plus fair-use limits per hour on the other AI features. The current allowances are shown in the app, and we may change them to keep the Service working for everyone.",
+            `Scholar is sold as a monthly ($${PRICES.monthly} USD) or yearly ($${PRICES.yearly} USD) plan. Checkout may show the price in your local currency, and new students may be offered a lower first price for a limited time. The price you pay is the one shown at checkout.`,
+            "Every Scholar plan is a subscription that renews automatically at the end of each period until you cancel it. The weekly plan is no longer sold; a weekly plan bought before renews every week until cancelled and is not a one-time week of access.",
+            "Scholar's AI allowance is 100 AI decks and notes a month (25 a week on a weekly plan bought before), plus fair-use limits per hour on the other AI features. The current allowances are shown in the app, and we may change them to keep the Service working for everyone.",
             "We no longer sell 1-day or Lifetime plans. If you bought a Lifetime plan, it keeps giving you Scholar for as long as we run the Service, under these Terms. Any feature may change or be retired over time.",
             "Scholar belongs to the account it was bought for. It cannot be moved to another account, shared, or exchanged for cash.",
             "The Android app sells nothing. An account that already has Scholar has it in the app too.",
@@ -371,9 +371,10 @@ export default function TermsContent() {
       page="terms"
       title="Terms & Conditions"
       intro="These terms apply to everything FORKSAI offers: forksai.app, the study app, the Android app, the AI features and the Scholar plan."
-      version="14.1"
-      updated="December 8, 2026"
+      version="14.2"
+      updated="December 12, 2026"
       changes={[
+        "Prices: Scholar is $7.99 a month or $19.99 a year in US dollars, with local prices at checkout. The weekly plan is no longer sold; weekly plans bought before keep renewing until cancelled.",
         "New: the affiliate program, the discount from an affiliate's link, and the separate Affiliate Program Terms.",
         "The plans as they are sold today: the free plan and Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; Lifetime plans already bought keep working.",
         "New: invites and referral weeks, a friend paying for your plan, and gifted Scholar.",

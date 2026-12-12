@@ -103,7 +103,7 @@ export default function BlogAnkiAlternativePage() {
           For the full side by side, including where Anki is the better choice, read <a href="/forksai-vs-anki" className="font-bold text-[#111] underline underline-offset-4">FORKSAI vs Anki</a>. Curious how it compares on your own material? <a href="/ai-flashcards" className="font-bold text-[#111] underline underline-offset-4">Generate a deck from a PDF or your notes</a> and see how much setup time you get back.
         </p>
         <p>
-          If the tool you are actually weighing up is a notes-first one rather than Anki, the <a href="/remnote-alternative" className="font-bold text-[#111] underline underline-offset-4">RemNote alternative writeup</a> and the <a href="/forksai-vs-remnote" className="font-bold text-[#111] underline underline-offset-4">FORKSAI vs RemNote comparison</a> cover that side of the question.
+          If the tool you are actually weighing up is a notes-first one rather than Anki, the <a href="/remnote-alternative" className="font-bold text-[#111] underline underline-offset-4">RemNote alternative writeup</a> and the <a href="/forksai-vs-remnote" className="font-bold text-[#111] underline underline-offset-4">FORKSAI vs RemNote comparison</a> cover that side of the question. Moving from Quizlet rather than Anki? The <a href="/blog/quizlet-alternative" className="font-bold text-[#111] underline underline-offset-4">Quizlet alternative guide</a> covers bringing your sets across. At medical school, <a href="/blog/best-flashcard-app-medical-school" className="font-bold text-[#111] underline underline-offset-4">how to choose a flashcard app for medical school</a> has a one-lecture test to run on any of them.
         </p>
       </BlogLayout>
     </>

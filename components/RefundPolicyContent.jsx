@@ -24,7 +24,7 @@ const sections = [
     content: (
       <ul className="space-y-3 text-sm text-zinc-400">
         {[
-          "FORKSAI's paid plan, Scholar, is sold as a weekly, monthly or yearly subscription.",
+          "FORKSAI's paid plan, Scholar, is sold as a monthly or yearly subscription. The weekly plan is no longer sold; weekly plans bought before keep renewing until cancelled.",
           "Every Scholar plan renews automatically at the end of each period unless canceled before the renewal date. The weekly plan renews every week; it is a subscription, not a one-time pass.",
           "We no longer sell 1-day or Lifetime plans. The sections on them below apply to plans bought before.",
           "Scholar stays on until the end of the current billing period, even after you cancel.",
@@ -347,9 +347,10 @@ export default function RefundPolicyContent() {
       page="refund"
       title="Refund Policy"
       intro="This page explains how refunds, cancellations, and billing disputes are handled for FORKSAI's Scholar plan."
-      version="1.6"
-      updated="December 8, 2026"
+      version="1.7"
+      updated="December 12, 2026"
       changes={[
+        "The weekly plan is no longer sold. Weekly plans bought before keep renewing until cancelled, under the rules below.",
         "New: discounts from affiliate links, and what a refund means for the affiliate's commission.",
         "The plans as sold today: Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; the rules for those already bought are unchanged.",
         "What happens after you cancel: you move to the free plan and keep your decks, notes and files.",

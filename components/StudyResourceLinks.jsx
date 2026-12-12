@@ -25,7 +25,7 @@ const BLOCKS = {
   exam: {
     title: "Preparing for an entrance exam?",
     lines: [
-      "Attempt the [JEE Main previous year papers](/past-papers/jee-main) or the [NEET UG papers](/past-papers/neet-ug) as timed mock tests, free, or find your exam among [every past paper](/past-papers). Where wrong answers cost marks, the [negative marking calculator](/negative-marking-calculator) shows when a guess is worth it.",
+      "Attempt the [JEE Main previous year papers](/past-papers/jee-main) as timed mock tests, free, or find your exam among [every past paper](/past-papers). Where wrong answers cost marks, the [negative marking calculator](/negative-marking-calculator) shows when a guess is worth it.",
       "Then spread what is left over the weeks before the exam with the [exam study planner](/study-planner), and turn the topics behind your wrong answers into [AI flashcards](/ai-flashcards), so they come back before the next paper.",
     ],
   },
