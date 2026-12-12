@@ -10,24 +10,24 @@ const sections = [
     content: (
       <>
         <p className="text-sm text-zinc-400 leading-relaxed">
-          This Refund Policy explains how refunds, cancellations, and billing disputes are handled for <strong className="text-white">FORKSAI</strong>. By purchasing a paid subscription, you acknowledge and agree to this policy alongside our Terms & Conditions and Privacy Policy.
+          This Refund Policy explains how refunds, cancellations, and billing disputes are handled for <strong className="text-white">FORKSAI</strong>. By buying Scholar, as a subscription or an Exam Pass, you acknowledge and agree to this policy alongside our Terms & Conditions and Privacy Policy.
         </p>
         <p className="text-sm text-zinc-400 leading-relaxed mt-3">
-          All subscription fees are generally <strong className="text-white">non-refundable</strong>, except as expressly stated below or required by applicable law.
+          All payments for Scholar are generally <strong className="text-white">non-refundable</strong>, except as expressly stated below or required by applicable law.
         </p>
       </>
     ),
   },
   {
     id: "plans",
-    title: "Subscription Plans",
+    title: "Plans",
     content: (
       <ul className="space-y-3 text-sm text-zinc-400">
         {[
-          "FORKSAI's paid plan, Scholar, is sold as a monthly or yearly subscription. The weekly plan is no longer sold; weekly plans bought before keep renewing until cancelled.",
-          "Every Scholar plan renews automatically at the end of each period unless canceled before the renewal date. The weekly plan renews every week; it is a subscription, not a one-time pass.",
+          "FORKSAI's paid plan, Scholar, is sold as a monthly or yearly subscription, or as an Exam Pass: one payment for 30 or 90 days. The weekly plan is no longer sold; weekly plans bought before keep renewing until cancelled.",
+          "Monthly and yearly plans renew automatically at the end of each period unless canceled before the renewal date. An Exam Pass never renews. A weekly plan bought before renews every week; it is a subscription, not a one-time pass.",
           "We no longer sell 1-day or Lifetime plans. The sections on them below apply to plans bought before.",
-          "Scholar stays on until the end of the current billing period, even after you cancel.",
+          "If you cancel a subscription, Scholar stays on until the end of the current billing period.",
           "Plan pricing is displayed at checkout and may be updated with reasonable notice.",
         ].map((t, i) => (
           <li key={i} className="flex gap-3">
@@ -49,6 +49,7 @@ const sections = [
         <ul className="space-y-3 text-sm text-zinc-400">
           {[
             "Partial subscription periods remaining after cancellation.",
+            "Days left on an Exam Pass - see the Exam Pass section below.",
             "Unused AI features, generation limits, or tool access during a billing period - including unused weekly generations.",
             "Subscription renewals that were not canceled before the renewal date.",
             "Changes in personal circumstances, usage patterns, or academic schedules.",
@@ -146,6 +147,28 @@ const sections = [
           "Canceling a subscription stops future charges but does not issue a partial refund for unused time.",
           "Weekly subscribers who cancel mid-week keep Scholar until the end of the week already paid for.",
           "Yearly subscribers who cancel mid-period keep Scholar until the annual period ends.",
+        ].map((t, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: "exam-pass",
+    title: "The Exam Pass",
+    isNew: true,
+    content: (
+      <ul className="space-y-3 text-sm text-zinc-400">
+        {[
+          "An Exam Pass is one payment for 30 or 90 days of Scholar. It is not a subscription: it never renews, and there is nothing to cancel.",
+          "It starts as soon as the payment goes through, whatever the date of your exam, and ends on its own when its days are over.",
+          "Once it has started, it is non-refundable. Days you do not use are not refunded, including when your exam is moved, cancelled or already over.",
+          "If you buy another pass while one is running, its days are added to the end. If you start a monthly or yearly plan instead, that plan starts straight away, and the days left on the pass are not added to it or refunded.",
+          "If a confirmed fault on our side stops you from using a paid feature, the same rule applies as for a subscription: if we fix it within one week, we add the days you lost to your pass; if we do not, we refund the pass in full.",
+          "The Eligible Refund Scenarios below, such as a duplicate charge or a payment you did not authorize, apply to an Exam Pass too.",
         ].map((t, i) => (
           <li key={i} className="flex gap-3">
             <span className="text-[#b5ff4d] shrink-0 mt-0.5">-</span>
@@ -279,7 +302,7 @@ const sections = [
       <ul className="space-y-3 text-sm text-zinc-400">
         {[
           "Stop the renewal of any subscription from Settings in the FORKSAI app (Plan and billing).",
-          "A Lifetime plan has no subscription to cancel and no future charges.",
+          "An Exam Pass or a Lifetime plan has no subscription to cancel and no future charges.",
           "Cancellation of a recurring plan prevents future renewals but does not revoke access until the end of the current billing period.",
           "After that you are on the free plan: your decks, notes and files stay, reviews stay unlimited, and the AI features go back to the free plan's allowances.",
         ].map((t, i) => (
@@ -317,7 +340,7 @@ const sections = [
         <p className="text-sm text-zinc-400 leading-relaxed">
           We may update this Refund Policy from time to time to reflect pricing changes, billing model updates, or legal requirements. The most recent revision date will always appear below.
         </p>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v1.6)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 12, 2026 (v1.8)</p>
       </>
     ),
   },
@@ -347,12 +370,13 @@ export default function RefundPolicyContent() {
       page="refund"
       title="Refund Policy"
       intro="This page explains how refunds, cancellations, and billing disputes are handled for FORKSAI's Scholar plan."
-      version="1.7"
+      version="1.8"
       updated="December 12, 2026"
       changes={[
+        "New: the Exam Pass, one payment for 30 or 90 days of Scholar that never renews, and how refunds work for it.",
         "The weekly plan is no longer sold. Weekly plans bought before keep renewing until cancelled, under the rules below.",
         "New: discounts from affiliate links, and what a refund means for the affiliate's commission.",
-        "The plans as sold today: Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; the rules for those already bought are unchanged.",
+        "The plans as sold today: Scholar monthly or yearly, and the Exam Pass. 1-day and Lifetime plans are no longer sold; the rules for those already bought are unchanged.",
         "What happens after you cancel: you move to the free plan and keep your decks, notes and files.",
         "New: what happens to a paid plan when you delete your account.",
         "New: paid but Scholar is not showing? Contact us first; we will fix it or refund you.",

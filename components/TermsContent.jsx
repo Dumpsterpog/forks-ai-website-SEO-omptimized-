@@ -1,7 +1,7 @@
 "use client";
 
 import LegalShell from "@/components/legal/LegalShell";
-import { PRICES } from "@/lib/pricing";
+import { PASS_PRICES, PRICES } from "@/lib/pricing";
 
 // The section bodies use the old dark Tailwind classes (text-zinc-400,
 // text-white, #b5ff4d); LegalShell maps them to the light palette.
@@ -75,8 +75,10 @@ const sections = [
         <List
           items={[
             `Scholar is sold as a monthly ($${PRICES.monthly} USD) or yearly ($${PRICES.yearly} USD) plan. Checkout may show the price in your local currency, and new students may be offered a lower first price for a limited time. The price you pay is the one shown at checkout.`,
-            "Every Scholar plan is a subscription that renews automatically at the end of each period until you cancel it. The weekly plan is no longer sold; a weekly plan bought before renews every week until cancelled and is not a one-time week of access.",
-            "Scholar's AI allowance is 100 AI decks and notes a month (25 a week on a weekly plan bought before), plus fair-use limits per hour on the other AI features. The current allowances are shown in the app, and we may change them to keep the Service working for everyone.",
+            "Monthly and yearly plans are subscriptions that renew automatically at the end of each period until you cancel them. The weekly plan is no longer sold; a weekly plan bought before renews every week until cancelled and is not a one-time week of access.",
+            `Scholar is also sold as an Exam Pass: one payment for 30 days ($${PASS_PRICES[30]} USD) or 90 days ($${PASS_PRICES[90]} USD) of Scholar, with your local price shown at checkout. It starts as soon as the payment goes through, ends on its own after those days and never renews.`,
+            "If you buy another Exam Pass while one is running, its days are added to the end. An Exam Pass is not sold while you have a plan that renews. If you start a monthly or yearly plan while a pass is running, the plan starts straight away and the days left on the pass are not added to it.",
+            "Scholar's AI allowance is 100 AI decks and notes a month on the monthly and yearly plans and the Exam Pass (25 a week on a weekly plan bought before), plus fair-use limits per hour on the other AI features. The current allowances are shown in the app, and we may change them to keep the Service working for everyone.",
             "We no longer sell 1-day or Lifetime plans. If you bought a Lifetime plan, it keeps giving you Scholar for as long as we run the Service, under these Terms. Any feature may change or be retired over time.",
             "Scholar belongs to the account it was bought for. It cannot be moved to another account, shared, or exchanged for cash.",
             "The Android app sells nothing. An account that already has Scholar has it in the app too.",
@@ -92,7 +94,8 @@ const sections = [
       <List
         items={[
           "Payments are taken by Dodo Payments, our merchant of record, under its own terms. We never see or store your full card number.",
-          "You can stop the renewal at any time from Settings. Scholar then stays on until the end of the period you have paid for, and no further charges are made.",
+          "You can stop the renewal of a monthly or yearly plan at any time from Settings. Scholar then stays on until the end of the period you have paid for, and no further charges are made.",
+          "An Exam Pass has nothing to cancel. When its days are over you are on the free plan, and your decks, notes and files stay.",
           "If a renewal payment fails, your plan is paused until the card is updated; the app shows how to update it.",
           "Someone else may pay for your Scholar through a payment link you send them. They pay, and Scholar is switched on for your account.",
           "No free trial is offered with a paid plan; Scholar starts as soon as the payment goes through.",
@@ -371,12 +374,13 @@ export default function TermsContent() {
       page="terms"
       title="Terms & Conditions"
       intro="These terms apply to everything FORKSAI offers: forksai.app, the study app, the Android app, the AI features and the Scholar plan."
-      version="14.2"
+      version="14.3"
       updated="December 12, 2026"
       changes={[
+        "New: the Exam Pass, one payment for 30 or 90 days of Scholar that never renews.",
         "Prices: Scholar is $7.99 a month or $19.99 a year in US dollars, with local prices at checkout. The weekly plan is no longer sold; weekly plans bought before keep renewing until cancelled.",
         "New: the affiliate program, the discount from an affiliate's link, and the separate Affiliate Program Terms.",
-        "The plans as they are sold today: the free plan and Scholar weekly, monthly or yearly. 1-day and Lifetime plans are no longer sold; Lifetime plans already bought keep working.",
+        "The plans as they are sold today: the free plan, Scholar monthly or yearly, and the Exam Pass. 1-day and Lifetime plans are no longer sold; Lifetime plans already bought keep working.",
         "New: invites and referral weeks, a friend paying for your plan, and gifted Scholar.",
         "New: the AI features as they work now, including Ask Miso staying on your files, and the limits on AI use.",
         "New: public decks, mock exam challenges, past papers, and the Android app beta.",
