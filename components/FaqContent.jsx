@@ -109,7 +109,7 @@ const categories = [
     faqs: [
       {
         q: "What revision modes does FORKSAI offer?",
-        a: "Reviews come first: each card is asked as a pick from four, a typed answer or a fill in the blank, and FSRS spaced repetition decides when it comes back. Beyond reviews there are Learn it (flip cards), Test yourself (a quiz round), Fill in the blanks, Swipe it, a round of only the cards you keep missing, a timed round against the clock, a focus timer and image occlusion for diagrams, and all of those are free. The AI ways to study are Miso the AI tutor, Explain Back, mock exams, mind maps and case studies. The free plan includes a small allowance of most of them (a few tutor and Explain Back cards a week, one mock exam a month, one mind map a week); Scholar opens them fully, and case studies are Scholar only.",
+        a: "Reviews come first: each card is asked as a pick from four, a typed answer or a fill in the blank, and FSRS spaced repetition decides when it comes back. Beyond reviews there are Learn it (flip cards), Test yourself (a quiz round), Fill in the blanks, Swipe it, a round of only the cards you keep missing, a timed round against the clock, a focus timer and image occlusion for diagrams, and all of those are free. The AI ways to study are Miso the AI tutor, Explain Back, mock exams, mind maps and case studies. The free plan includes one try of most of them (one card each with Miso the AI tutor and Explain Back, one mock exam and one mind map); Scholar opens them fully, and case studies are Scholar only.",
       },
       {
         q: "Which revision mode should I use?",

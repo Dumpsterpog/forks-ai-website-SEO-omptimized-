@@ -41,7 +41,9 @@ const MONO = "'JetBrains Mono', monospace";
 const INSTITUTIONS_LABEL = "1,800+";
 const COUNTRIES_LABEL = "100+";
 
-const EXAMS = ["JEE Main", "NEET UG", "USMLE Step 1", "MCAT", "A-levels", "GCSE", "Abitur", "Matura", "AP", "University finals"];
+// Led by university and medical exams (13 Dec 2026): the strip had opened with
+// JEE and NEET and the page read as school-only.
+const EXAMS = ["University finals", "USMLE Step 1", "MCAT", "NEET UG", "JEE Main", "A-levels", "SAT", "LSAT", "FE exam", "GCSE", "AP", "Abitur", "Matura"];
 
 const FEATURES = [
   { key: "flashcards", title: "AI flashcards", line: "From a PDF, slides, photos of notes or just a topic.", bg: LIME, ink: INK, img: "card_index_dividers" },
@@ -50,7 +52,7 @@ const FEATURES = [
   { key: "plan", title: "Exam plan", line: "Every card spread over the days you have left.", bg: INK, ink: "#fff", img: "spiral_calendar" },
 ];
 
-const FREE_ROWS = ["One AI flashcard deck every week", "Reviews that quiz you, with no limit", "A taste of the AI tutor and mock exams", "Past papers to sit, free"];
+const FREE_ROWS = ["One AI flashcard deck every week", "Reviews that quiz you, with no limit", "One mock exam, one mind map and one card Miso explains", "Past papers to sit, free"];
 const SCHOLAR_ROWS = ["100 AI decks and notes a month", "Miso teaches your own PDFs, with voice", "Mock exams, mind maps and case studies", "Miso explains every card you get wrong"];
 
 const yearlyMonth = (PRICES.yearly / 12).toFixed(2); // 19.99 a year is 1.67 a month
@@ -212,7 +214,7 @@ export default function LandingV2() {
           <h1 className="lv-h1">Never forget<br />what you study.</h1>
           {/* One short line under the headline, nothing to read through
               (8 Dec 2026): a sentence-long paragraph here went unread. */}
-          <p className="lv-sub">AI flashcards and a tutor, made from your notes</p>
+          <p className="lv-sub">AI flashcards and a tutor, made from your notes. For school, university and medicine.</p>
           <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start studying free</PillButton>
           <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
         </div>
