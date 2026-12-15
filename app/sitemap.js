@@ -27,7 +27,7 @@ const TOOL_PAGES = ALL_TOOLS.map((tool) => tool.href);
 // Same derivation as the tools: the comparison pages read out of the list that
 // already owns them, so adding one reaches its cross-link strip, the footers
 // and this file at once.
-const COMPARISON_PAGES = COMPARE_PAGES.map((page) => page.href);
+const COMPARISON_PAGES = COMPARE_PAGES;
 
 // The product pages drawn from lib/featurePages.js carry the day they were
 // last rewritten, so a recrawl is asked for when their content changes.
@@ -80,8 +80,8 @@ export default async function sitemap() {
       ...(FEATURE_PATHS.includes(p) ? { lastModified: FEATURE_ENTRIES[p].updated || REDESIGNED } : {}),
     })),
     // The comparisons, guides and answers carry the day their facts and
-    // prices were last checked (lib/comparisons.js COMPARE_CHECKED).
-    ...COMPARISON_PAGES.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: COMPARE_CHECKED })),
+    // prices were last checked (each page's own date, else COMPARE_CHECKED).
+    ...COMPARISON_PAGES.map((p) => ({ ...entry(p.href, { changeFrequency: "monthly", priority: 0.8 }), lastModified: p.updated || COMPARE_CHECKED })),
     ...GUIDE_PATHS.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: COMPARE_CHECKED })),
     { ...entry("/answers", { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED },
     ...ANSWER_SLUGS.map((s) => ({ ...entry(`/answers/${s}`, { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED })),
