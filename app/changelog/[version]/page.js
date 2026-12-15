@@ -27,6 +27,9 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: title },
     description,
+    // Kept for anyone with the link and for the changelog's own links, but out
+    // of search: /changelog is the page that answers "what's new in FORKSAI".
+    robots: { index: false, follow: true },
     alternates: { canonical: url, types: { "application/rss+xml": `${CHANGELOG_URL}/feed.xml` } },
     openGraph: { type: "article", siteName: "FORKSAI", title, description, url, ...(r.date ? { publishedTime: r.date } : {}), images: [{ url: "/body.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: ["/body.png"] },

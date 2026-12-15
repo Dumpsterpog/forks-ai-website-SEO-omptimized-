@@ -115,12 +115,9 @@ export default async function sitemap() {
       ...entry("/changelog", { changeFrequency: "weekly", priority: 0.6 }),
       ...(releases[0]?.date ? { lastModified: releases[0].date.slice(0, 10) } : {}),
     },
-    ...releases.map((r) => ({
-      url: `${BASE_URL}/changelog/${r.slug}`,
-      ...(r.date ? { lastModified: r.date.slice(0, 10) } : {}),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    })),
+    // The single release pages are left out (15 Dec 2026): 60-odd short
+    // pages about one version each answer no search, and they took crawl
+    // from the pages meant to rank. /changelog lists every release.
     entry("/flashcard-decks", { changeFrequency: "weekly", priority: 0.7 }),
     ...decks.filter((d) => deckIndexable(d, decks)).map((d) => ({
       url: `${BASE_URL}/flashcard-decks/${d.slug}`,

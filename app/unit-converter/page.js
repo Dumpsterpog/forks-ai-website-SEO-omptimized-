@@ -1,3 +1,4 @@
+import { OFF_TOPIC_ROBOTS } from "@/lib/offTopicTools";
 import UnitConverterContent from "./UnitConverterContent";
 import { calcToolJsonLd, jsonLdHtml } from "@/lib/calcToolsList";
 import { UNIT_CONVERTER_FAQS } from "@/lib/calcToolsFaqs";
@@ -9,6 +10,8 @@ export const metadata = {
   title: { absolute: "Unit Converter: Length, Weight, Temperature, Area | FORKSAI" },
   description:
     "Free unit converter for length, weight, temperature and area. Exact conversion factors, Celsius to Fahrenheit to Kelvin done properly, and every unit in the category shown at once.",
+  // A general calculator, not a study page: out of search (lib/offTopicTools.js).
+  robots: OFF_TOPIC_ROBOTS,
   alternates: {
     canonical: "https://forksai.app/unit-converter",
   },

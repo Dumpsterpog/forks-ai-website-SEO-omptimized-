@@ -1,3 +1,4 @@
+import { OFF_TOPIC_ROBOTS } from "@/lib/offTopicTools";
 import AgeCalculatorContent from "./AgeCalculatorContent";
 import { calcToolJsonLd, jsonLdHtml } from "@/lib/calcToolsList";
 import { AGE_FAQS } from "@/lib/calcToolsFaqs";
@@ -9,6 +10,8 @@ export const metadata = {
   title: { absolute: "Age Calculator: Exact Age in Years, Months, Days | FORKSAI" },
   description:
     "Free age calculator. Get your exact age in years, months and days on today or any date, plus total days and weeks and a countdown to your next birthday. Leap years handled correctly.",
+  // A general calculator, not a study page: out of search (lib/offTopicTools.js).
+  robots: OFF_TOPIC_ROBOTS,
   alternates: {
     canonical: "https://forksai.app/age-calculator",
   },
