@@ -16,10 +16,14 @@ const mnSans = DM_Sans({ variable: "--font-mn-sans", subsets: ["latin"], display
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 import { organizationJsonLd } from "@/lib/forksaiFacts";
 
+// "AI study app" leads (15 Dec 2026): the old title named flashcards and the
+// tutor but never the category students search for ("ai study app", "ai study
+// tool"), and the home page is the one page strong enough to rank for it. The
+// H1 stays "Never forget what you study."
 const TITLE =
-  "FORKSAI: Free AI Flashcards and an AI Tutor for Your Own PDFs";
+  "FORKSAI: AI Study App for Flashcards, Tutoring and Exams";
 const DESCRIPTION =
-  "Free AI flashcards from your PDFs, notes and slides, spaced repetition that quizzes every card, an AI tutor that teaches your PDF, and past papers. A Quizlet alternative that builds the deck for you.";
+  "An AI study app built on your own PDFs and slides: it writes the flashcards, an AI tutor teaches each chapter, then mock exams test you. Free to start.";
 const OG_DESCRIPTION =
   "The Quizlet alternative that builds your deck for you. Turn a PDF, notes, slides or photos of pages into AI flashcards, review them with spaced repetition that quizzes each card, and have Miso, the AI tutor, teach your PDF on a whiteboard.";
 
