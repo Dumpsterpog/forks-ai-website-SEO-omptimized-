@@ -31,7 +31,6 @@ const ALL_POSTS = [
   { title: "How to make Anki cards that actually work", link: "/blog/how-to-make-anki-cards", category: "Study Science" },
   { title: "How to prepare for any exam in 2 weeks", link: "/blog/exam-prep", category: "Exam Tips" },
   { title: "Why your study schedule keeps falling apart", link: "/blog/study-schedule", category: "Productivity" },
-  { title: "The best Quizlet alternative for students who want less busywork", link: "/blog/quizlet-alternative", category: "AI Tools" },
   { title: "The best Anki alternative for students who don't want to fight the interface", link: "/blog/anki-alternative", category: "AI Tools" },
 ];
 

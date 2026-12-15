@@ -14,7 +14,7 @@ const page = {
   sections: [
     { id: "all", h2: "Every comparison", blocks: [{ cards: COMPARE_HUB.map((c) => ({ title: c.name, href: c.href, body: c.line })) }] },
     { id: "guides", h2: "Guides across many tools", blocks: [{ cards: [
-      { title: "Best AI study tools for university students", href: "/best-ai-study-tools", body: "FORKSAI, NotebookLM, ChatGPT, Quizlet, Anki, Gizmo, Knowt and more, by what each is best at." },
+      { title: "Best AI study tools", href: "/best-ai-study-tools", body: "Twelve tools sorted by job: understanding a chapter, remembering it and practising the exam, with prices." },
       { title: "Best AI flashcard generators", href: "/best-ai-flashcard-generators", body: "Which ones read PDFs, slides and handwriting, which let you check the cards, and what they cost." },
       { title: "Best AI tools for medical students", href: "/ai-tools-for-medical-students", body: "Spaced repetition decks, question banks and AI for lecture material." },
       { title: "Best AI tools for exam preparation", href: "/ai-exam-preparation-tools", body: "Past papers, mock exams, tutors and revision planning." },

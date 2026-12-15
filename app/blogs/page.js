@@ -35,7 +35,6 @@ const POSTS = [
   { title: "How to prepare for any exam in 2 weeks", url: "/blog/exam-prep" },
   { title: "Why your study schedule keeps falling apart", url: "/blog/study-schedule" },
   { title: "FSRS vs SM-2: the algorithm upgrade that actually matters", url: "/blog/fsrs-vs-sm2" },
-  { title: "The best Quizlet alternative for students who want less busywork", url: "/blog/quizlet-alternative" },
   { title: "The best Anki alternative for students who don't want to fight the interface", url: "/blog/anki-alternative" },
   { title: "How to make Anki cards that actually work", url: "/blog/how-to-make-anki-cards" },
 ];

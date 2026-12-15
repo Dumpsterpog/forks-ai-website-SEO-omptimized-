@@ -68,8 +68,8 @@ const nextConfig = {
   // Blog posts taken down in the summer, still in Google's crawl ("Crawled,
   // currently not indexed" in Search Console). Each goes to the page that now
   // answers the same search, so what they earned is not lost.
-  { "source": "/blog/knowt-alternative", "destination": "/blog/quizlet-alternative", "permanent": true },
-  { "source": "/blog/studyblue-alternative", "destination": "/blog/quizlet-alternative", "permanent": true },
+  { "source": "/blog/knowt-alternative", "destination": "/quizlet-alternative", "permanent": true },
+  { "source": "/blog/studyblue-alternative", "destination": "/quizlet-alternative", "permanent": true },
   { "source": "/blog/chegg-alternative", "destination": "/ai-study-tools", "permanent": true },
   { "source": "/blog/nursing-flashcards-app", "destination": "/blog/ai-study-tool-nursing-students", "permanent": true },
   { "source": "/blog/nclex-flashcards-ai", "destination": "/blog/ai-study-tool-nursing-students", "permanent": true },
@@ -92,7 +92,9 @@ const nextConfig = {
   { "source": "/blog/how-to-focus-while-studying", "destination": "/pomodoro-timer", "permanent": true },
   { "source": "/pomodoro-mode", "destination": "/pomodoro-timer", "permanent": true },
   { "source": "/blog/study-tips-for-college", "destination": "/blog/study-schedule", "permanent": true },
-  { "source": "/blog/anki-vs-quizlet", "destination": "/blog/quizlet-alternative", "permanent": true },
+  { "source": "/blog/anki-vs-quizlet", "destination": "/quizlet-alternative", "permanent": true },
+  // The short Quizlet post grew into the full list of alternatives (15 Dec 2026).
+  { "source": "/blog/quizlet-alternative", "destination": "/quizlet-alternative", "permanent": true },
   { "source": "/blog/pharmacology-flashcards-app", "destination": "/blog/best-flashcard-app-medical-school", "permanent": true },
   { "source": "/blog/flashcards-for-engineering-students", "destination": "/for/university-students", "permanent": true },
   { "source": "/blog/bar-exam-flashcards", "destination": "/flashcards", "permanent": true },

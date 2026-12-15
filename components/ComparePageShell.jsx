@@ -158,8 +158,8 @@ export function CompareCrossLinks({ current }) {
           the Anki alternative writeup
         </Link>
         ,{" "}
-        <Link href="/blog/quizlet-alternative" className="font-bold text-[#111] underline underline-offset-2">
-          the Quizlet one
+        <Link href="/quizlet-alternative" className="font-bold text-[#111] underline underline-offset-2">
+          the Quizlet alternatives compared
         </Link>
         , and{" "}
         <Link href="/blog/fsrs-vs-sm2" className="font-bold text-[#111] underline underline-offset-2">
