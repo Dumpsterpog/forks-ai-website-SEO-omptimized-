@@ -74,15 +74,6 @@ const BLOGS = [
     readTime: "9 min",
   },
   {
-    title: "The best Quizlet alternative for students who want less busywork",
-    desc: "Quizlet still works, but manual card creation and paywalled features send students looking elsewhere. Here is what a real alternative should do.",
-    link: "/blog/quizlet-alternative",
-    category: "AI Tools",
-    author: "The FORKSAI team",
-    date: "July 2026",
-    readTime: "6 min",
-  },
-  {
     title: "The best Anki alternative for students who don't want to fight the interface",
     desc: "Anki's algorithm is excellent, but building and maintaining decks by hand is not. Here is how to keep the science without the setup.",
     link: "/blog/anki-alternative",

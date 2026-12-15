@@ -655,7 +655,7 @@ export default function GizmoLanding() {
                 ["Study Tools", "/ai-study-tools"],
                 ["Manual Flashcards", "/flashcards"],
                 ["AI Podcasts", "/blog/ai-podcasts"],
-                ["Import from Quizlet", "/blog/quizlet-alternative"],
+                ["Quizlet alternatives", "/quizlet-alternative"],
                 ["Spaced Repetition", "/blog/spaced-repetition"],
                 ["Study modes", "/blog/study-modes"],
                 ["Import from Anki", "/blog/anki-alternative"],

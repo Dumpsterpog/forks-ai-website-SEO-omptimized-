@@ -4,7 +4,7 @@ import { TOOLS_HUB } from "@/lib/studentTools";
 import { ALL_TOOLS } from "@/app/tools/toolGroups";
 import { COMPARE_PAGES } from "@/lib/comparePages";
 import { COMPARE_CHECKED } from "@/lib/comparisons";
-import { GUIDE_PATHS } from "@/lib/guides";
+import { GUIDES, GUIDE_PATHS } from "@/lib/guides";
 import { ANSWER_SLUGS } from "@/lib/answers";
 import { DOCS_UPDATED } from "@/lib/docsContent";
 import { FEATURE_PAGES as FEATURE_ENTRIES, FEATURE_PATHS } from "@/lib/featurePages";
@@ -42,7 +42,6 @@ const BLOG_POSTS = [
   "/blog/exam-prep",
   "/blog/study-schedule",
   "/blog/fsrs-vs-sm2",
-  "/blog/quizlet-alternative",
   "/blog/anki-alternative",
   "/blog/how-to-make-anki-cards",
 ];
@@ -82,7 +81,7 @@ export default async function sitemap() {
     // The comparisons, guides and answers carry the day their facts and
     // prices were last checked (each page's own date, else COMPARE_CHECKED).
     ...COMPARISON_PAGES.map((p) => ({ ...entry(p.href, { changeFrequency: "monthly", priority: 0.8 }), lastModified: p.updated || COMPARE_CHECKED })),
-    ...GUIDE_PATHS.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: COMPARE_CHECKED })),
+    ...GUIDE_PATHS.map((p) => ({ ...entry(p, { changeFrequency: "monthly", priority: 0.8 }), lastModified: GUIDES[p].updated || COMPARE_CHECKED })),
     { ...entry("/answers", { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED },
     ...ANSWER_SLUGS.map((s) => ({ ...entry(`/answers/${s}`, { changeFrequency: "monthly", priority: 0.7 }), lastModified: COMPARE_CHECKED })),
     { ...entry("/about", { changeFrequency: "monthly", priority: 0.8 }), lastModified: DOCS_UPDATED },
