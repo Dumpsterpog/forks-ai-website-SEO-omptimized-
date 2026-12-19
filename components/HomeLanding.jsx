@@ -242,8 +242,8 @@ export default function GizmoLanding() {
   // Same handoff the live landing page uses: neither button authenticates in
   // place, both send the visitor to dashboard.forksai.app, which signs them in
   // as late as possible in its own onboarding flow.
-  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard(); };
-  const goLogin  = (location) => { trackSignupClick(location, "login"); goToDashboard(); };
+  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard({ signin: "signup" }); };
+  const goLogin  = (location) => { trackSignupClick(location, "login"); goToDashboard({ signin: "login" }); };
   const dismissEarnPrompt = () => {
     localStorage.setItem("forksai_earn_prompt_v1", "1");
     setShowEarnPrompt(false);

@@ -37,7 +37,7 @@ export default function SiteNav({ where = "nav" }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (action) => { trackSignupClick(where, action); goToDashboard({ entry: where }); };
+  const go = (action) => { trackSignupClick(where, action); goToDashboard({ entry: where, signin: action === "login" ? "login" : "signup" }); };
 
   return (
     <div className="sx-navwrap">

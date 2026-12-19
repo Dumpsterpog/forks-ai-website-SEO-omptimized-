@@ -16,7 +16,6 @@ import { trackSignupClick } from "@/lib/track";
 import { PRICES } from "@/lib/pricing";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
 import HeroCanvas from "@/components/HeroCanvas";
-import FeaturedBadges from "@/components/FeaturedBadges";
 import AndroidBetaHero from "@/components/AndroidBetaHero";
 import Miso from "@/components/maintenance/Miso";
 import TutorBoardDemo from "@/components/landing/TutorBoardDemo";
@@ -138,8 +137,8 @@ export default function LandingV2() {
 
   // Neither button signs in here: both hand over to dashboard.forksai.app,
   // whose onboarding asks for sign-in as late as it can.
-  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard({ entry: `home_${location}` }); };
-  const goLogin = (location) => { trackSignupClick(location, "login"); goToDashboard({ entry: `home_${location}` }); };
+  const goSignup = (location) => { trackSignupClick(location, "signup"); goToDashboard({ entry: `home_${location}`, signin: "signup" }); };
+  const goLogin = (location) => { trackSignupClick(location, "login"); goToDashboard({ entry: `home_${location}`, signin: "login" }); };
   const dismissEarnPrompt = () => {
     try { localStorage.setItem("forksai_earn_prompt_v1", "1"); } catch { /* private mode */ }
     setShowEarnPrompt(false);
@@ -216,7 +215,10 @@ export default function LandingV2() {
               (8 Dec 2026): a sentence-long paragraph here went unread. */}
           <p className="lv-sub">AI flashcards and a tutor, made from your notes. For school, university and medicine.</p>
           <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start studying free</PillButton>
-          <FeaturedBadges className="lv-featured" style={{ justifyContent: "center", marginTop: 6, maxWidth: 900 }} />
+          {/* One quiet line, not a row of badges (20 Dec 2026): the five
+              "Featured on" badges pulled the eye off the button, and they are
+              in the footer. */}
+          <p className="lv-note">Free to start. No card needed.</p>
         </div>
 
         {/* The product: a screenshot of today's dashboard (25 Nov 2026) until the
@@ -326,7 +328,7 @@ export default function LandingV2() {
         section[id], #free-tools { scroll-margin-top: 84px; }
         .lv-sec { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
         .lv-sub { margin: -6px 0 0; max-width: 640px; font-family: ${FONT}; font-weight: 500; font-size: clamp(17px, 2vw, 21px); line-height: 1.45; color: ${SOFT}; text-wrap: balance; }
-        @media (max-width: 640px) { .lv-featured { gap: 8px !important; zoom: 0.85; } }
+        .lv-note { margin: -10px 0 0; font-family: ${FONT}; font-weight: 500; font-size: 15px; color: ${SOFT}; }
         .lv-h1 { margin: 0; font-family: ${FONT}; font-weight: 900; font-size: clamp(46px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.05em; color: ${INK}; }
         .lv-h2 { margin: 0; font-family: ${FONT}; font-weight: 800; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-align: center; color: ${INK}; }
         .lv-navlink { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${MUTED}; text-decoration: none; padding: 8px 0; transition: color .2s; }
@@ -379,9 +381,6 @@ export default function LandingV2() {
              led to the same sign-up, and pushed the bar to two dark pills. */
           .lv-create { display: none !important; }
           .lv-getstarted { padding: 0 14px; font-size: 15px; }
-          /* The product picture straight under the button on a phone; the
-             badges took the rest of the first screen. */
-          .lv-featured { display: none !important; }
         }
       `}</style>
     </div>
