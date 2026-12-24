@@ -77,7 +77,7 @@ const page = {
           ["Photos of a question", "Not included", "20 a day, up to 5 photos each"],
           ["Files at once", "1", "Up to 5"],
           ["/quiz, /find, /plan, /exam, /stats, /review", "Unlimited", "Unlimited"],
-          ["Flashcards made in the chat", "Your free AI deck each week", "Same as AI Flashcards"],
+          ["Flashcards made in the chat", "Your one free AI deck", "Same as AI Flashcards"],
           ["Notes made in the chat", "Your one free set of AI notes", "Same as AI Notes"],
           ["Full lessons from /teach", "Your free AI tutor minute", "Every lesson, with voice"],
         ],

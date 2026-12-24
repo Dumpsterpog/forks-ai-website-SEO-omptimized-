@@ -41,7 +41,7 @@ export default function StudentAudiencePage({ audience }) {
           <h1 className="sx-h1" style={{ fontSize: "clamp(40px, 6.4vw, 78px)" }}>{audience.title}</h1>
           <p className="sx-lead">{audience.intro}</p>
           <CtaButton where={`${where}_hero`}>Make your first deck free</CtaButton>
-          <span className="sx-note" style={{ marginTop: -6 }}>One free AI deck every week, unlimited decks of your own, and every non-AI study mode.</span>
+          <span className="sx-note" style={{ marginTop: -6 }}>One free AI deck, unlimited decks of your own, and every non-AI study mode.</span>
         </section>
 
         <article className="sx-sec sx-narrow sx-prose" style={{ marginTop: 70 }}>

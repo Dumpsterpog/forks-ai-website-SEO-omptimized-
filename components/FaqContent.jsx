@@ -21,7 +21,7 @@ const categories = [
       },
       {
         q: "Is FORKSAI free to use?",
-        a: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck every week (up to 20 cards each), one set of AI notes, unlimited manual flashcard creation, every non-AI study mode with FSRS spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. The free AI deck renews every week, and Premium is what you buy when you want to generate more than that.",
+        a: "Yes - FORKSAI has a permanent free tier. It includes one AI-generated flashcard deck (up to 20 cards), one set of AI notes, unlimited manual flashcard creation, every non-AI study mode with FSRS spaced repetition, 2 Quick Study sessions a week, the full study dashboard (timer, goals, streak, heatmap), and achievement tracking. Scholar is what you buy when you want to generate more than that.",
       },
       {
         q: "What does Premium include?",

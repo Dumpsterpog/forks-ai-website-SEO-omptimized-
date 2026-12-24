@@ -51,7 +51,7 @@ const FEATURES = [
   { key: "plan", title: "Exam plan", line: "Every card spread over the days you have left.", bg: INK, ink: "#fff", img: "spiral_calendar" },
 ];
 
-const FREE_ROWS = ["One AI flashcard deck every week", "Reviews that quiz you, with no limit", "One mock exam, one mind map and one card Miso explains", "Past papers to sit, free"];
+const FREE_ROWS = ["One AI flashcard deck", "Reviews that quiz you, with no limit", "One mock exam, one mind map and one card Miso explains", "Past papers to sit, free"];
 const SCHOLAR_ROWS = ["100 AI decks and notes a month", "Miso teaches your own PDFs, with voice", "Mock exams, mind maps and case studies", "Miso explains every card you get wrong"];
 
 const yearlyMonth = (PRICES.yearly / 12).toFixed(2); // 19.99 a year is 1.67 a month
@@ -210,7 +210,7 @@ export default function LandingV2() {
             Become a FORKSAI affiliate
             <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" />
           </a>
-          <h1 className="lv-h1">Never forget<br />what you study.</h1>
+          <h1 className="lv-h1">Tool that actually<br />helps you learn.</h1>
           {/* One short line under the headline, nothing to read through
               (8 Dec 2026): a sentence-long paragraph here went unread. */}
           <p className="lv-sub">AI flashcards and a tutor, made from your notes. For school, university and medicine.</p>
@@ -219,6 +219,16 @@ export default function LandingV2() {
               "Featured on" badges pulled the eye off the button, and they are
               in the footer. */}
           <p className="lv-note">Free to start. No card needed.</p>
+          {/* Who it's for, moved up from its own section under the screenshot
+              (21 Dec 2026): real reach and the exams, right under the button. */}
+          <div className="lv-reach">
+            <p className="lv-reach-line">
+              Students at <strong>{INSTITUTIONS_LABEL} institutions</strong> in <strong>{COUNTRIES_LABEL} countries</strong> study for
+            </p>
+            <div className="lv-reach-chips">
+              {EXAMS.map((e) => <span key={e} className="lv-chip">{e}</span>)}
+            </div>
+          </div>
         </div>
 
         {/* The product: a screenshot of today's dashboard (25 Nov 2026) until the
@@ -230,16 +240,6 @@ export default function LandingV2() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/hero-dashboard.webp" width={2000} height={1250} alt="The FORKSAI dashboard: today's review with cards due, the daily goal and the study streak, Miso's tip about the exam, and the plan for today" fetchPriority="high" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
-        </div>
-      </section>
-
-      {/* WHO IT'S FOR: real reach, then the exams students tell us they sit */}
-      <section className="lv-sec" style={{ marginTop: 40, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, textAlign: "center" }}>
-        <p style={{ margin: 0, fontSize: 18, color: MUTED }}>
-          Students at <strong style={{ color: INK, fontWeight: 800 }}>{INSTITUTIONS_LABEL} institutions</strong> in <strong style={{ color: INK, fontWeight: 800 }}>{COUNTRIES_LABEL} countries</strong> study for
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, maxWidth: 960 }}>
-          {EXAMS.map((e) => <span key={e} className="lv-chip">{e}</span>)}
         </div>
       </section>
 
@@ -349,7 +349,12 @@ export default function LandingV2() {
         .lv-pill-dark:hover { background: #2A1450; }
         .lv-pill-light { background: #fff; color: ${INK}; }
         .lv-pill-light:hover { background: #F3F0FA; }
-        .lv-chip { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: #fff; border: 2px solid ${LINE}; font-weight: 600; font-size: 16px; }
+        .lv-chip { display: inline-flex; align-items: center; height: 36px; padding: 0 15px; border-radius: 999px; background: #fff; border: 1.5px solid ${LINE}; font-weight: 600; font-size: 14.5px; color: ${INK}; }
+        .lv-reach { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 18px; }
+        .lv-reach-line { margin: 0; font-size: 16px; color: ${MUTED}; }
+        .lv-reach-line strong { color: ${INK}; font-weight: 800; }
+        .lv-reach-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 820px; }
+        @media (max-width: 640px) { .lv-reach-line { font-size: 14.5px; } .lv-chip { height: 32px; padding: 0 12px; font-size: 13.5px; } }
         .lv-feat { flex: 0 0 290px; height: 400px; border-radius: 32px; padding: 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; border: 0; cursor: pointer; text-align: left; font-family: ${FONT}; transition: filter .2s; }
         .lv-feat:hover { filter: brightness(0.97); }
         .lv-feat img { position: absolute; right: -18px; bottom: -18px; width: 210px; height: 210px; }

@@ -555,7 +555,7 @@ export default function GizmoLanding() {
 
               <div style={{ display: "flex", flexDirection: "column", gap: 11, marginBottom: 28 }}>
                 {[
-                  "1 AI-generated deck every week",
+                  "1 AI-generated deck",
                   "1 set of AI notes",
                   "Unlimited manual decks and folders",
                   "7 of the 12 study modes, including FSRS-5 spaced repetition",

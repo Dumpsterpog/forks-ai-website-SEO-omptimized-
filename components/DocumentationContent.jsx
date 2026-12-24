@@ -61,7 +61,7 @@ const sections = [
       "Open any deck and choose a revision mode. The study timer can be started independently from the timer panel on the dashboard.",
       "### 5. Track your progress",
       "Check the heatmap and stats on your dashboard to see how consistent you are being. Achievements unlock automatically as you hit milestones.",
-      { type: "note", text: "The free plan covers one AI-generated deck a week, unlimited manual decks, and the 7 classic revision modes. Generating more decks, the PDF Summarizer, and the Quiz Generator need an active subscription. You can upgrade anytime from the dashboard." },
+      { type: "note", text: "The free plan covers one AI-generated deck, unlimited manual decks, and the 7 classic revision modes. Generating more decks, the PDF Summarizer, and the Quiz Generator need an active subscription. You can upgrade anytime from the dashboard." },
     ],
   },
   {
@@ -269,7 +269,7 @@ const sections = [
     content: [
       "FORKSAI has a permanent free tier and an optional Premium subscription. The free tier is not a trial - it is a full, usable version of the platform. Premium is for people who want to keep generating with AI.",
       "### Free plan includes",
-      "One AI-generated flashcard deck every week - upload a PDF or paste text and get a deck of up to 20 cards. The next free deck is ready seven days after the last.",
+      "One AI-generated flashcard deck - upload a PDF or paste text and get a deck of up to 20 cards.",
       "Manual flashcard creation - create and edit decks by writing your own cards, with no limit on decks or cards.",
       "The 7 classic revision modes and FSRS spaced repetition - study any deck as often as you like.",
       "Full study dashboard - timer, goals, streak tracking, activity heatmap, and study statistics.",

@@ -19,7 +19,7 @@ import { organizationJsonLd } from "@/lib/forksaiFacts";
 // "AI study app" leads (15 Dec 2026): the old title named flashcards and the
 // tutor but never the category students search for ("ai study app", "ai study
 // tool"), and the home page is the one page strong enough to rank for it. The
-// H1 stays "Never forget what you study."
+// H1 is "Tool that actually helps you learn." (21 Dec 2026).
 const TITLE =
   "FORKSAI: AI Study App for Flashcards, Tutoring and Exams";
 const DESCRIPTION =
