@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { INK, LIME, LILAC, MINT, LINE, MUTED, SOFT, MONO, FONT } from "@/components/site/theme";
+import { INK, LIME, LILAC, MINT, LINE, MUTED, PAGE, SOFT, MONO, FONT } from "@/components/site/theme";
 import { groupChanges, releaseDate, changeSummary } from "@/lib/changelogs";
 import { CHANGELOG_SHOTS } from "@/lib/changelogShots";
 
@@ -13,12 +12,37 @@ export function KindTag({ kind, children }) {
   return <span className="cl-tag" style={{ background: KIND_BG[kind] || LINE }}>{children}</span>;
 }
 
-// One release. `linkTitle` makes the title a link to the release's own page
-// (on the index); the release page shows it as its heading instead.
-export function ReleaseEntry({ release: r, latest, linkTitle, as: Heading = "h2" }) {
-  const date = releaseDate(r, { day: "numeric", month: "short", year: "numeric" });
+function Shot({ shot: s, wide, eager, caption = true }) {
   return (
-    <article className="cl-entry" id={r.slug} aria-labelledby={`t-${r.slug}`}>
+    <figure className={`cl-shot${wide ? " cl-shot-wide" : ""}`}>
+      <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+      {caption && <figcaption>{s.caption}</figcaption>}
+    </figure>
+  );
+}
+
+function Changes({ release: r }) {
+  return groupChanges(r).map((g) => (
+    <section key={g.id} className="cl-group" aria-label={`${g.label} in v${r.version}`}>
+      <h3><KindTag kind={g.id}>{g.label}</KindTag></h3>
+      <ul className="cl-changes">
+        {g.items.map((c, i) => <li key={i}>{c.text}</li>)}
+      </ul>
+    </section>
+  ));
+}
+
+// One release. `preview` is the changelog page's short version: the first
+// picture or the first few changes, fading out, and More, which opens the
+// release's own page in a new tab. The rest of its text is still in the page,
+// cut off by the box, because /changelog is the page search engines keep (the
+// release pages are noindex).
+export function ReleaseEntry({ release: r, latest, preview, as: Heading = "h2" }) {
+  const date = releaseDate(r, { day: "numeric", month: "short", year: "numeric" });
+  const shots = CHANGELOG_SHOTS[r.version] || [];
+  const page = { href: `/changelog/${r.slug}`, target: "_blank", rel: "noopener" };
+  return (
+    <article className={`cl-entry${preview ? " cl-entry-short" : ""}`} id={r.slug} aria-labelledby={`t-${r.slug}`}>
       <div className="cl-side">
         <div className="cl-side-in">
           <span className={`cl-ver${latest ? " cl-ver-lime" : ""}`}>v{r.version}</span>
@@ -28,28 +52,24 @@ export function ReleaseEntry({ release: r, latest, linkTitle, as: Heading = "h2"
       </div>
       <div className="cl-main">
         <Heading id={`t-${r.slug}`} className="cl-title">
-          {linkTitle ? <Link href={`/changelog/${r.slug}`} prefetch={false}>{r.title}</Link> : r.title}
+          {preview ? <a {...page}>{r.title}</a> : r.title}
         </Heading>
         <p className="cl-summary">{changeSummary(r)}</p>
-        {CHANGELOG_SHOTS[r.version] && (
-          <div className="cl-shots">
-            {CHANGELOG_SHOTS[r.version].map((s, i) => (
-              <figure key={s.src} className={`cl-shot${i === 0 ? " cl-shot-wide" : ""}`}>
-                <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading={latest ? "eager" : "lazy"} decoding="async" />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        {preview ? (
+          <>
+            <div className={`cl-peek${shots.length ? " cl-peek-shot" : ""}`}>
+              {shots.length > 0 && <Shot shot={shots[0]} wide eager={latest} caption={false} />}
+              <Changes release={r} />
+              <a {...page} className="cl-peek-link" tabIndex={-1} aria-hidden="true" />
+            </div>
+            <a {...page} className="cl-more" aria-label={`More about v${r.version}, opens in a new tab`}>More</a>
+          </>
+        ) : (
+          <>
+            {shots.length > 0 && <div className="cl-shots">{shots.map((s, i) => <Shot key={s.src} shot={s} wide={i === 0} eager={latest} />)}</div>}
+            <Changes release={r} />
+          </>
         )}
-        {groupChanges(r).map((g) => (
-          <section key={g.id} className="cl-group" aria-label={`${g.label} in v${r.version}`}>
-            <h3><KindTag kind={g.id}>{g.label}</KindTag></h3>
-            <ul className="cl-changes">
-              {g.items.map((c, i) => <li key={i}>{c.text}</li>)}
-            </ul>
-          </section>
-        ))}
-        {linkTitle && <Link href={`/changelog/${r.slug}`} prefetch={false} className="cl-permalink">Link to v{r.version}</Link>}
       </div>
     </article>
   );
@@ -98,9 +118,20 @@ export function ChangelogStyles() {
       .cl-permalink { display: inline-block; margin-top: 26px; font-family: ${MONO}; font-size: 13px; font-weight: 700; color: ${MUTED}; text-decoration: underline; text-underline-offset: 3px; transition: color .15s; }
       .cl-permalink:hover { color: ${INK}; }
 
+      .cl-entry-short { padding: 32px 0 34px; }
+      .cl-entry-short .cl-side-in { position: static; }
+      /* The fade sits at a fixed depth, so a release short enough to fit whole has none. */
+      .cl-peek { --deep: 190px; position: relative; max-height: var(--deep); overflow: hidden; overflow: clip; margin-top: 18px; }
+      .cl-peek-shot { --deep: 270px; }
+      .cl-peek::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--deep) - 110px); height: 110px; background: linear-gradient(to bottom, ${PAGE}00, ${PAGE}); pointer-events: none; }
+      .cl-peek .cl-group:first-child { margin-top: 0; }
+      .cl-peek-link { position: absolute; inset: 0; }
+      .cl-more { display: inline-block; margin-top: 8px; margin-left: -10px; padding: 5px 10px; border-radius: 8px; font-family: ${FONT}; font-size: 16px; font-weight: 800; color: ${INK}; text-decoration: underline; text-underline-offset: 4px; transition: background .15s; }
+      .cl-more:hover, .cl-peek:hover + .cl-more { background: ${LIME}; }
+
       .cl-toc { display: none; }
       @media (min-width: 1100px) {
-        .cl-toc { display: block; position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; }
+        .cl-toc { display: block; position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: ${LINE} transparent; }
       }
       .cl-toc-label { margin: 0 0 12px; font-family: ${MONO}; font-size: 12px; font-weight: 800; color: ${MUTED}; }
       .cl-toc-month { margin: 16px 0 6px; font-size: 13px; font-weight: 800; color: ${INK}; }
@@ -117,6 +148,8 @@ export function ChangelogStyles() {
 
       @media (max-width: 760px) {
         .cl-entry { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 34px 0 38px; }
+        .cl-peek { --deep: 170px; }
+        .cl-peek-shot { --deep: 180px; }
         .cl-side-in { position: static; flex-direction: row; align-items: center; flex-wrap: wrap; }
         .cl-nav { grid-template-columns: 1fr; }
       }
