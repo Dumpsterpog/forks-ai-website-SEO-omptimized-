@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { INK, LIME, LILAC, MINT, LINE, MUTED, SOFT, MONO, FONT } from "@/components/site/theme";
 import { groupChanges, releaseDate, changeSummary } from "@/lib/changelogs";
+import { CHANGELOG_SHOTS } from "@/lib/changelogShots";
 
 // The /changelog pages' own parts, laid out like a docs changelog: each release
 // is a row with its version and date on the left (held in place while the
@@ -30,6 +31,16 @@ export function ReleaseEntry({ release: r, latest, linkTitle, as: Heading = "h2"
           {linkTitle ? <Link href={`/changelog/${r.slug}`} prefetch={false}>{r.title}</Link> : r.title}
         </Heading>
         <p className="cl-summary">{changeSummary(r)}</p>
+        {CHANGELOG_SHOTS[r.version] && (
+          <div className="cl-shots">
+            {CHANGELOG_SHOTS[r.version].map((s, i) => (
+              <figure key={s.src} className={`cl-shot${i === 0 ? " cl-shot-wide" : ""}`}>
+                <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading={latest ? "eager" : "lazy"} decoding="async" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {groupChanges(r).map((g) => (
           <section key={g.id} className="cl-group" aria-label={`${g.label} in v${r.version}`}>
             <h3><KindTag kind={g.id}>{g.label}</KindTag></h3>
@@ -73,6 +84,11 @@ export function ChangelogStyles() {
       .cl-title a { text-decoration: none; color: ${INK}; transition: color .15s; }
       .cl-title a:hover { color: #5B4A7A; }
       .cl-summary { margin: 8px 0 0; font-family: ${MONO}; font-size: 13.5px; font-weight: 700; color: ${MUTED}; }
+      .cl-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 26px; }
+      .cl-shot { margin: 0; }
+      .cl-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid ${LINE}; background: ${LINE}; }
+      .cl-shot figcaption { margin-top: 10px; font-family: ${MONO}; font-size: 13px; font-weight: 700; color: ${MUTED}; }
+      @media (min-width: 900px) { .cl-shot:not(.cl-shot-wide) { max-width: 78%; } }
       .cl-group { margin-top: 26px; }
       .cl-group h3 { margin: 0 0 10px; }
       .cl-tag { display: inline-block; font-family: ${FONT}; font-size: 13px; font-weight: 800; color: ${INK}; border-radius: 6px; padding: 3px 10px; }
