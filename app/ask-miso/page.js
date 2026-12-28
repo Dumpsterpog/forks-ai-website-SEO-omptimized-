@@ -79,7 +79,7 @@ const page = {
           ["/quiz, /find, /plan, /exam, /stats, /review", "Unlimited", "Unlimited"],
           ["Flashcards made in the chat", "Your one free AI deck", "Same as AI Flashcards"],
           ["Notes made in the chat", "Your one free set of AI notes", "Same as AI Notes"],
-          ["Full lessons from /teach", "Your free AI tutor minute", "Every lesson, with voice"],
+          ["Full lessons from /teach", "With Scholar", "Every lesson, with voice"],
         ],
       } },
       "Questions reset at midnight. A photo question is also one of the day's questions. Making cards and notes in the chat uses the same allowance as the AI Flashcards and AI Notes pages, not an extra one.",

@@ -63,7 +63,7 @@ export default function Page() {
 
         <h3 className={H}>When a rewrite is not enough</h3>
         <p>
-          Some cards are hard because the idea is hard, not because the card is badly written. For those, the end of a session also offers a lesson from Miso, FORKSAI&apos;s AI tutor, built from the cards you got wrong. Miso teaches each one on a whiteboard: what makes it easy to get wrong, why the answer is right, an example, a memory hook and a check question from a new angle. Free students have one free minute of the tutor; Scholar has the full lessons.
+          Some cards are hard because the idea is hard, not because the card is badly written. For those, the end of a session also offers a lesson from Miso, FORKSAI&apos;s AI tutor, built from the cards you got wrong. Miso teaches each one on a whiteboard: what makes it easy to get wrong, why the answer is right, an example, a memory hook and a check question from a new angle. The lessons are part of Scholar.
         </p>
         <p>
           Either way, the goal is the same: spend your next review on a card you can now answer, not on the tenth failure of one you never could. For how the review schedule decides when each card returns, see <Link href="/blog/fsrs-vs-sm2" className={A}>FSRS vs SM-2</Link>.

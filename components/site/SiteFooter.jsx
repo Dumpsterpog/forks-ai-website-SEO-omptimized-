@@ -22,7 +22,7 @@ const SOCIALS = [
 const linkClass = "block text-sm text-white/45 hover:text-white transition-colors mb-2 no-underline";
 const labelClass = "text-xs font-bold text-white/55 uppercase tracking-widest mb-4";
 
-export default function SiteFooter() {
+export default function SiteFooter({ anatomyCredit = false }) {
   return (
     <footer className={`site-footer text-white print:hidden ${lexend.variable}`} style={{ background: INK, borderTop: "1px solid rgba(255,255,255,0.05)" }}>
       <div className="max-w-6xl mx-auto px-6 pt-16 pb-8">
@@ -61,6 +61,10 @@ export default function SiteFooter() {
           <span className="text-white/35 text-xs">© {new Date().getFullYear()} FORKSAI LLP. All rights reserved.</span>
           <span className="text-white/35 text-xs">FORKSAI is not affiliated with any exam board or testing body.</span>
         </div>
+        {/* The licence of the 3D models in the home page's hero asks for this line. */}
+        {anatomyCredit && (
+          <p className="pt-3 text-white/35 text-xs text-center sm:text-left">3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" className="underline underline-offset-2">CC Attribution 4.0 International</a>. <a href="https://heyanatomy.com/#credits" className="underline underline-offset-2">Full credits</a></p>
+        )}
         {/* Directory badges: CodeHype checks for its own snippet on the home page before it lists FORKSAI, so it stays as they gave it; the rest come from FeaturedBadges. */}
         <div className="pt-6 flex flex-wrap items-center justify-center sm:justify-start gap-3">
           <a href="https://www.codehype.ai/product/forksai?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer">

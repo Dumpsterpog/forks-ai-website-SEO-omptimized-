@@ -70,7 +70,7 @@ const sections = [
     content: (
       <>
         <P className="mb-4">
-          FORKSAI has a free plan and one paid plan, <strong className="text-white">Scholar</strong>. The free plan stays free with no card needed: it includes unlimited decks you write or import, unlimited reviews, past papers to sit, and small allowances of the AI features (for example one AI flashcard deck and one minute of the AI tutor). Scholar opens the AI features with much higher limits.
+          FORKSAI has a free plan and one paid plan, <strong className="text-white">Scholar</strong>. The free plan stays free with no card needed: it includes unlimited decks you write or import, unlimited reviews, past papers to sit, and small allowances of the AI features (for example one AI flashcard deck and one mock exam). Scholar opens the AI features with much higher limits.
         </P>
         <List
           items={[

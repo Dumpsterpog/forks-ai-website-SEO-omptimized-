@@ -54,6 +54,11 @@ const FEATURES = [
 const FREE_ROWS = ["One AI flashcard deck", "Reviews that quiz you, with no limit", "One mock exam, one mind map and one card Miso explains", "Past papers to sit, free"];
 const SCHOLAR_ROWS = ["100 AI decks and notes a month", "Miso teaches your own PDFs, with voice", "Mock exams, mind maps and case studies", "Miso explains every card you get wrong"];
 
+// Hey Anatomy, FORKSAI's 3D anatomy site, shown to medical students in the
+// hero only (27 Dec 2026). The pictures are its own models, and their licence
+// asks for the credit SiteFooter shows with `anatomyCredit`.
+const ANATOMY = "https://heyanatomy.com/?utm_source=forksai&utm_medium=home_hero";
+
 const yearlyMonth = (PRICES.yearly / 12).toFixed(2); // 19.99 a year is 1.67 a month
 
 // A 3D object floating beside the headline. Decorative, so hidden from
@@ -219,6 +224,14 @@ export default function LandingV2() {
               "Featured on" badges pulled the eye off the button, and they are
               in the footer. */}
           <p className="lv-note">Free to start. No card needed.</p>
+          {/* Asks who it is for first, so everyone else reads past it. A skull
+              and a heart beside the headline made all of FORKSAI look like an
+              app for medical students (27 Dec 2026). */}
+          <a href={ANATOMY} className="lv-ana">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/anatomy/skull.webp" alt="" aria-hidden="true" width={381} height={521} draggable={false} />
+            <span><strong>Medical student?</strong> Learn the body in 3D on <u>Hey Anatomy</u></span>
+          </a>
           {/* Who it's for, moved up from its own section under the screenshot
               (21 Dec 2026): real reach and the exams, right under the button. */}
           <div className="lv-reach">
@@ -269,7 +282,7 @@ export default function LandingV2() {
           <div style={{ width: "100%", maxWidth: 960, marginTop: 34 }}>
             <TutorBoardDemo />
           </div>
-          <PillButton onClick={() => goSignup("tutor")} dark={false} size="md" style={{ marginTop: 34, background: LIME, borderColor: LIME }}>Try a lesson free</PillButton>
+          <PillButton onClick={() => goSignup("tutor")} dark={false} size="md" style={{ marginTop: 34, background: LIME, borderColor: LIME }}>Try a sample lesson</PillButton>
         </div>
       </section>
 
@@ -317,7 +330,7 @@ export default function LandingV2() {
 
       {/* FOOTER: the site's one footer, every product page, guide and free tool */}
       <StudyResourceLinks />
-      <SiteFooter />
+      <SiteFooter anatomyCredit />
 
       <style>{`
         html { scroll-behavior: smooth; }
@@ -338,6 +351,13 @@ export default function LandingV2() {
         .lv-affchip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: -6px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 2px solid ${INK}; background: #fff; color: ${INK}; font-family: ${FONT}; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 3px 3px 0 0 ${INK}; transition: background .2s; }
         .lv-affchip:hover { background: ${LIME}; }
         .lv-affchip-tag { padding: 4px 10px; border-radius: 999px; background: ${LIME}; border: 1.5px solid ${INK}; font-family: ${MONO}; font-size: 12px; font-weight: 800; }
+        .lv-ana { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; padding: 0 22px 0 16px; min-height: 50px; border-radius: 999px; border: 1.5px solid ${INK}; background: #fff; color: ${INK}; font-family: ${FONT}; font-weight: 500; font-size: 16px; line-height: 1.3; text-align: left; text-decoration: none; transition: background .2s; }
+        .lv-ana:hover { background: ${LIME}; }
+        .lv-ana strong { font-weight: 800; }
+        .lv-ana u { font-weight: 800; text-underline-offset: 3px; }
+        /* Taller than the pill, so it stands out of the top of it. */
+        .lv-ana img { width: 42px; height: auto; margin: -16px 0 -2px; flex-shrink: 0; user-select: none; }
+        @media (max-width: 640px) { .lv-ana { font-size: 14.5px; padding: 8px 18px 8px 14px; border-radius: 22px; } }
         .lv-login { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${INK}; background: none; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: background .2s; }
         .lv-login:hover { background: rgba(231,224,233,.5); }
         .lv-getstarted { white-space: nowrap; font-family: ${FONT}; font-weight: 800; font-size: 16px; background: ${LIME}; color: ${INK}; border: 0; height: 40px; padding: 0 20px; border-radius: 10px; cursor: pointer; box-shadow: 4px 4px 0 0 ${INK}; }
