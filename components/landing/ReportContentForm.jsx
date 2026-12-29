@@ -105,7 +105,7 @@ export default function ReportContentForm() {
         setFailed(data.error || "We couldn't send that. Please check the form and try again.");
       }
     } catch {
-      setFailed("You seem to be offline. Please try again, or email team.forksai@gmail.com.");
+      setFailed("You seem to be offline. Please try again, or email support@forksai.app.");
     } finally {
       setSending(false);
     }
@@ -142,7 +142,7 @@ export default function ReportContentForm() {
             ))}
           </ol>
           <p style={{ margin: "34px 0 0", fontSize: 14.5, color: MUTED, lineHeight: 1.55, maxWidth: 480 }}>
-            Rather write to us? Email <a href="mailto:team.forksai@gmail.com" style={{ color: INK, fontWeight: 600 }}>team.forksai@gmail.com</a> with the same details.
+            Rather write to us? Email <a href="mailto:support@forksai.app" style={{ color: INK, fontWeight: 600 }}>support@forksai.app</a> with the same details.
           </p>
         </section>
 

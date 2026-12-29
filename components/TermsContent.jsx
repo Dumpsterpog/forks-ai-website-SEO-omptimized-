@@ -36,7 +36,7 @@ function Defs({ items, width = "w-40" }) {
 }
 
 const Mail = () => (
-  <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4">team.forksai@gmail.com</a>
+  <a href="mailto:support@forksai.app" className="text-[#b5ff4d] hover:underline underline-offset-4">support@forksai.app</a>
 );
 
 const sections = [
@@ -55,10 +55,10 @@ const sections = [
     content: (
       <List
         items={[
-          "You must be at least 13 years old. We ask your age before you sign up, and sign-up cannot go on with an age under 13. A younger student may use FORKSAI only if a parent or legal guardian approves it by emailing team.forksai@gmail.com. If you are under the age of majority where you live, use the Service with a parent's or guardian's involvement.",
+          "You must be at least 13 years old. We ask your age before you sign up, and sign-up cannot go on with an age under 13. A younger student may use FORKSAI only if a parent or legal guardian approves it by emailing support@forksai.app. If you are under the age of majority where you live, use the Service with a parent's or guardian's involvement.",
           "You sign in with Google, or on forksai.app with an email and password. Keep that sign-in secure: you are responsible for what happens in your account.",
           "An account is for one person. Do not share it, sell it, or create extra accounts to get around free limits, referral rules or any other restriction.",
-          "Give accurate information, and tell us at team.forksai@gmail.com straight away if you think someone else has used your account. You can sign out of every device at once from Settings.",
+          "Give accurate information, and tell us at support@forksai.app straight away if you think someone else has used your account. You can sign out of every device at once from Settings.",
         ]}
       />
     ),
@@ -332,7 +332,7 @@ const sections = [
     content: (
       <List
         items={[
-          "Contact us first at team.forksai@gmail.com and give us the chance to put things right. Most problems are solved this way.",
+          "Contact us first at support@forksai.app and give us the chance to put things right. Most problems are solved this way.",
           "If a dispute is not resolved within 30 days, either side may take it forward under the Governing Law & Jurisdiction section.",
           "Billing and refund disputes follow our Refund Policy.",
           "Where the law allows, claims must be brought individually and not as part of a class or representative action.",

@@ -128,6 +128,6 @@ When adding a public page, provide clear page content, accurate metadata, and re
 
 ## Questions and feedback
 
-Visit the [FAQ](https://forksai.app/faq) or email [team.forksai@gmail.com](mailto:team.forksai@gmail.com).
+Visit the [FAQ](https://forksai.app/faq) or email [support@forksai.app](mailto:support@forksai.app).
 
 **[Explore FORKSAI →](https://forksai.app)**

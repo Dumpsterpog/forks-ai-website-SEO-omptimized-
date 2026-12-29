@@ -165,7 +165,7 @@ export default function AndroidBetaContent() {
             </div>
             <p style={{ margin: "16px 2px 0", fontSize: 13.5, lineHeight: 1.5, color: MUTED }}>
               Found a bug? Report it in the app under Settings, or email{" "}
-              <a href="mailto:team.forksai@gmail.com" style={{ color: PRIMARY, fontWeight: 700 }}>team.forksai@gmail.com</a>.
+              <a href="mailto:support@forksai.app" style={{ color: PRIMARY, fontWeight: 700 }}>support@forksai.app</a>.
             </p>
           </div>
         </div>

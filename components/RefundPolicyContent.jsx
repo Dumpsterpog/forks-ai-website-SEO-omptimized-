@@ -197,7 +197,7 @@ const sections = [
             "Once payment is confirmed, the transaction is final and cannot be reversed by FORKSAI.",
             "Accidental purchases, change of mind, or failure to cancel before purchasing are not grounds for a refund.",
             "Purchasing the Lifetime plan while already on a recurring subscription does not entitle you to a refund for the remaining subscription period.",
-            "If you believe your account was charged fraudulently or without your authorization, contact us immediately at team.forksai@gmail.com - confirmed fraud cases will be reviewed separately.",
+            "If you believe your account was charged fraudulently or without your authorization, contact us immediately at support@forksai.app - confirmed fraud cases will be reviewed separately.",
           ].map((t, i) => (
             <li key={i} className="flex gap-3">
               <span style={{ color: "#a882ff" }} className="shrink-0 mt-0.5">-</span>
@@ -241,7 +241,7 @@ const sections = [
     content: (
       <>
         <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-          To request a refund, open Settings in the app and choose Support to raise a ticket, which keeps the whole exchange in one thread you can return to. If you cannot sign in, email <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4">team.forksai@gmail.com</a> instead. Either way, include the following:
+          To request a refund, open Settings in the app and choose Support to raise a ticket, which keeps the whole exchange in one thread you can return to. If you cannot sign in, email <a href="mailto:support@forksai.app" className="text-[#b5ff4d] hover:underline underline-offset-4">support@forksai.app</a> instead. Either way, include the following:
         </p>
         <ul className="space-y-3 text-sm text-zinc-400">
           {[
@@ -353,8 +353,8 @@ const sections = [
           For billing questions, refund requests, or payment issues:
         </p>
         <p className="mt-3">
-          <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4 text-sm font-medium">
-            team.forksai@gmail.com
+          <a href="mailto:support@forksai.app" className="text-[#b5ff4d] hover:underline underline-offset-4 text-sm font-medium">
+            support@forksai.app
           </a>
         </p>
         <p className="mt-3 text-xs text-zinc-600">We typically respond within 7 business days.</p>

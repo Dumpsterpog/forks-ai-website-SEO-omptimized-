@@ -103,12 +103,12 @@ export async function POST(request) {
 
   const fwd = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";
   const ip = fwd.split(",")[0].trim().slice(0, 64) || "unknown";
-  if (limited(ip)) return fail(429, "You've already sent your details today. To change them, email team.forksai@gmail.com.");
+  if (limited(ip)) return fail(429, "You've already sent your details today. To change them, email support@forksai.app.");
 
   const db = getDb();
   if (!db) {
     console.error("[careers] no Firestore credentials; application not stored");
-    return fail(503, "We couldn't take applications just now. Please email team.forksai@gmail.com with your resume.");
+    return fail(503, "We couldn't take applications just now. Please email support@forksai.app with your resume.");
   }
 
   const ref = db.collection("careerApplications").doc();
@@ -130,6 +130,6 @@ export async function POST(request) {
     return Response.json({ ok: true });
   } catch (err) {
     console.error("[careers] save failed:", err);
-    return fail(500, "We couldn't save your details. Please try again, or email team.forksai@gmail.com.");
+    return fail(500, "We couldn't save your details. Please try again, or email support@forksai.app.");
   }
 }

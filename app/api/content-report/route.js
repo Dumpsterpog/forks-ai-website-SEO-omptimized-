@@ -71,13 +71,13 @@ export async function POST(request) {
   const fwd = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";
   const ip = fwd.split(",")[0].trim().slice(0, 64) || "unknown";
   if (limited(ip)) {
-    return Response.json({ ok: false, error: "You've sent several reports in the last hour. Please wait a little, or email team.forksai@gmail.com." }, { status: 429 });
+    return Response.json({ ok: false, error: "You've sent several reports in the last hour. Please wait a little, or email support@forksai.app." }, { status: 429 });
   }
 
   const db = getDb();
   if (!db) {
     console.error("[content-report] no Firestore credentials; report not stored");
-    return Response.json({ ok: false, error: "We couldn't take reports just now. Please email team.forksai@gmail.com." }, { status: 503 });
+    return Response.json({ ok: false, error: "We couldn't take reports just now. Please email support@forksai.app." }, { status: 503 });
   }
 
   try {
@@ -92,6 +92,6 @@ export async function POST(request) {
     return Response.json({ ok: true, ref: `R-${ref.id.slice(0, 6).toUpperCase()}` });
   } catch (err) {
     console.error("[content-report] write failed:", err);
-    return Response.json({ ok: false, error: "We couldn't save your report. Please try again, or email team.forksai@gmail.com." }, { status: 500 });
+    return Response.json({ ok: false, error: "We couldn't save your report. Please try again, or email support@forksai.app." }, { status: 500 });
   }
 }

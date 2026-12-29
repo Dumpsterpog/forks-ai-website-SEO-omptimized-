@@ -40,7 +40,7 @@ function Defs({ items, width = "w-40" }) {
 const A = ({ href, children }) => (
   <a href={href} className="text-[#b5ff4d] hover:underline underline-offset-4">{children}</a>
 );
-const Mail = () => <A href="mailto:team.forksai@gmail.com">team.forksai@gmail.com</A>;
+const Mail = () => <A href="mailto:support@forksai.app">support@forksai.app</A>;
 
 const sections = [
   {

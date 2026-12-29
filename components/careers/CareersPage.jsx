@@ -136,7 +136,7 @@ export default function CareersPage() {
         setFailed(data.error || "We couldn't send that. Please check the form and try again.");
       }
     } catch {
-      setFailed("You seem to be offline. Please try again, or email team.forksai@gmail.com.");
+      setFailed("You seem to be offline. Please try again, or email support@forksai.app.");
     } finally {
       setSending(false);
     }
@@ -204,7 +204,7 @@ export default function CareersPage() {
           </ol>
           <p className="cr-small">
             FORKSAI never asks for payment, bank details or ID documents during hiring. If anyone does in our name,
-            tell us at <a href="mailto:team.forksai@gmail.com">team.forksai@gmail.com</a>.
+            tell us at <a href="mailto:support@forksai.app">support@forksai.app</a>.
           </p>
         </div>
 
@@ -213,7 +213,7 @@ export default function CareersPage() {
             <div className="cr-done">
               <span className="cr-done-icon" aria-hidden="true"><Check size={30} strokeWidth={3} /></span>
               <h2>Thanks, {done.name}. You&apos;re on our list.</h2>
-              <p>We&apos;ve got your details and resume. If a role opens that fits, we&apos;ll get in touch the way you asked. We keep your details for 12 months; to have them deleted sooner, email team.forksai@gmail.com from {done.email}.</p>
+              <p>We&apos;ve got your details and resume. If a role opens that fits, we&apos;ll get in touch the way you asked. We keep your details for 12 months; to have them deleted sooner, email support@forksai.app from {done.email}.</p>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="cx-form">
@@ -320,7 +320,7 @@ export default function CareersPage() {
           <a href={AFFILIATES_URL}>Affiliates</a>
           <a href="/terms">Terms</a>
           <a href="/privacy-policy">Privacy</a>
-          <a href="mailto:team.forksai@gmail.com?subject=Careers%20at%20FORKSAI">team.forksai@gmail.com</a>
+          <a href="mailto:support@forksai.app?subject=Careers%20at%20FORKSAI">support@forksai.app</a>
           <a href={APP_URL}>FORKSAI <ArrowUpRight size={13} /></a>
         </nav>
       </footer>

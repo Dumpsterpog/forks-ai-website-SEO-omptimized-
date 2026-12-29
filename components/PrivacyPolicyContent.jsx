@@ -35,7 +35,7 @@ function Defs({ items, width = "w-48" }) {
 }
 
 const Mail = () => (
-  <a href="mailto:team.forksai@gmail.com" className="text-[#b5ff4d] hover:underline underline-offset-4">team.forksai@gmail.com</a>
+  <a href="mailto:support@forksai.app" className="text-[#b5ff4d] hover:underline underline-offset-4">support@forksai.app</a>
 );
 
 const sections = [
