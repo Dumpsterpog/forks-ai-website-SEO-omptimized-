@@ -4,7 +4,8 @@ import FooterWordmark from "@/components/landing/FooterWordmark";
 import FeaturedBadges from "@/components/FeaturedBadges";
 import CookieSettingsLink from "@/components/legal/CookieSettingsLink";
 import { FOOTER_COLUMNS, FOOTER_LABEL, PAGES } from "@/lib/siteLinks";
-import { FONT, INK, LIME, lexend } from "@/components/site/theme";
+import { FONT, INK, lexend } from "@/components/site/theme";
+import Logo from "@/components/site/Logo";
 
 // The one footer: the home page's, with every product page, guide and
 // comparison linked from lib/siteLinks.js, then every free tool. It is on
@@ -22,14 +23,15 @@ const SOCIALS = [
 const linkClass = "block text-sm text-white/45 hover:text-white transition-colors mb-2 no-underline";
 const labelClass = "text-xs font-bold text-white/55 uppercase tracking-widest mb-4";
 
-export default function SiteFooter({ anatomyCredit = false }) {
+export default function SiteFooter({ anatomyCredit = false, font = FONT }) {
   return (
     <footer className={`site-footer text-white print:hidden ${lexend.variable}`} style={{ background: INK, borderTop: "1px solid rgba(255,255,255,0.05)" }}>
       <div className="max-w-6xl mx-auto px-6 pt-16 pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-x-8 gap-y-10 pb-12 border-b border-white/10">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <Link href="/" className="no-underline" style={{ fontFamily: FONT, fontSize: 24, fontWeight: 900, color: LIME, letterSpacing: -0.5 }}>FORKSAI</Link>
+            <Link href="/" className="fk-logo no-underline inline-block" style={{ color: "#FFF1DE" }}><Logo height={24} /></Link>
             <p className="text-white/45 text-sm leading-relaxed mt-3 max-w-xs">Flashcards, notes and an AI tutor made from your own study material.</p>
+            <a href="mailto:support@forksai.app" className="inline-block mt-3 text-[13.5px] text-white/75 hover:text-white transition-colors no-underline whitespace-nowrap">support@forksai.app</a>
             <div className="flex items-center gap-2 mt-5">
               {SOCIALS.map((s) => (
                 <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={`FORKSAI on ${s.name}`} title={`FORKSAI on ${s.name}`} className="grid place-items-center w-9 h-9 rounded-full bg-white/[0.07] text-white/55 hover:bg-white/15 hover:text-white transition-colors">
@@ -72,9 +74,14 @@ export default function SiteFooter({ anatomyCredit = false }) {
             <img src="https://www.codehype.ai/badges/forksai.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style={{ display: "inline-block", border: 0, width: "100%", maxWidth: 180, height: "auto", maxHeight: 65 }} />
           </a>
           <FeaturedBadges skip={["CodeHype"]} lazy />
+          {/* Showing this logo is a condition of Cartesia's startups grant (31 Dec 2026). It keeps its own colours, so it stands on a light ground. */}
+          <a href="https://cartesia.ai/startup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-[10px] bg-[#F3F2EE] hover:bg-white transition-colors" style={{ height: 54, padding: "0 18px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/cartesia-startups.webp" alt="Supported by Cartesia Startups" width="813" height="84" loading="lazy" decoding="async" style={{ width: 184, height: "auto" }} />
+          </a>
         </div>
       </div>
-      <div style={{ padding: "8px 16px 28px" }}><FooterWordmark font={FONT} /></div>
+      <div style={{ padding: "8px 16px 28px" }}><FooterWordmark font={font} /></div>
     </footer>
   );
 }

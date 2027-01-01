@@ -5,14 +5,15 @@
 // language the review was written in, and opens to all of them on request.
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { REVIEWS, LANGS } from "@/components/landing/reviews";
 
 const INK = "#11002e";
 const LIME = "#CCFF00";
 const LINE = "#E7E4EE";
 const MUTED = "#5B4F72";
-const FONT = "'Lexend', sans-serif";
+const FONT = "'DM Sans', sans-serif";
 const FIRST = 9;
 
 // Card colours, in turn: a coloured card every few, never two side by side.
@@ -32,7 +33,7 @@ const initials = (name) => name.replace(/[^\p{L}\s]/gu, "").trim().split(/\s+/).
 const MotionLi = motion.li;
 
 export default function ReviewWall() {
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [lang, setLang] = useState("all");
   const [open, setOpen] = useState(false);
 

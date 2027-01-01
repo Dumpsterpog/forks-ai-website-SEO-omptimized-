@@ -97,7 +97,7 @@ export default function SiteStyles() {
         .sx-navwrap { padding: 0 8px; }
         .sx-navrow { padding: 0 8px; gap: 8px; }
         .sx-logo { font-size: 20px; }
-        .sx-logo-miso { zoom: 0.74; }
+        .sx-logo-miso { zoom: 0.8; }
         .sx-getstarted { padding: 0 14px; font-size: 15px; }
         .sx-hero-props { display: none; }
         .sx-shot { border-radius: 20px; padding: 6px; }

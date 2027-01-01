@@ -12,13 +12,15 @@
 // not follow the pointer.
 
 import { useEffect, useRef } from "react";
+import { pace } from "@/lib/heroPace";
 
 const GREEN = [140, 226, 124];
 const MINT = [132, 232, 166];
 const BLUE = [147, 165, 240];
 const LIME = [214, 255, 92];
 const LINE = "rgba(17, 0, 46, 0.07)";
-const FRAME_MS = 1000 / 30;
+const FRAME_MS = 1000 / 30 - 2; // a little under, so a 60 Hz screen draws every second refresh
+const SLOW_MS = 1000 / 10; // on a device that cannot keep up (lib/heroPace.js)
 const SPEED = 2.4;
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -130,8 +132,9 @@ export default function HeroCanvas({ className, style }) {
     };
 
     const loop = (now) => {
+      if (pace.level > 1) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
-      if (now - last < FRAME_MS) return;
+      if (now - last < (pace.level ? SLOW_MS : FRAME_MS)) return;
       last = now;
       draw(now);
     };

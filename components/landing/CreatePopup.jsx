@@ -16,7 +16,7 @@ const INK = "#11002e";
 const LIME = "#CCFF00";
 const LINE = "#E7E4EE";
 const MUTED = "#5B4F72";
-const FONT = "'Lexend', sans-serif";
+const FONT = "'DM Sans', sans-serif";
 
 const GROUPS = [
   {

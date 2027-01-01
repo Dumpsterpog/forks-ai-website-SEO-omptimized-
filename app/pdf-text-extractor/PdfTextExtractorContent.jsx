@@ -313,6 +313,7 @@ export default function PdfTextExtractorContent() {
           <OnDeviceNote className="mt-5" />
         </div>
       </section>
+      
 
       <ToolSection title="Why some PDFs give you nothing">
         <p>

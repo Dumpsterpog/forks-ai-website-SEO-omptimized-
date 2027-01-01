@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import Miso from "@/components/maintenance/Miso";
 import { legalDisplay, legalBody } from "@/lib/legalFonts";
 import SiteFooter from "@/components/site/SiteFooter";
+import Logo from "@/components/site/Logo";
 
 // The one layout the legal pages share (privacy policy, terms, refund
 // policy, cookie policy), in the landing page's look: ink on the pale lilac ground, electric
@@ -61,16 +61,14 @@ function useCurrent(ids) {
 export default function LegalShell({ page, title, intro, version, updated, changes = [], sections }) {
   const [ids] = useState(() => sections.map((s) => s.id));
   const current = useCurrent(ids);
-  const [mood, setMood] = useState("idle");
 
   return (
     <div className={`legal ${legalDisplay.variable} ${legalBody.variable}`} style={{ minHeight: "100vh", background: GROUND, color: INK, fontFamily: BODY }}>
       {/* ── Header ── */}
       <header className="lg-header" style={{ position: "sticky", top: 0, zIndex: 40, background: `${GROUND}f2`, backdropFilter: "blur(10px)", borderBottom: `1.5px solid ${INK}` }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-          <Link href="/" onMouseEnter={() => setMood("cheer")} onMouseLeave={() => setMood("idle")} style={{ display: "inline-flex", alignItems: "center", gap: 8, color: INK, textDecoration: "none", fontFamily: DISPLAY, fontWeight: 800, fontSize: 19 }}>
-            <Miso mood={mood} size={34} title="" style={{ marginTop: -4 }} />
-            FORKSAI
+          <Link href="/" className="fk-logo" aria-label="FORKSAI, home" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: INK, textDecoration: "none", fontFamily: DISPLAY, fontWeight: 800, fontSize: 19 }}>
+            <Logo height={29} title="" />
           </Link>
           <nav aria-label="Legal pages" className="lg-tabs" style={{ display: "flex", border: `2px solid ${INK}`, borderRadius: 12, overflow: "hidden", background: "#fff" }}>
             {PAGES.map((p, i) => (

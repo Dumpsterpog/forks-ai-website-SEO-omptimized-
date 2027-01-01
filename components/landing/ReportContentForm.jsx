@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Miso from "@/components/maintenance/Miso";
 import SiteFooter from "@/components/site/SiteFooter";
+import Logo from "@/components/site/Logo";
 
 const INK = "#11002e";
 const LIME = "#CCFF00";
@@ -115,8 +116,7 @@ export default function ReportContentForm() {
     <div style={{ minHeight: "100vh", background: PAGE, color: INK, fontFamily: FONT }}>
       <header style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px", height: 72, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: INK, textDecoration: "none", fontWeight: 800, fontSize: 22, letterSpacing: -0.5 }}>
-          <Miso mood="idle" size={36} title="" style={{ marginTop: -6 }} />
-          FORKSAI
+          <Logo height={32} />
         </Link>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 600, color: INK, textDecoration: "none" }}>
           <ArrowLeft size={16} aria-hidden="true" /> Back to FORKSAI

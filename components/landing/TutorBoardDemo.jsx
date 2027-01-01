@@ -7,7 +7,8 @@
 // the finished board and the question, still.
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import Miso from "@/components/maintenance/Miso";
 
 const CHALK = "#F3F0FA";
@@ -15,7 +16,7 @@ const DIM = "#8C82A6";
 const LIME = "#CCFF00";
 const NA = "#FFB86B";
 const K = "#8FB4FF";
-const FONT = "'Lexend', sans-serif";
+const FONT = "'DM Sans', sans-serif";
 
 // What Miso says at each step, and when the step starts (ms from the top).
 const STEPS = [
@@ -62,7 +63,7 @@ function Write({ show, delay = 0, children }) {
 export default function TutorBoardDemo() {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.35 });
-  const still = useReducedMotion();
+  const still = useStill();
   const [step, setStep] = useState(-1);
   const [round, setRound] = useState(0);
 

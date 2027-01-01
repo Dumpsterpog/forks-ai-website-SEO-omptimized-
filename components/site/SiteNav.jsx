@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Miso from "@/components/maintenance/Miso";
 import { goToDashboard } from "@/lib/goToDashboard";
 import { trackSignupClick } from "@/lib/track";
+import Logo from "@/components/site/Logo";
 
-// The home page's nav for every other page: Miso beside FORKSAI, mono links
+// The home page's nav for every other page: the logo, mono links
 // to real pages (the home page's own nav points at its sections), Login and
 // the lime Get Started. It floats as a card once the page scrolls.
 const LINKS = [
@@ -19,7 +19,6 @@ const LINKS = [
 
 export default function SiteNav({ where = "nav" }) {
   const navRef = useRef(null);
-  const [mood, setMood] = useState("idle");
 
   useEffect(() => {
     const onScroll = () => {
@@ -43,9 +42,8 @@ export default function SiteNav({ where = "nav" }) {
     <div className="sx-navwrap">
       <nav ref={navRef} aria-label="Main" className="sx-nav">
         <div className="sx-navrow">
-          <Link href="/" className="sx-logo" onMouseEnter={() => setMood("cheer")} onMouseLeave={() => setMood("idle")} onFocus={() => setMood("cheer")} onBlur={() => setMood("idle")}>
-            <Miso mood={mood} size={38} title="" className="sx-logo-miso" style={{ marginTop: -6 }} />
-            FORKSAI
+          <Link href="/" className="sx-logo" aria-label="FORKSAI, home">
+            <Logo height={32} title="" className="sx-logo-miso" />
           </Link>
           <div className="sx-navlinks">
             {LINKS.map(([label, href]) => (

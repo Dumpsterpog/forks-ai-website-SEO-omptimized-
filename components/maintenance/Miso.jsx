@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
+import { onPace } from "@/lib/heroPace";
 const bodyImg = "/miso/bodyBlank.webp";
 const pawImg = "/miso/paw.webp";
 const eyeLImg = "/miso/eyeL.webp";
@@ -434,7 +435,22 @@ function Extra({ kind, reduce }) {
 }
 
 export default function Miso({ mood = "idle", size = 120, title = "Miso", style, className }) {
-  const reduce = useReducedMotionConfig();
+  // It sits still where nobody can see it, and on a device that cannot keep up
+  // (lib/heroPace.js), as well as for a reader who asked for less movement.
+  const root = useRef(null);
+  const [away, setAway] = useState(false);
+  const [weak, setWeak] = useState(false);
+  const [ready, setReady] = useState(false); // the first render must match the server's, which can't know
+  useEffect(() => {
+    setReady(true);
+    const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { rootMargin: "80px" });
+    seen.observe(root.current);
+    const off = onPace((level) => setWeak(level > 0));
+    return () => { seen.disconnect(); off(); };
+  }, []);
+  const less = useReducedMotionConfig();
+  const reduce = (ready && less) || away || weak;
+  const when = (t) => (reduce ? { duration: 0.2 } : t);
   const m = MOODS[mood] || MOODS.idle;
   const scale = size / ART_H;
   const pick = (anim) => (reduce ? still(anim) : anim);
@@ -452,6 +468,7 @@ export default function Miso({ mood = "idle", size = 120, title = "Miso", style,
 
   return (
     <div
+      ref={root}
       role="img"
       aria-label={title || undefined}
       aria-hidden={title ? undefined : true}
@@ -459,13 +476,13 @@ export default function Miso({ mood = "idle", size = 120, title = "Miso", style,
       style={{ position: "relative", width: size, height: size, display: "block", flexShrink: 0, ...style }}
     >
       <div style={{ position: "absolute", left: (size - ART_W * scale) / 2, top: 0, width: ART_W, height: ART_H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-        <Piece name="shadow" animate={pick(m.shadow) || { scaleX: 1, opacity: 1 }} transition={m.shadowT || { duration: 0.4 }} style={{ originX: 0.5, originY: 0.5 }} />
+        <Piece name="shadow" animate={pick(m.shadow) || { scaleX: 1, opacity: 1 }} transition={when(m.shadowT || { duration: 0.4 })} style={{ originX: 0.5, originY: 0.5 }} />
 
-        <MotionDiv animate={pick(m.dog)} transition={m.dogT} style={{ position: "absolute", inset: 0, originX: SEAT.x / ART_W, originY: SEAT.y / ART_H }}>
+        <MotionDiv animate={pick(m.dog)} transition={when(m.dogT)} style={{ position: "absolute", inset: 0, originX: SEAT.x / ART_W, originY: SEAT.y / ART_H }}>
           <Piece
             name="tail"
             animate={pick(m.tail)}
-            transition={m.tailT}
+            transition={when(m.tailT)}
             style={{ originX: (TAIL_BASE.x - BOX.tail[0]) / (BOX.tail[2] - BOX.tail[0]), originY: (TAIL_BASE.y - BOX.tail[1]) / (BOX.tail[3] - BOX.tail[1]) }}
           />
           <Piece name="body" />
@@ -494,7 +511,7 @@ export default function Miso({ mood = "idle", size = 120, title = "Miso", style,
             </g>
           </svg>
 
-          <Piece name="lines" animate={pick(m.lines)} transition={m.linesT || { duration: 0.3 }} />
+          <Piece name="lines" animate={pick(m.lines)} transition={when(m.linesT || { duration: 0.3 })} />
         </MotionDiv>
 
         {["heartL", "heartR"].map((n, i) => (

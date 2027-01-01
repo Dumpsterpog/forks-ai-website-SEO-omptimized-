@@ -7,16 +7,16 @@
 // page, and an iPhone is told iOS is on its way rather than offered Android.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { ArrowRight } from "lucide-react";
 import AndroidQr, { ANDROID_BETA, PlayMark } from "@/components/AndroidQr";
 
 const PRIMARY = "#11002e";
 const LIME = "#CCFF00";
 const MUTED = "rgba(17,0,46,0.62)";
-const FONT_DISPLAY = "'Lexend', sans-serif";
-const FONT_BODY = "'Hanken Grotesk', sans-serif";
-const FONT_MONO = "'JetBrains Mono', monospace";
+// One font, the landing page's and the app's (30 Dec 2026).
+const FONT_DISPLAY = "'DM Sans', sans-serif", FONT_BODY = FONT_DISPLAY;
 
 // "desktop" until the first effect runs, so the server render and the first
 // client render agree.
@@ -34,7 +34,7 @@ function useDevice() {
 
 export default function AndroidBetaHero() {
   const device = useDevice();
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const desktop = device === "desktop";
 
   return (
@@ -61,7 +61,7 @@ export default function AndroidBetaHero() {
       )}
 
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: FONT_MONO, fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: PRIMARY }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: PRIMARY }}>
           <span aria-hidden="true" style={{ position: "relative", width: 9, height: 9 }}>
             <span style={{ position: "absolute", inset: 0, borderRadius: 99, background: LIME, border: `1.5px solid ${PRIMARY}` }} />
             {!reduce && (
@@ -93,7 +93,7 @@ export default function AndroidBetaHero() {
           </Link>
         )}
         {desktop && (
-          <Link href="/android" style={{ display: "inline-block", marginTop: 8, fontFamily: FONT_MONO, fontSize: 11.5, fontWeight: 700, color: PRIMARY, textDecoration: "underline", textUnderlineOffset: 3 }}>
+          <Link href="/android" style={{ display: "inline-block", marginTop: 8, fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: PRIMARY, textDecoration: "underline", textUnderlineOffset: 3 }}>
             forksai.app/android
           </Link>
         )}

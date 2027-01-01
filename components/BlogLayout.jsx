@@ -1,172 +1,84 @@
 "use client";
 
+// Every blog post's page, in the home page's look since 31 Dec 2026: the title
+// on the post's own colour with its drawing, the headings as a list that follows
+// the reader on a wide screen, then the links, a way to start and three posts to
+// read next. The post's words are the children; their headings are found on the
+// page, so a post needs no list of its own.
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
-import { SEARCH_OPPORTUNITY_POSTS } from "@/lib/searchOpportunityPosts";
-import { FIELD_NOTES } from "@/lib/fieldNotes";
-import { goToDashboard } from "@/lib/goToDashboard";
-
-import { useState, useEffect } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/lib/firebase";
-import AuthModal from "@/components/AuthModal";
-import FooterFreeTools from "@/components/FooterFreeTools";
-import { ArrowLeft, Clock, User } from "lucide-react";
 import SiteFooter from "@/components/site/SiteFooter";
+import BlogCover from "@/components/blog/BlogCover";
+import BlogStyles from "@/components/blog/BlogStyles";
+import { BlogCta, BlogNav, PostCard } from "@/components/blog/BlogParts";
+import { BLOG_POSTS, keepReading } from "@/lib/blogPosts";
 
-const CAT_STYLES = {
-  "Study Science": { bg: "#E8E0FF", border: "#7C3AED", text: "#7C3AED" },
-  "Exam Tips":     { bg: "#FFF3E0", border: "#EA580C", text: "#EA580C" },
-  "Productivity":  { bg: "#F0F9E8", border: "#5CB85C", text: "#3d7a3d" },
-  "AI Tools":      { bg: "#E0F4FF", border: "#0891B2", text: "#0891B2" },
-  "Memory":        { bg: "#FFE8E8", border: "#DC2626", text: "#DC2626" },
-};
+const idOf = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Grouped by category so circular neighbors below are topically related too.
-const ALL_POSTS = [
-  ...FIELD_NOTES.map(p => ({title:p.title,link:"/blog/"+p.slug,category:p.category})),
-  ...SEARCH_OPPORTUNITY_POSTS.map(p => ({title:p.title,link:"/blog/"+p.slug,category:p.category})),
-  { title: "Active recall: the study technique that actually works", link: "/blog/active-recall", category: "Study Science" },
-  { title: "FSRS vs SM-2: the algorithm upgrade that actually matters", link: "/blog/fsrs-vs-sm2", category: "Study Science" },
-  { title: "How to make Anki cards that actually work", link: "/blog/how-to-make-anki-cards", category: "Study Science" },
-  { title: "How to prepare for any exam in 2 weeks", link: "/blog/exam-prep", category: "Exam Tips" },
-  { title: "Why your study schedule keeps falling apart", link: "/blog/study-schedule", category: "Productivity" },
-  { title: "The best Anki alternative for students who don't want to fight the interface", link: "/blog/anki-alternative", category: "AI Tools" },
-];
+function useHeadings(ref) {
+  const [list, setList] = useState([]);
+  const [now, setNow] = useState("");
+  useEffect(() => {
+    const all = [...ref.current.querySelectorAll("h2, h3")];
+    // A question under a section's own heading is not a section.
+    const heads = all.filter((h) => h.tagName === "H2" || !h.closest("section"));
+    heads.forEach((h) => { h.id = h.id || idOf(h.textContent); });
+    setList(heads.map((h) => ({ id: h.id, text: h.textContent })));
+    const onScroll = () => {
+      const past = heads.filter((h) => h.getBoundingClientRect().top < 150);
+      setNow(past.length ? past[past.length - 1].id : "");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [ref]);
+  return [list, now];
+}
 
-export default function BlogLayout({
-  title, category, author, date, readTime,
-  ctaHeading, ctaDesc,
-  children,
-}) {
-  const [user, setUser]         = useState(null);
-  const [showAuth, setShowAuth] = useState(false);
-
-  useEffect(() => onAuthStateChanged(auth, u => setUser(u)), []);
-
-  const cat = CAT_STYLES[category] || CAT_STYLES["AI Tools"];
-
-  // Prioritize guides in the same category before other study articles.
-  const selfIndex = ALL_POSTS.findIndex(p => p.title === title);
-  const candidates = ALL_POSTS.filter(p => p.title !== title);
-  const related = selfIndex === -1 ? [] : [...candidates.filter(p => p.category === category), ...candidates.filter(p => p.category !== category)].slice(0, 3);
+export default function BlogLayout({ title, date, readTime, ctaHeading, ctaDesc, children }) {
+  const slug = (usePathname() || "").replace(/\/$/, "").split("/").pop();
+  const tile = BLOG_POSTS.find((p) => p.slug === slug)?.tile || "#93A5F0";
+  const body = useRef(null);
+  const [heads, now] = useHeadings(body);
 
   return (
-    <div className="min-h-screen font-sans" style={{ background: "#EEEEE8", color: "#111111" }}>
+    <div className="bl">
+      <BlogStyles />
+      <BlogNav />
 
-      {showAuth && (
-        <AuthModal
-          auth={auth}
-          onClose={() => setShowAuth(false)}
-          onSuccess={() => { setShowAuth(false); goToDashboard(); }}
-        />
-      )}
-
-      {/* ── NAVBAR ── */}
-      <nav className="border-b-2 border-black bg-white sticky top-0 z-50">
-        <div className="w-full px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img src="/forks-logo.png" alt="FORKSAI" className="h-7 w-auto" />
-            <span className="font-serif font-black text-xl text-[#111] tracking-tight">FORKSAI</span>
-          </Link>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/blogs" className="hidden sm:block text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
-              Blog
-            </Link>
-            {user ? (
-              <Link href="https://dashboard.forksai.app/" className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
-                Dashboard
-              </Link>
-            ) : (
-              <button onClick={() => setShowAuth(true)} className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-4 py-2 bg-white shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5">
-                Sign In
-              </button>
-            )}
-            <button
-              onClick={() => setShowAuth(true)}
-              className="text-sm font-bold text-[#111] border-2 border-black rounded-xl px-3 sm:px-4 py-2 shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5"
-              style={{ background: "#F0D44A" }}
-            >
-              Start for Free
-            </button>
+      <main className="bl-wrap">
+        <header className="bl-head" style={{ background: tile }}>
+          <div>
+            <Link href="/blogs" className="bl-back">All posts</Link>
+            <h1>{title}</h1>
+            <p>{date}, {readTime} read</p>
           </div>
-        </div>
-      </nav>
-
-      {/* ── ARTICLE ── */}
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-
-        {/* Back link */}
-        <Link
-          href="/blogs"
-          className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#555] border-2 border-black rounded-xl px-3 py-1.5 bg-white shadow-[2px_2px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 mb-10"
-        >
-          <ArrowLeft size={11} /> Back to articles
-        </Link>
-
-        {/* Article header */}
-        <header className="mb-10">
-          <div className="mb-4">
-            <span
-              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border-2"
-              style={{ background: cat.bg, borderColor: cat.border, color: cat.text }}
-            >
-              {category}
-            </span>
-          </div>
-          <h1 className="font-serif font-black text-4xl sm:text-5xl text-[#111] leading-tight mb-6">
-            {title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#999] pb-8 border-b-2 border-black/10">
-            <span className="flex items-center gap-1.5 font-medium"><User size={11} />{author}</span>
-            <span className="w-1 h-1 rounded-full bg-[#ccc]" />
-            <span>{date}</span>
-            <span className="w-1 h-1 rounded-full bg-[#ccc]" />
-            <span className="flex items-center gap-1.5"><Clock size={11} />{readTime} read</span>
-          </div>
+          <BlogCover slug={slug} />
         </header>
 
-        {/* Body */}
-        <div className="space-y-6 text-[17px] leading-relaxed text-[#444]">
-          {children}
-        </div>
-
-        <StudyResourceLinks />
-
-        {/* CTA box */}
-        <div className="mt-16 bg-white border-2 border-black rounded-xl shadow-[4px_4px_0_#111] p-8 text-center">
-          <h4 className="font-serif font-black text-2xl text-[#111] mb-2">{ctaHeading}</h4>
-          <p className="text-[#555] text-sm leading-relaxed mb-6 max-w-md mx-auto">{ctaDesc}</p>
-          <button
-            onClick={() => user ? goToDashboard() : setShowAuth(true)}
-            className="font-black text-sm text-[#111] border-2 border-black rounded-xl px-6 py-3 shadow-[3px_3px_0_#111] transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5"
-            style={{ background: "#F0D44A" }}
-          >
-            {user ? "Go to Dashboard" : "Try it free"}
-          </button>
-        </div>
-
-        {/* Related articles */}
-        {related.length > 0 && (
-          <div className="mt-14">
-            <h4 className="text-xs font-black uppercase tracking-widest text-[#999] mb-4">Related articles</h4>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {related.map(p => (
-                <a
-                  key={p.link}
-                  href={p.link}
-                  className="block bg-white border-2 border-black rounded-xl shadow-[3px_3px_0_#111] p-4 text-sm font-bold text-[#111] leading-snug transition-all hover:shadow-[1px_1px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 no-underline"
-                >
-                  {p.title}
-                </a>
-              ))}
-            </div>
+        <div className="bl-cols">
+          <nav className="bl-toc" aria-label="On this page">
+            {heads.length > 2 && heads.map((h) => <a key={h.id} href={`#${h.id}`} aria-current={now === h.id || undefined}>{h.text}</a>)}
+          </nav>
+          <div>
+            <article className="bl-body" ref={body}>{children}</article>
+            <div className="bl-more"><StudyResourceLinks /></div>
           </div>
-        )}
+        </div>
+
+        <BlogCta title={ctaHeading.replace(/\.$/, "")} line={ctaDesc} where={`blog_${slug}`} />
+
+        <section>
+          <h2 className="bl-keep">Keep reading</h2>
+          <div className="bl-grid" style={{ marginBottom: 96 }}>
+            {keepReading(slug).map((p) => <PostCard key={p.slug} post={p} />)}
+          </div>
+        </section>
       </main>
 
-      {/* ── FOOTER ── */}
-      <SiteFooter />
+      <SiteFooter font="'DM Sans', sans-serif" />
     </div>
   );
 }

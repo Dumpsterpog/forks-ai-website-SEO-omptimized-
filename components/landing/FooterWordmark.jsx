@@ -15,7 +15,7 @@ const ART = ["notebook", "chalkboard", "bookshelf", "periodic", "flashcards", "t
 );
 const EVERY_MS = 2000;
 
-export default function FooterWordmark({ font = "'Lexend', sans-serif" }) {
+export default function FooterWordmark({ font = "'DM Sans', sans-serif" }) {
   const ref = useRef(null);
   const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);

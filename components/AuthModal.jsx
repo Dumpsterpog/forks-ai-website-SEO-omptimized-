@@ -14,7 +14,9 @@ import {
 import { Eye, EyeOff, Loader2, X } from "lucide-react";
 
 /* ── Firebase error mapper ── */
-const getAuthErrorMessage = (error) => {
+const getAuthErrorMessage = (error, email = "") => {
+  // The accounts suspended after the 31 Dec 2026 probe get their own line.
+  if (error?.code === "auth/user-disabled" && /@(mailinator\.(com|net|org)|example\.(com|net|org))$|probe/i.test(String(email).trim())) return "Try again later, loser.";
   switch (error?.code || "") {
     case "auth/user-not-found":         return "No account found with this email.";
     case "auth/wrong-password":         return "Incorrect password.";
@@ -112,7 +114,7 @@ export default function AuthModal({ auth, onClose, onSuccess }) {
         setMode("login");
       }
     } catch (err) {
-      setError(getAuthErrorMessage(err));
+      setError(getAuthErrorMessage(err, email));
     } finally {
       setLoading(false);
     }
@@ -129,7 +131,7 @@ export default function AuthModal({ auth, onClose, onSuccess }) {
       setInfo("Verification email resent. Check your inbox.");
       setShowResend(false);
     } catch (err) {
-      setError(getAuthErrorMessage(err));
+      setError(getAuthErrorMessage(err, email));
     } finally {
       setLoading(false);
     }
@@ -143,7 +145,7 @@ export default function AuthModal({ auth, onClose, onSuccess }) {
       await signInWithPopup(auth, provider);
       onSuccess();
     } catch (err) {
-      setError(getAuthErrorMessage(err));
+      setError(getAuthErrorMessage(err, email));
     } finally {
       setLoading(false);
     }
@@ -157,7 +159,7 @@ export default function AuthModal({ auth, onClose, onSuccess }) {
       await sendPasswordResetEmail(auth, email.trim());
       setInfo("Password reset email sent. Check your inbox.");
     } catch (err) {
-      setError(getAuthErrorMessage(err));
+      setError(getAuthErrorMessage(err, email));
     } finally {
       setLoading(false);
     }

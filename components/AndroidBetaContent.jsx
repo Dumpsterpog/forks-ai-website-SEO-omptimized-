@@ -11,9 +11,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BookOpen, Check, Users, WifiOff, Layers } from "lucide-react";
-import Miso from "@/components/maintenance/Miso";
 import AndroidQr, { ANDROID_BETA, PlayMark } from "@/components/AndroidQr";
 import { goToDashboard } from "@/lib/goToDashboard";
+import Logo from "@/components/site/Logo";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const PRIMARY = "#11002e";
 const LIME = "#CCFF00";
@@ -72,8 +73,7 @@ export default function AndroidBetaContent() {
     <div style={{ background: BG, color: PRIMARY, fontFamily: FONT_BODY, minHeight: "100vh" }}>
       <nav style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 800, color: PRIMARY, textDecoration: "none", letterSpacing: -0.5 }}>
-          <Miso mood="idle" size={36} title="" style={{ marginTop: -6 }} />
-          FORKSAI
+          <Logo height={30} />
         </Link>
         <button type="button" onClick={() => goToDashboard()} style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 13, background: LIME, color: PRIMARY, border: "none", padding: "8px 18px", borderRadius: 12, cursor: "pointer", boxShadow: `4px 4px 0 0 ${PRIMARY}` }}>
           Open on the web
@@ -170,6 +170,7 @@ export default function AndroidBetaContent() {
           </div>
         </div>
       </main>
+      <SiteFooter font="'DM Sans', sans-serif" />
 
       <style>{`
         .and-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: start; }

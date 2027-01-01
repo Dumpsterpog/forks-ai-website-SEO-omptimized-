@@ -17,6 +17,7 @@ import {
   Users,
   Home,
 } from "lucide-react";
+import Logo from "@/components/site/Logo";
 
 const useScrollAnimation = () => {
   const ref = useRef(null);
@@ -391,8 +392,7 @@ export default function ClipsComingSoon() {
   <div className="max-w-7xl mx-auto flex items-center justify-between">
     {/* Left: Logo */}
     <div className="flex items-center gap-3">
-      <img src="/forks-logo.png" alt="Forks" className="h-9 w-14" />
-      <span className="text-lg font-bold tracking-tight">FORKS</span>
+      <Logo height={32} />
     </div>
 
     {/* Right: Nav buttons */}
@@ -746,7 +746,7 @@ export default function ClipsComingSoon() {
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row gap-6 md:items-center md:justify-between mb-8">
               <div className="flex items-center gap-3">
-                <img src="/forks-logo.png" alt="FORKS" className="h-9 w-14" />
+                <Logo height={36} mark title="" />
                 <div>
                   <div className="font-bold">FORKS</div>
                   <div className="text-zinc-500 text-sm">
@@ -755,7 +755,7 @@ export default function ClipsComingSoon() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-6 text-sm">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
                 <a href="/" className="text-zinc-400 hover:text-white transition-all duration-300">
                   Home
                 </a>
@@ -770,6 +770,9 @@ export default function ClipsComingSoon() {
                 </a>
                 <a href="/terms" className="text-zinc-400 hover:text-white transition-all duration-300">
                   Terms
+                </a>
+                <a href="mailto:support@forksai.app" className="text-zinc-400 hover:text-white transition-all duration-300">
+                  support@forksai.app
                 </a>
               </div>
             </div>

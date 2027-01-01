@@ -11,15 +11,16 @@ import MaintenancePage from "@/components/maintenance/MaintenancePage";
 // keep describing FORKSAI rather than the maintenance notice.
 const MAINTENANCE = false;
 
-const mnSerif = DM_Serif_Display({ variable: "--font-mn-serif", weight: "400", subsets: ["latin"], display: "swap" });
-const mnSans = DM_Sans({ variable: "--font-mn-sans", subsets: ["latin"], display: "swap" });
+const mnSerif = DM_Serif_Display({ variable: "--font-mn-serif", weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const mnSans = DM_Sans({ variable: "--font-mn-sans", subsets: ["latin"], display: "swap", preload: false });
 import { SOFTWARE_OFFERS } from "@/lib/pricing";
 import { organizationJsonLd } from "@/lib/forksaiFacts";
 
 // "AI study app" leads (15 Dec 2026): the old title named flashcards and the
 // tutor but never the category students search for ("ai study app", "ai study
 // tool"), and the home page is the one page strong enough to rank for it. The
-// H1 is "Tool that actually helps you learn." (21 Dec 2026).
+// H1 is "Learn anything, and remember it." (30 Dec 2026; the one before it was
+// nearly RemNote's own).
 const TITLE =
   "FORKSAI: AI Study App for Flashcards, Tutoring and Exams";
 const DESCRIPTION =

@@ -38,7 +38,7 @@ export default function MaintenancePage({ fontClass = "" }) {
             <MotionDiv className="mn-copy" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
               <h1>We&apos;ll be back shortly</h1>
               <p>
-                Miso got into the server room and decided the cables were snacks. We&apos;re untangling everything now. Your decks and notes are safe.
+                Miso got into the server room and decided the cables were snacks. We&apos;re untangling everything now. Your decks and notes are safe. Need help? Email <a href="mailto:support@forksai.app" style={{ color: "inherit", whiteSpace: "nowrap" }}>support@forksai.app</a>.
               </p>
               <a href="/dashboard" className="mn-retry">
                 Try FORKSAI again

@@ -17,22 +17,22 @@ const page = {
   description: "How to use Ask Miso, FORKSAI's study chat: every command, how to get good answers from your own decks, notes and files, what the free plan includes, and how to report a wrong answer.",
   kicker: "Ask Miso · Beta",
   h1: "How to use Ask Miso",
-  lead: "Ask Miso is the box at the top of your Today page. Ask him about anything you're studying and he answers from your own decks, notes and files first. It's in beta, so here is how to get the best from it, and what to do when he gets something wrong.",
+  lead: "Ask Miso is the box at the top of your Today page. Ask it about anything you're studying and it answers from your own decks, notes and files first. It's in beta, so here is how to get the best from it, and what to do when it gets something wrong.",
   updated: UPDATED,
   toc: true,
   sections: [
     { id: "what", h2: "What Ask Miso does", blocks: [
-      "Type a question, a topic or a command into the box. Miso looks through your library for what matches, answers from it, and shows which deck, note or file the answer came from. When your library has nothing on it, he answers from what he knows and says so.",
-      "He can also find a topic across everything you've saved, quiz you from your own cards, plan your week or month to your exam, set you a timed mock exam or a past paper, solve a photo of a question step by step, make flashcards or notes, and start today's review, all without leaving the chat.",
+      "Type a question, a topic or a command into the box. Miso looks through your library for what matches, answers from it, and shows which deck, note or file the answer came from. When your library has nothing on it, it answers from what it knows and says so.",
+      "It can also find a topic across everything you've saved, quiz you from your own cards, plan your week or month to your exam, set you a timed mock exam or a past paper, solve a photo of a question step by step, make flashcards or notes, and start today's review, all without leaving the chat.",
       "Your chats are saved to your account and show under **Chats** on every device you sign in on. Rename or delete one from its row.",
     ] },
     { id: "mistakes", h2: "Miso is AI and can make mistakes", blocks: [
-      "Miso writes his answers with an AI model, and AI can be wrong while sounding sure. He is most often wrong about exact numbers, dates, names and the steps of a long calculation, and about anything your own material doesn't cover.",
+      "Miso writes its answers with an AI model, and AI can be wrong while sounding sure. It is most often wrong about exact numbers, dates, names and the steps of a long calculation, and about anything your own material doesn't cover.",
       [
         "**Check the source.** Each answer names the deck, note or file it used. Tap it to read the original.",
         "**Your material wins.** If Miso says one thing and your lecture notes, syllabus or teacher say another, go with them.",
-        "**Ask him to show the working.** \"Explain step by step\" makes a mistake easier to spot.",
-        "**Don't use him for decisions about your health, money or legal matters.** He's a study partner, not a professional.",
+        "**Ask it to show the working.** \"Explain step by step\" makes a mistake easier to spot.",
+        "**Don't use it for decisions about your health, money or legal matters.** It's a study partner, not a professional.",
       ],
       { note: "To answer, Miso sends your question and the parts of your library that match it to an AI model. Nothing is shared with other students. Read more in the [Privacy Policy](/privacy-policy)." },
     ] },
@@ -55,17 +55,17 @@ const page = {
       } },
       { note: "**/quiz**, **/find**, **/plan**, **/exam**, **/stats** and **/review** run on your own cards and library, so they never use up your questions, on any plan." },
       { h3: "A photo of a question" },
-      "Stuck on a question in a book or worksheet? Tap the + in the box and choose Photos of a question (up to 5, so a question over two pages works), or paste a screenshot, and add a note if you like (\"just part b\"). Miso writes out what he read, works through it step by step, gives the answer and the mistake to avoid. If he misread something, tell him what it says. Photo questions are part of Scholar.",
+      "Stuck on a question in a book or worksheet? Tap the + in the box and choose Photos of a question (up to 5, so a question over two pages works), or paste a screenshot, and add a note if you like (\"just part b\"). Miso writes out what it read, works through it step by step, gives the answer and the mistake to avoid. If Miso misread something, type what the question really says. Photo questions are part of Scholar.",
       "The photo is shrunk on your phone before it's sent, and it isn't kept with the chat.",
     ] },
     { id: "tips", h2: "Getting good answers", blocks: [
       [
-        "**Give Miso your material.** He's best on what you've added. Tap the + to add a PDF, Word file or slides (Scholar can add up to 5 at once), paste your notes, or paste a link to a page, and he reads it the way AI Flashcards does.",
+        "**Give Miso your material.** It's best on what you've added. Tap the + to add a PDF, Word file or slides (Scholar can add up to 5 at once), paste your notes, or paste a link to a page, and it reads it the way AI Flashcards does.",
         "**Name the deck or file.** \"Explain the hardest idea in Design of Springs\" beats \"explain springs\".",
         "**Ask for one thing at a time.** A short, specific question gets a sharper answer than three questions at once.",
-        "**Follow up.** \"Explain it simpler\", \"give me another example\" or \"how is this examined?\" carry on from his last answer.",
+        "**Follow up.** \"Explain it simpler\", \"give me another example\" or \"how is this examined?\" carry on from its last answer.",
         "**Learn, then test.** After /teach, tap Quiz me on these. Getting a question wrong is the fastest way to find what didn't stick.",
-        "**Turn a good answer into cards.** Ask him to make flashcards from it, so it comes back in your reviews.",
+        "**Turn a good answer into cards.** Ask Miso to make flashcards from it, and they come back in your reviews.",
         "**Keep it to your studies.** Miso stays on what you're learning and politely skips anything else.",
       ],
     ] },
@@ -85,7 +85,7 @@ const page = {
       "Questions reset at midnight. A photo question is also one of the day's questions. Making cards and notes in the chat uses the same allowance as the AI Flashcards and AI Notes pages, not an extra one.",
     ] },
     { id: "report", h2: "Report a wrong or strange answer", blocks: [
-      "Ask Miso is in beta, and your reports are how it gets better. If he got something wrong, made something up, misread your file, or answered something he shouldn't have:",
+      "Ask Miso is in beta, and your reports are how it gets better. If it got something wrong, made something up, misread your file, or answered something it shouldn't have:",
       [
         "**Tap Report under the answer.** Pick what went wrong and, if you know it, say what the right answer is. Your question and Miso's answer are sent with it, so you don't have to copy anything.",
         `**For anything bigger**, open a support ticket: [report a problem](${REPORT}). It opens with the subject started for you.`,
@@ -95,12 +95,12 @@ const page = {
   ],
   faqs: [
     { q: "Is Ask Miso the same as the AI tutor?", a: "No. Ask Miso is a quick chat for questions, finding things and short quizzes. The AI tutor teaches a whole PDF section by section on a whiteboard, out loud. /teach can start a tutor lesson when you want the full version." },
-    { q: "Can Miso see my other chats or other students' files?", a: "He uses your own library and the chat you're in. He never sees other students' decks, notes or files." },
-    { q: "Why did Miso say he can't help with that?", a: "Ask Miso stays on your studies. Questions about something else, or requests to write code, get a short reply instead of an answer." },
+    { q: "Can Miso see my other chats or other students' files?", a: "It uses your own library and the chat you're in. It never sees other students' decks, notes or files." },
+    { q: "Why did Miso say it can't help with that?", a: "Ask Miso stays on your studies. Questions about something else, or requests to write code, get a short reply instead of an answer." },
     { q: "Will my chats be deleted?", a: "Your chats stay until you delete them. Deleting your account deletes them too." },
   ],
   related: ["/docs", "/ai-tutor", "/faq", "/ai-flashcards"],
-  cta: { title: "Ask Miso about your own notes.", line: "Add a PDF or a deck and ask him anything about it. Free to start.", button: "Open FORKSAI", path: "/" },
+  cta: { title: "Ask Miso about your own notes.", line: "Add a PDF or a deck and ask Miso anything about it. Free to start.", button: "Open FORKSAI", path: "/" },
 };
 
 export const metadata = articleMetadata(page);

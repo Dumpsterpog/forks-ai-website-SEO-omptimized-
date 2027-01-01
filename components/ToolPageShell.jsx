@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { goToDashboard } from "@/lib/goToDashboard";
@@ -9,6 +8,7 @@ import { trackSignupClick } from "@/lib/track";
 import { TOOLS } from "@/lib/studentTools";
 import SiteFooter from "@/components/site/SiteFooter";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
+import Logo from "@/components/site/Logo";
 
 // The four free calculators share a nav, a footer, a cross-link strip and one
 // CTA, so they live here rather than being pasted into each page. Visual
@@ -58,8 +58,7 @@ export function ToolNav() {
         }}
       >
         <Link href="/" className="flex items-center gap-2 shrink-0 no-underline">
-          <Image src="/forks-logo.png" alt="" width={4800} height={2700} priority className="h-6 w-auto" />
-          <span className="font-serif font-black text-lg text-[#111] tracking-tight">FORKSAI</span>
+          <Logo height={28} color="#111" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
           <Link

@@ -112,7 +112,7 @@ const sections = [
       <List
         items={[
           "Material you send to an AI feature goes to Google's Gemini models (through the Gemini API or Google Cloud's Vertex AI) to make what you asked for. Google processes it for us under its terms for paid services, which do not let it train its models on it.",
-          "The words Miso says in a lesson are sent to ElevenLabs to be spoken. Nothing else about you is sent.",
+          "The words Miso says in a lesson are sent to Cartesia to be spoken. Miso's voice is made by AI. Nothing else about you is sent.",
           "A typed answer the app cannot mark on its own is sent with its card to the AI to check whether it means the same.",
           "Lessons, explanations and spoken lines are kept so the same material does not need to be processed again. One made from identical pages or questions may be reused for another student; it never carries anything about you.",
         ]}
@@ -148,7 +148,7 @@ const sections = [
           items={[
             ["Google Firebase & Google Cloud", "Sign-in, the database and file storage that hold your account and content."],
             ["Google Gemini & Vertex AI", "The AI models, as described above."],
-            ["ElevenLabs", "Miso's voice: only the words to be spoken."],
+            ["Cartesia", "Miso's voice: only the words to be spoken."],
             ["Cloudflare", "Hosting and delivering FORKSAI, protecting it from abuse, the approximate city and country of a connection, and cookie-free visit counts."],
             ["Dodo Payments", "Checkout and subscriptions. Checkout is filled in with your email address, name and country so you do not have to type them."],
             ["Resend", "Sending our emails: it receives your email address, first name and the email."],
@@ -325,7 +325,7 @@ const sections = [
         <P>
           We update this policy when FORKSAI or the law changes, and tell you about important changes in the app or by email. The date below always shows the latest version.
         </P>
-        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 8, 2026 (v14.1)</p>
+        <p className="mt-3 text-xs text-zinc-600 italic">Last updated: December 31, 2026 (v14.2)</p>
       </>
     ),
   },
@@ -351,7 +351,7 @@ export default function PrivacyPolicyContent() {
       title="Privacy Policy"
       intro="What FORKSAI collects, why, who else receives it, how long we keep it, and the choices you have, across forksai.app, the study app and the Android app."
       version="14.1"
-      updated="December 8, 2026"
+      updated="December 31, 2026"
       changes={[
         "New: the affiliate program. What we keep when you sign up through an affiliate's link or join the program, including the application and the Stripe name used to check an affiliate is 18 or over, and what an affiliate can see about the students they bring.",
         "Files you add to your library or the AI tutor are now uploaded and kept, with their page pictures, summaries, highlights and the questions you ask Miso.",

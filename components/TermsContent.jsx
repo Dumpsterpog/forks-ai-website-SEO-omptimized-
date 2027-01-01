@@ -269,7 +269,7 @@ const sections = [
         <Defs
           items={[
             ["Google (Firebase, Gemini, Vertex AI)", "Sign-in, storage of your account and content, and the AI models."],
-            ["ElevenLabs", "Miso's voice in the AI tutor."],
+            ["Cartesia", "Miso's voice in the AI tutor."],
             ["Dodo Payments", "Checkout and subscriptions."],
             ["Cloudflare", "Hosting and delivering the Service."],
             ["Resend", "Sending our emails."],

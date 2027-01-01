@@ -16,12 +16,14 @@ import { trackSignupClick } from "@/lib/track";
 import { PRICES } from "@/lib/pricing";
 import StudyResourceLinks from "@/components/StudyResourceLinks";
 import HeroCanvas from "@/components/HeroCanvas";
+import HeroOrbit from "@/components/landing/HeroOrbit";
 import AndroidBetaHero from "@/components/AndroidBetaHero";
 import Miso from "@/components/maintenance/Miso";
 import TutorBoardDemo from "@/components/landing/TutorBoardDemo";
 import ReviewWall from "@/components/landing/ReviewWall";
 import CreatePopup from "@/components/landing/CreatePopup";
 import SiteFooter from "@/components/site/SiteFooter";
+import Logo from "@/components/site/Logo";
 
 const MotionDiv = motion.div;
 
@@ -31,8 +33,9 @@ const PAGE = "#FAFAF5";
 const SOFT = "#2A1F40";
 const MUTED = "#3B2E52";
 const LINE = "#E7E4EE";
-const FONT = "'Lexend', sans-serif";
-const MONO = "'JetBrains Mono', monospace";
+// The app's own font, from the file the hero declares (HeroOrbit.jsx), so the
+// site and the app read as one (30 Dec 2026, the founder).
+const FONT = "'DM Sans', sans-serif";
 
 // The same floors HomeLanding shows, from the admin panel's institutions
 // report (1,577 institutions and 92 countries in Oct 2026, shown with a plus).
@@ -94,17 +97,8 @@ function PillButton({ children, onClick, dark = true, size = "lg", style }) {
 
 export default function LandingV2() {
   const [showEarnPrompt, setShowEarnPrompt] = useState(false);
-  const [logoMood, setLogoMood] = useState("idle");
   const [createOpen, setCreateOpen] = useState(false);
   const navRef = useRef(null);
-
-  useEffect(() => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap";
-    document.head.appendChild(link);
-    return () => { try { document.head.removeChild(link); } catch { /* already gone */ } };
-  }, []);
 
   // Smooth scrolling (Lenis): the wheel and trackpad glide, and the nav's
   // links glide to their section under the nav. Off for reduced motion, and
@@ -134,6 +128,8 @@ export default function LandingV2() {
       nav.style.borderRadius = up ? "16px" : "0";
       nav.style.boxShadow = up ? "0 4px 32px rgba(17,0,46,0.13)" : "none";
       nav.style.background = up ? "rgba(250,250,245,0.93)" : "transparent";
+      // Only once it floats: over the hero the blur left a line under the bar.
+      nav.style.backdropFilter = nav.style.webkitBackdropFilter = up ? "blur(14px)" : "none";
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -172,13 +168,12 @@ export default function LandingV2() {
 
       <CreatePopup open={createOpen} onClose={() => setCreateOpen(false)} onPick={(key) => goSignup(`create_${key}`)} />
 
-      {/* NAV, as on the old page: Miso beside FORKSAI, mono links, Login and a lime Get Started */}
+      {/* NAV, as on the old page: the logo, mono links, Login and a lime Get Started */}
       <div className="lv-navwrap" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, padding: "0 24px" }}>
-        <nav ref={navRef} aria-label="Main" style={{ backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)" }}>
+        <nav ref={navRef} aria-label="Main" style={{ transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)" }}>
           <div className="lv-navrow" style={{ padding: "0 24px", display: "flex", justifyContent: "space-between", alignItems: "center", height: 64 }}>
-            <Link href="/" onMouseEnter={() => setLogoMood("cheer")} onMouseLeave={() => setLogoMood("idle")} onFocus={() => setLogoMood("cheer")} onBlur={() => setLogoMood("idle")} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: FONT, fontSize: 24, fontWeight: 800, color: INK, textDecoration: "none", letterSpacing: -0.5 }}>
-              <Miso mood={logoMood} size={38} title="" className="logo-miso" style={{ marginTop: -6 }} />
-              FORKSAI
+            <Link href="/" className="fk-logo" aria-label="FORKSAI, home" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: '"DM Sans", sans-serif', fontSize: 22, fontWeight: 600, color: "#141414", textDecoration: "none", letterSpacing: "-0.035em" }}>
+              <Logo height={32} title="" className="logo-miso" />
             </Link>
             {/* Every href here must match an id still rendered below. */}
             <div className="hidden md:flex items-center gap-8">
@@ -188,60 +183,38 @@ export default function LandingV2() {
             </div>
             <div className="lv-navbtns" style={{ display: "flex", alignItems: "center", gap: 12 }}>
               {/* "Become an affiliate" left the bar on 9 Dec 2026: it crowded the
-                  buttons. The program stays one tap away in the hero's
-                  "Become a FORKSAI affiliate" chip and the footer. */}
+                  buttons. The program is in the footer; its chip over the hero's
+                  headline went on 30 Dec 2026. */}
               <button type="button" onClick={() => goLogin("nav")} className="hidden md:block lv-login">Login</button>
               <button type="button" onClick={() => setCreateOpen(true)} aria-haspopup="dialog" aria-expanded={createOpen} className="lv-create">
-                <Plus size={17} strokeWidth={2.6} aria-hidden="true" />Create
+                <Plus size={16} strokeWidth={2} aria-hidden="true" />Create
               </button>
-              <button type="button" onClick={() => goSignup("nav")} className="lv-getstarted">Get Started</button>
+              <button type="button" onClick={() => goSignup("nav")} className="lv-getstarted">Get started</button>
             </div>
           </div>
         </nav>
       </div>
 
-      {/* HERO: the moving pixel grid behind the headline and the video */}
-      <section style={{ position: "relative", paddingTop: 64 }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", maskImage: "linear-gradient(180deg, #000 80%, transparent)", WebkitMaskImage: "linear-gradient(180deg, #000 80%, transparent)" }}>
-          <HeroCanvas />
-        </div>
-
-
-        <div style={{ position: "relative", zIndex: 2, maxWidth: 1000, margin: "0 auto", padding: "110px 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 26, textAlign: "center" }} className="lv-hero-text">
-          {/* The affiliate program (affiliate.forksai.app, invite only: sign in,
-              apply, the team approves), shown above the headline. */}
-          <a href="https://affiliate.forksai.app" className="lv-affchip">
-            <span className="lv-affchip-tag">New</span>
-            Become a FORKSAI affiliate
-            <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" />
-          </a>
-          <h1 className="lv-h1">Tool that actually<br />helps you learn.</h1>
-          {/* One short line under the headline, nothing to read through
-              (8 Dec 2026): a sentence-long paragraph here went unread. */}
-          <p className="lv-sub">AI flashcards and a tutor, made from your notes. For school, university and medicine.</p>
-          <PillButton onClick={() => goSignup("hero")} style={{ height: 68, fontSize: 21, marginTop: 4 }}>Start studying free</PillButton>
-          {/* One quiet line, not a row of badges (20 Dec 2026): the five
-              "Featured on" badges pulled the eye off the button, and they are
-              in the footer. */}
-          <p className="lv-note">Free to start. No card needed.</p>
-          {/* Asks who it is for first, so everyone else reads past it. A skull
-              and a heart beside the headline made all of FORKSAI look like an
-              app for medical students (27 Dec 2026). */}
+      {/* HERO: the brain in its ring of study cards (HeroOrbit.jsx), over the
+          moving colour grid */}
+      <div style={{ position: "relative" }}>
+      <div aria-hidden="true" style={{ position: "absolute", inset: "0 0 -90px", pointerEvents: "none", maskImage: "linear-gradient(180deg, #000 78%, transparent)", WebkitMaskImage: "linear-gradient(180deg, #000 78%, transparent)" }}>
+        <HeroCanvas />
+      </div>
+      <HeroOrbit
+        institutions={INSTITUTIONS_LABEL} countries={COUNTRIES_LABEL}
+        onStart={() => goSignup("hero")}
+        onSample={() => document.getElementById("tutor")?.scrollIntoView({ behavior: "smooth" })}
+      />
+      </div>
+      <section style={{ position: "relative" }}>
+        {/* Asks who it is for first, so everyone else reads past it. */}
+        <div style={{ display: "flex", justifyContent: "center", padding: "0 20px" }}>
           <a href={ANATOMY} className="lv-ana">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/anatomy/skull.webp" alt="" aria-hidden="true" width={381} height={521} draggable={false} />
             <span><strong>Medical student?</strong> Learn the body in 3D on <u>Hey Anatomy</u></span>
           </a>
-          {/* Who it's for, moved up from its own section under the screenshot
-              (21 Dec 2026): real reach and the exams, right under the button. */}
-          <div className="lv-reach">
-            <p className="lv-reach-line">
-              Students at <strong>{INSTITUTIONS_LABEL} institutions</strong> in <strong>{COUNTRIES_LABEL} countries</strong> study for
-            </p>
-            <div className="lv-reach-chips">
-              {EXAMS.map((e) => <span key={e} className="lv-chip">{e}</span>)}
-            </div>
-          </div>
         </div>
 
         {/* The product: a screenshot of today's dashboard (25 Nov 2026) until the
@@ -330,7 +303,7 @@ export default function LandingV2() {
 
       {/* FOOTER: the site's one footer, every product page, guide and free tool */}
       <StudyResourceLinks />
-      <SiteFooter anatomyCredit />
+      <SiteFooter anatomyCredit font={FONT} />
 
       <style>{`
         html { scroll-behavior: smooth; }
@@ -343,27 +316,24 @@ export default function LandingV2() {
         .lv-sub { margin: -6px 0 0; max-width: 640px; font-family: ${FONT}; font-weight: 500; font-size: clamp(17px, 2vw, 21px); line-height: 1.45; color: ${SOFT}; text-wrap: balance; }
         .lv-note { margin: -10px 0 0; font-family: ${FONT}; font-weight: 500; font-size: 15px; color: ${SOFT}; }
         .lv-h1 { margin: 0; font-family: ${FONT}; font-weight: 900; font-size: clamp(46px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.05em; color: ${INK}; }
-        .lv-h2 { margin: 0; font-family: ${FONT}; font-weight: 800; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-align: center; color: ${INK}; }
-        .lv-navlink { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${MUTED}; text-decoration: none; padding: 8px 0; transition: color .2s; }
-        .lv-navlink:hover { color: ${INK}; }
-        .lv-affnav { align-items: center; font-family: ${MONO}; font-size: 14px; font-weight: 700; color: ${INK}; text-decoration: none; height: 40px; padding: 0 14px; border-radius: 10px; border: 2px solid ${INK}; background: #fff; white-space: nowrap; transition: background .2s; }
-        .lv-affnav:hover { background: ${LIME}; }
-        .lv-affchip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: -6px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 2px solid ${INK}; background: #fff; color: ${INK}; font-family: ${FONT}; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 3px 3px 0 0 ${INK}; transition: background .2s; }
-        .lv-affchip:hover { background: ${LIME}; }
-        .lv-affchip-tag { padding: 4px 10px; border-radius: 999px; background: ${LIME}; border: 1.5px solid ${INK}; font-family: ${MONO}; font-size: 12px; font-weight: 800; }
-        .lv-ana { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; padding: 0 22px 0 16px; min-height: 50px; border-radius: 999px; border: 1.5px solid ${INK}; background: #fff; color: ${INK}; font-family: ${FONT}; font-weight: 500; font-size: 16px; line-height: 1.3; text-align: left; text-decoration: none; transition: background .2s; }
-        .lv-ana:hover { background: ${LIME}; }
-        .lv-ana strong { font-weight: 800; }
-        .lv-ana u { font-weight: 800; text-underline-offset: 3px; }
+        .lv-h2 { margin: 0; font-family: ${FONT}; font-weight: 800; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.028em; text-align: center; color: ${INK}; }
+        .lv-navlink { font-family: "DM Sans", sans-serif; font-size: 14.5px; font-weight: 500; letter-spacing: -.01em; color: #26301F; text-decoration: none; padding: 8px 0; transition: color .2s; }
+        .lv-navlink:hover { color: #000; }
+        .lv-aff { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 15px; border-radius: 17px; background: #FDFCFA; box-shadow: inset 0 0 0 1px #DEDCD6; color: #141414; font: 500 13.5px/1 "DM Sans", sans-serif; letter-spacing: -.01em; text-decoration: none; transition: background .2s; } .lv-aff:hover { background: #F0EEE8; }
+        .lv-ana { display: inline-flex; align-items: center; gap: 12px; margin-top: 2px; padding: 0 22px 0 16px; min-height: 50px; border-radius: 12px; border: 1px solid #DEDCD6; background: #FDFCFA; color: #141414; font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 16px; line-height: 1.3; text-align: left; text-decoration: none; transition: background .2s; }
+        .lv-ana:hover { background: #F0EEE8; }
+        .lv-ana strong { font-weight: 600; }
+        .lv-ana u { font-weight: 600; text-underline-offset: 3px; }
         /* Taller than the pill, so it stands out of the top of it. */
         .lv-ana img { width: 42px; height: auto; margin: -16px 0 -2px; flex-shrink: 0; user-select: none; }
-        @media (max-width: 640px) { .lv-ana { font-size: 14.5px; padding: 8px 18px 8px 14px; border-radius: 22px; } }
-        .lv-login { font-family: ${MONO}; font-size: 14px; font-weight: 600; color: ${INK}; background: none; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: background .2s; }
+        @media (max-width: 640px) { .lv-ana { font-size: 14.5px; padding: 8px 18px 8px 14px; border-radius: 12px; } }
+        .lv-login { font-family: "DM Sans", sans-serif; font-size: 14.5px; font-weight: 500; letter-spacing: -.01em; color: #141414; background: none; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: background .2s; }
         .lv-login:hover { background: rgba(231,224,233,.5); }
-        .lv-getstarted { white-space: nowrap; font-family: ${FONT}; font-weight: 800; font-size: 16px; background: ${LIME}; color: ${INK}; border: 0; height: 40px; padding: 0 20px; border-radius: 10px; cursor: pointer; box-shadow: 4px 4px 0 0 ${INK}; }
-        .lv-create { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: ${FONT}; font-weight: 800; font-size: 16px; background: ${INK}; color: #fff; border: 0; height: 40px; padding: 0 18px 0 14px; border-radius: 10px; cursor: pointer; transition: background .2s; }
-        .lv-create:hover { background: #2A1450; }
-        .lv-getstarted:active { box-shadow: 2px 2px 0 0 ${INK}; }
+        .lv-getstarted { white-space: nowrap; font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 14.5px; letter-spacing: -.01em; background: #141414; color: #fff; border: 0; height: 40px; padding: 0 20px; border-radius: 12px; cursor: pointer; transition: background .2s; }
+        .lv-getstarted:hover { background: #333; }
+        .lv-create { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 14.5px; letter-spacing: -.01em; background: #FDFCFA; color: #141414; border: 0; box-shadow: inset 0 0 0 1px #DEDCD6; height: 40px; padding: 0 18px 0 14px; border-radius: 12px; cursor: pointer; transition: background .2s; }
+        .lv-create:hover { background: #F0EEE8; }
+        .lv-getstarted:focus-visible, .lv-create:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
         .lv-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-family: ${FONT}; font-weight: 800; white-space: nowrap; cursor: pointer; border: 2px solid ${INK}; transition: background .2s, color .2s; }
         .lv-pill-dark { background: ${INK}; color: #fff; }
         .lv-pill-dark:hover { background: #2A1450; }
@@ -389,7 +359,7 @@ export default function LandingV2() {
           .lv-wide { display: none; }
           .lv-hero-text { padding-top: 96px !important; }
           .lv-tutor { padding: 56px 20px 40px; border-radius: 28px; }
-          .tutor-board { flex-direction: column; }
+          .tutor-board { flex-direction: column; } .tutor-board > div { flex: none !important; min-width: 0 !important; }
           .tutor-say { flex-direction: row !important; align-items: flex-end; min-width: 0 !important; }
           .tutor-say > div:first-child { min-height: 120px !important; flex: 1; }
         }
@@ -397,7 +367,7 @@ export default function LandingV2() {
           .lv-video-wrap { padding: 0 16px 60px !important; margin-top: 44px !important; }
           .lv-feat { flex: 1 1 100%; height: 300px; }
           .lv-feat img { width: 160px; height: 160px; }
-          .logo-miso { zoom: 0.74; }
+          .logo-miso { zoom: 0.8; }
           .lv-navwrap { padding: 0 8px !important; }
           .lv-navrow { padding: 0 8px !important; gap: 8px; }
           .lv-navrow > a { font-size: 20px !important; }

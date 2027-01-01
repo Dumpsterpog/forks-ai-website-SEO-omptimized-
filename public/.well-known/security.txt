@@ -1,0 +1,5 @@
+# Please write to us before testing FORKSAI. Students are using the live app.
+Contact: mailto:support@forksai.app
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://forksai.app/.well-known/security.txt
